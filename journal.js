@@ -279,6 +279,8 @@ const nf = (x) => Number(x).toLocaleString('sr-Latn-RS');
 /* Srpski oblici: 1 staza, 2 staze, 5 staza. */
 function pl(n, one, few, many) { const a = Math.abs(n) % 10, b = Math.abs(n) % 100; return n + ' ' + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many); }
 const kids = (arr) => arr.filter((x) => x != null && x !== false);
+/* Dugme koje odmah otvara prijavu organizatora, da se ne traži na dnu stranice. */
+const orgBtn = () => h('button', {type: 'button', class: 'btn small', onclick: () => { $('#admin-token').value = ''; openDlg('#admin-dialog'); }}, 'Prijavi se kao organizator');
 const areaLabel = (id) => (AREA_REF[id] ? shortName(areaName(id)) : id);
 function pisteChip(p) { return h('span', {class: 'piste ' + diffCls(p.diff)}, h('i', {'aria-hidden': 'true'}), p.name || 'bez naziva', p.novo ? h('b', null, ' novo') : null); }
 function pisteList(ps) {
@@ -316,7 +318,7 @@ function renderLog(open, admin) {
   const el = $('#log-body'), days = (S.log && S.log.days) || [];
   $('#log-add').hidden = !(admin && open);
   if (!open) { el.replaceChildren(h('p', {class: 'note'}, 'Dnevnik i istorija su lični podaci i čuvaju se samo šifrovani. Prvo postavi lozinku za aplikaciju, u delu Organizator na dnu.')); return; }
-  if (!days.length) { el.replaceChildren(h('p', {class: 'note'}, admin ? 'Posle dana skijanja izvezi dan iz Slopesa kao GPX i tapni Dodaj dan. Aplikacija prepozna staze i označi nove.' : 'Još nema upisanih dana.')); return; }
+  if (!days.length) { el.replaceChildren(...kids([h('p', {class: 'note'}, admin ? 'Posle dana skijanja izvezi dan iz Slopesa kao GPX i tapni Dodaj dan. Aplikacija prepozna staze i označi nove.' : 'Još nema upisanih dana. Dane dodaje organizator, na uređaju na kom je prijavljen GitHub tokenom.'), admin ? null : orgBtn()])); return; }
   el.replaceChildren(...days.slice().reverse().map((d) => {
     const nw = d.pistes.filter((p) => p.novo);
     const stat = (l, v) => h('div', null, h('small', null, l), h('strong', null, v));
@@ -333,7 +335,7 @@ function renderHistory(open, admin) {
   const el = $('#hist-body'), I = S.ist;
   $('#hist-import').hidden = !(admin && open);
   if (!open) { el.replaceChildren(); return; }
-  if (!I) { el.replaceChildren(h('p', {class: 'note'}, admin ? 'Uvezi fajl Ski-istorija-uvoz.json koji je pripremio Claude. Iz njega se prepoznaju staze koje si već vozio, a objavljuju se samo šifrovani zbirovi, bez GPS-a.' : 'Istorija još nije uvezena.')); return; }
+  if (!I) { el.replaceChildren(...kids([h('p', {class: 'note'}, admin ? 'Tapni Uvezi istoriju i izaberi fajl Ski-istorija-uvoz.json koji je pripremio Claude. Iz njega se prepoznaju staze koje si već vozio, a objavljuju se samo šifrovani zbirovi, bez GPS-a.' : 'Istorija još nije uvezena. Uvoz radi organizator: prijavi se GitHub tokenom, pa se ovde pojavi dugme Uvezi istoriju.'), admin ? null : orgBtn()])); return; }
   const T = I.totals || {}, rid = Object.values(I.ridden || {});
   const byDiff = (k) => rid.filter((r) => diffCls(r.diff) === k).length;
   $('#hist-sub').textContent = (I.owner || '') + (I.seasons && I.seasons.length ? ', od sezone ' + I.seasons[I.seasons.length - 1].season : '');
