@@ -333,3 +333,6 @@ body.locked{overflow:hidden}
 .tag.fis{background:var(--soft);color:var(--muted)}
 .tag.fis.on{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
 .tag.fis.off{background:color-mix(in srgb,var(--piste-red) 12%,transparent);color:var(--piste-red)}
+
+.fisline{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:8px 10px;border-radius:var(--r-sm);background:var(--soft)}
+.fis-badge{flex:0 0 auto;font:700 12px/1 var(--display);letter-spacing:.06em;padding:4px 6px;border-radius:6px;background:var(--ink);color:var(--snow);margin-top:1px}

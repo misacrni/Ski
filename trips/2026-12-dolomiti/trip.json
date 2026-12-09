@@ -137,5 +137,37 @@
   "19:00"
  ],
  "updates_until": "2026-12-17",
- "ntfy": "ski-dolomiti-2frr5g4w"
+ "ntfy": "ski-dolomiti-2frr5g4w",
+ "fis_info": {
+  "valgardena": [
+   {
+    "piste": "Saslong",
+    "info": "spust i super-G muškog Svetskog kupa, ove sezone 18. i 19.12."
+   }
+  ],
+  "altabadia": [
+   {
+    "piste": "Gran Risa",
+    "info": "veleslalom i noćni slalom muškog Svetskog kupa, ove sezone 20. i 21.12."
+   }
+  ],
+  "cortina": [
+   {
+    "piste": "Olympia delle Tofane",
+    "info": "spust i super-G ženskog Svetskog kupa, ove sezone 15–17.1.2027; staza ženskih alpskih disciplina na Olimpijskim igrama 2026."
+   }
+  ],
+  "kronplatz": [
+   {
+    "piste": "Erta",
+    "info": "veleslalom ženskog Svetskog kupa od 2017, krajem januara; nagib do 61 %."
+   }
+  ],
+  "valdifassa": [
+   {
+    "piste": "La VolatA (Passo San Pellegrino)",
+    "info": "spust i super-G ženskog Svetskog kupa, ove sezone 9. i 10.1.2027; 2,4 km i 630 m visinske razlike."
+   }
+  ]
+ }
 }

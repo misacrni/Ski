@@ -367,7 +367,9 @@ function renderCards() {
     const head = h('div', {class: 'area-top'}, h('span', {class: 'rank'}, String(i + 1)), h('div', {class: 'area-name'}, a.area, tags),
       v.sc ? h('span', {class: 'score ' + scoreCls(v.sc.score)}, String(v.sc.score)) : h('span', {class: 'score'}, '—'));
     const tr = h('div', {class: 'transfer'}, (MODE[a.transfer_mode] || '') + ' Prva žičara: ' + a.lift + ' · ' + transferText(a) + (a.depart ? ' · polazak ~' + a.depart + ' za ' + a.first_lift : ''), h('small', null, a.transfer_note || ''));
+    const fi = (S.trip.fis_info || {})[a.id] || [];
     const parts = [head, tr];
+    if (fi.length) parts.push(h('div', {class: 'fisline'}, h('span', {class: 'fis-badge'}, 'FIS'), h('div', null, ...fi.map((x, i) => h('span', null, i ? '; ' : '', h('b', null, x.piste), ' – ' + x.info)))));
     if (st) {
       const lab = v.past ? 'stanje tog dana u podne' : (b && d === b.today ? 'stanje danas' : 'iz izveštaja ' + day(a.report_date) + ' (ne prognozira se)');
       parts.push(h('div', {class: 'bar', role: 'img', 'aria-label': st.pct_open + '% staza otvoreno'}, h('div', {style: 'width:' + Math.max(0, Math.min(100, num(st.pct_open))) + '%'})),
