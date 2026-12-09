@@ -180,7 +180,9 @@ async function ghPut(path, text, message) {
     const cur = await ghGet(path), c = repoCfg();
     const r = await fetch(cur.api, {method: 'PUT', headers: ghHeaders(), body: JSON.stringify({message: message, branch: c.branch, content: b64enc(text), sha: cur.sha})});
     if (r.ok) return;
-    if (r.status !== 409 || attempt) throw new Error((await r.json().catch(() => ({}))).message || r.status);
+    const msg = (await r.json().catch(() => ({}))).message || String(r.status);
+    if (r.status === 401 || r.status === 403 || r.status === 404) throw new Error('GitHub token nema pravo upisa u repo ' + c.repo + ' (' + msg + '). Na GitHub-u izmeni token: Repository access samo ' + c.repo + ', a Permissions, Contents: Read and write');
+    if (r.status !== 409 || attempt) throw new Error(msg);
   }
 }
 const sealPut = async (path, obj, msg) => ghPut(path, JSON.stringify(await SkiCrypto.seal(obj, S.dk), null, 0) + '\n', msg);
@@ -274,8 +276,9 @@ async function importHistory(file, status) {
   });
   const ist = {v: 1, owner: imp.owner || 'Miloš', updated: new Date().toISOString(), source: imp.source, note: imp.note, totals: imp.totals, seasons: imp.seasons, resorts: imp.resorts, days: imp.days, dolomiti: days, ridden: ridden, pistes_pending: !!pisteErr};
   status('Objavljujem šifrovanu istoriju…');
+  S.pendingIst = ist;
   await sealPut(PATHS.ist, ist, 'Istorija skijanja (šifrovano)');
-  S.ist = ist;
+  S.ist = ist; S.pendingIst = null;
   return {n: Object.keys(ridden).length, pisteErr: pisteErr};
 }
 
@@ -429,8 +432,16 @@ function wireJournal() {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const st = stat('#hist-status'); $('#hist-import').disabled = true;
     try { const r = await importHistory(f, st); st(r.pisteErr ? 'Istorija je uvezena, ali staze nisu prepoznate: ' + r.pisteErr + '. Kasnije ponovo tapni Uvezi istoriju i izaberi isti fajl.' : ''); renderHistory(true, true); renderProfile(); toast(r.pisteErr ? 'Istorija je uvezena bez prepoznatih staza.' : 'Istorija je uvezena. Prepoznate vožene staze: ' + r.n + '.'); }
-    catch (x) { st('Uvoz nije uspeo: ' + (x.message || x) + '.'); }
-    finally { $('#hist-import').disabled = false; }
+    catch (x) { st((S.pendingIst ? 'Staze su prepoznate, ali objava nije uspela: ' : 'Uvoz nije uspeo: ') + (x.message || x) + '.'); }
+    finally { $('#hist-import').disabled = false; $('#hist-retry').hidden = !S.pendingIst; }
+  });
+  $('#hist-retry').addEventListener('click', async () => {
+    const st = stat('#hist-status'), btn = $('#hist-retry');
+    if (!S.pendingIst) return;
+    btn.disabled = true; st('Objavljujem šifrovanu istoriju…');
+    try { await sealPut(PATHS.ist, S.pendingIst, 'Istorija skijanja (šifrovano)'); S.ist = S.pendingIst; S.pendingIst = null; st(''); btn.hidden = true; renderHistory(true, true); renderProfile(); toast('Istorija je objavljena.'); }
+    catch (x) { st('Objava nije uspela: ' + (x.message || x) + '.'); }
+    finally { btn.disabled = false; }
   });
   $('#hist-import').addEventListener('click', () => $('#hist-file').click());
   $('#log-add').addEventListener('click', () => $('#log-file').click());
