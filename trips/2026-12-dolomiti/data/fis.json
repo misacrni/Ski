@@ -1,0 +1,26 @@
+[
+ {
+  "id": "altabadia",
+  "piste": "Gran Risa",
+  "open": null,
+  "note": "Status još nije potvrđen. Svetski kup na Gran Risi je 20. i 21.12, a staza se pred trku obično zatvara za javnost.",
+  "updated": "2026-12-09",
+  "src": "https://www.altabadia.org/en/events/audi-fis-ski-world-cup-alta-badia.html"
+ },
+ {
+  "id": "valgardena",
+  "piste": "Saslong",
+  "open": true,
+  "note": "Otvorena po valgardena.it 9.12. Svetski kup na Saslongu je 18. i 19.12, a treninzi za spust su obično nekoliko dana ranije, kad je staza zatvorena za javnost.",
+  "updated": "2026-12-09",
+  "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/"
+ },
+ {
+  "id": "cortina",
+  "piste": "Olympia delle Tofane",
+  "open": null,
+  "note": "Status još nije potvrđen.",
+  "updated": "2026-12-09",
+  "src": "https://www.skiresort.com/en/snow-reports/dolomiti-superski/"
+ }
+]

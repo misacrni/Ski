@@ -76,7 +76,22 @@
    }
   ],
   "drive_minutes_per_point": 4,
-  "drive_penalty_max": 20
+  "drive_penalty_max": 20,
+  "wish_bonus": 5,
+  "wishes": [
+   {
+    "id": "altabadia",
+    "piste": "Gran Risa"
+   },
+   {
+    "id": "valgardena",
+    "piste": "Saslong"
+   },
+   {
+    "id": "cortina",
+    "piste": "Olympia delle Tofane"
+   }
+  ]
  },
  "sources": [
   {

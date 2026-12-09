@@ -59,6 +59,13 @@ function sel() {
 }
 
 /* Ocena 0–100 prilagođena ekipi; težine su u trip.json (scoring). */
+/* FIS staze sa liste želja (trip.json scoring.wishes) koje su po fis.json trenutno otvorene. */
+function wishOpen(id) {
+  const ws = ((S.trip && S.trip.scoring && S.trip.scoring.wishes) || []).filter((x) => x.id === id).map((x) => x.piste);
+  return (S.d.fis || []).filter((f) => f.id === id && f.open === true && ws.includes(f.piste)).map((f) => f.piste);
+}
+const wishRows = (id) => (S.d.fis || []).filter((f) => f.id === id && ((S.trip.scoring.wishes || []).some((x) => x.id === id && x.piste === f.piste)));
+
 function computeScores() {
   const W = S.trip.scoring;
   const byId = new Map(S.d.areas.map((a) => [a.id, a]));
@@ -74,8 +81,11 @@ function computeScores() {
     const windPen = (W.wind_penalty.find((p) => wind >= p.min_kmh) || {points: 0}).points;
     const drivePen = a.on_skis ? 0 : Math.min(W.drive_penalty_max, Math.round(num(a.transfer_min) / W.drive_minutes_per_point));
     const nov = a.new_for_team ? W.new_area_bonus : 0;
-    const score = Math.max(0, Math.min(100, Math.round(W.terrain_weight * terrain + W.weather_weight * weather + nov - windPen - drivePen)));
-    out.set(w.id + '|' + w.date, {score, terrain: Math.round(terrain), weather, nov, windPen, drivePen});
+    const isFuture = w.date >= firstFuture && w !== s;
+    const fis = isFuture ? wishOpen(a.id) : [];
+    const wish = fis.length ? (W.wish_bonus || 0) : 0;
+    const score = Math.max(0, Math.min(100, Math.round(W.terrain_weight * terrain + W.weather_weight * weather + nov + wish - windPen - drivePen)));
+    out.set(w.id + '|' + w.date, {score, terrain: Math.round(terrain), weather, nov, wish, fis, windPen, drivePen});
   }
   return out;
 }
@@ -204,6 +214,7 @@ function verdict(all, p) {
   if (best.sc.weather - top.sc.weather >= 15) why.push('bolje vreme (' + best.f.sky.toLowerCase() + ')');
   if (top.sc.drivePen - best.sc.drivePen >= 5) why.push('kraći transfer');
   if (best.sc.nov > top.sc.nov) why.push('novo skijalište');
+  if ((best.sc.wish || 0) > (top.sc.wish || 0)) why.push('otvorena ' + best.sc.fis.join(' i '));
   if (diff < 8) return '👍 Plan je blizu najboljeg (' + best.a.area + ' je jači za ' + diff + ').' + w;
   return '💡 Predlog je ' + best.a.area + ', jači za ' + diff + ' poena' + (why.length ? ': ' + why.join(', ') : '') + '.' + w;
 }
@@ -352,7 +363,7 @@ function renderCards() {
   $('#cards-day').textContent = dayLabel(d);
   $('#cards').replaceChildren(...view(d).map((v, i) => {
     const a = v.a, st = v.st, f = v.f, inPlan = !!(p && p.ids.includes(a.id));
-    const tags = h('div', {class: 'tags'}, inPlan && h('span', {class: 'tag plan'}, '📌 plan ekipe'), a.new_for_team && h('span', {class: 'tag new'}, 'Novo'), h('span', {class: 'tag'}, (MODE[a.transfer_mode] || '') + ' ' + a.transfer_mode));
+    const tags = h('div', {class: 'tags'}, inPlan && h('span', {class: 'tag plan'}, '📌 plan ekipe'), a.new_for_team && h('span', {class: 'tag new'}, 'Novo'), ...wishRows(a.id).map((f) => h('span', {class: 'tag fis' + (f.open === true ? ' on' : f.open === false ? ' off' : ''), title: f.note || ''}, '🏁 ' + f.piste + (f.open === true ? ' otvorena' : f.open === false ? ' zatvorena' : ': status?'))), h('span', {class: 'tag'}, (MODE[a.transfer_mode] || '') + ' ' + a.transfer_mode));
     const head = h('div', {class: 'area-top'}, h('span', {class: 'rank'}, String(i + 1)), h('div', {class: 'area-name'}, a.area, tags),
       v.sc ? h('span', {class: 'score ' + scoreCls(v.sc.score)}, String(v.sc.score)) : h('span', {class: 'score'}, '—'));
     const tr = h('div', {class: 'transfer'}, (MODE[a.transfer_mode] || '') + ' Prva žičara: ' + a.lift + ' · ' + transferText(a) + (a.depart ? ' · polazak ~' + a.depart + ' za ' + a.first_lift : ''), h('small', null, a.transfer_note || ''));
@@ -471,7 +482,7 @@ function renderProfile() {
   $('#team').replaceChildren(...t.team.map((x) => h('li', null, x)), h('li', null, 'Dan: prva žičara ' + t.day.first_lift + ', pauza ' + t.day.break + ', zatvaranje oko ' + t.day.last_lift + '.'), ...(cl ? [h('li', null, cl)] : []));
   const news = S.d.areas.filter((a) => a.new_for_team).map((a) => a.area).join(', ') || 'nijedno';
   $('#formula').textContent = 'Teren = pola procenta otvorenih staza + pola otvorenih kilometara (najviše 100). Vreme: sunce ' + W.weather_points.sun + ', malo oblaka ' + W.weather_points.partly + ', oblačno ' + W.weather_points.cloud + ', sneg ' + W.weather_points.snow +
-    '. Ocena = ' + W.terrain_weight + ' × teren + ' + W.weather_weight + ' × vreme + ' + W.new_area_bonus + ' za novo skijalište − vetar (' + W.wind_penalty.map((p) => p.min_kmh + ' km/h: ' + p.points).join(', ') + ') − vožnja (1 poen na ' + W.drive_minutes_per_point + ' min, najviše ' + W.drive_penalty_max + '). Sveži sneg nema bonus jer ekipa voli tvrdu utabanu podlogu. Novo znači da organizator tu nije skijao po Strava zapisima od sezone 2019/20: ' + news + '.';
+    '. Ocena = ' + W.terrain_weight + ' × teren + ' + W.weather_weight + ' × vreme + ' + W.new_area_bonus + ' za novo skijalište + ' + (W.wish_bonus || 0) + ' kad je otvorena FIS staza sa liste želja (' + (W.wishes || []).map((x) => x.piste).join(', ') + ') − vetar (' + W.wind_penalty.map((p) => p.min_kmh + ' km/h: ' + p.points).join(', ') + ') − vožnja (1 poen na ' + W.drive_minutes_per_point + ' min, najviše ' + W.drive_penalty_max + '). Sveži sneg nema bonus jer ekipa voli tvrdu utabanu podlogu. Novo znači da organizator tu nije skijao po Strava zapisima od sezone 2019/20: ' + news + '.';
 }
 
 function renderTrips() {
@@ -516,7 +527,7 @@ function tabs() {
 
 async function getJSON(u) { const r = await fetch(u + '?v=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
 
-const DATA = ['areas', 'forecast', 'brief', 'history', 'sectors', 'geo'];
+const DATA = ['areas', 'forecast', 'brief', 'history', 'sectors', 'geo', 'fis'];
 async function loadData() {
   const res = await Promise.all(DATA.map((n) => getJSON(S.base + 'data/' + n + '.json').catch(() => null)));
   DATA.forEach((n, i) => { if (Array.isArray(res[i])) S.d[n] = res[i]; else if (!S.d[n]) S.d[n] = []; });
