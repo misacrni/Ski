@@ -349,3 +349,5 @@ span.grp-tog{display:inline-flex;align-items:center;cursor:default}
 .triprow .dr-res{white-space:normal}
 .triprow small{color:var(--muted)}
 .grp-tog.mix{background:linear-gradient(90deg,var(--panel) 50%,var(--soft) 50%)}
+.piste .x{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.prev-day{padding:8px 0;border-bottom:1px solid var(--line)}
