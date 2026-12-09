@@ -269,3 +269,11 @@ h3{font-size:19px;font-weight:600;margin-bottom:6px}
   .toast{bottom:28px}
   main.wrap>.banner{grid-column:1}
 }
+
+/* obaveštenja */
+.notify{border-left:4px solid var(--glacier)}
+.steps{margin:8px 0 12px;padding-left:22px}
+.steps li{margin:8px 0;padding-left:4px}
+.steps code{display:inline-block;white-space:nowrap;font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:2px 8px;border-radius:6px}
+.steps .btn{margin-left:6px;vertical-align:middle}
+a.refresh{text-decoration:none}

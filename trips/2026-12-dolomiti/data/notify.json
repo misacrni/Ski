@@ -1,0 +1,11 @@
+{
+ "id": "2026-12-09T15:05:00+01:00",
+ "title": "Ski obaveštenja rade",
+ "message": "Pretplaćen si na obaveštenja za Dolomiti 2026.\nOd 10.12. stiže predlog za danas oko 6h i izveštaj sa predlogom za sutra oko 12h, a u 9h i 19h samo ako se nešto bitno promeni.",
+ "tags": [
+  "skier",
+  "bell"
+ ],
+ "priority": 3,
+ "click": "https://misacrni.github.io/Ski/"
+}

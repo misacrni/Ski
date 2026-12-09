@@ -24,12 +24,12 @@
     <div class="trip-row">
       <span class="kicker" id="trip-kicker">Ski izveštaj</span>
       <nav class="topnav" aria-label="Delovi stranice">
-        <a href="#danas">Danas</a><a href="#skijalista">Skijališta</a><a href="#prognoza">Prognoza</a><a href="#istorija">3 dana</a><a href="#info">Info</a><a href="#izvori">Izvori</a>
+        <a href="#danas">Danas</a><a href="#skijalista">Skijališta</a><a href="#prognoza">Prognoza</a><a href="#istorija">3 dana</a><a href="#info">Info</a><a href="#obavestenja">Obaveštenja</a><a href="#izvori">Izvori</a>
       </nav>
       <select id="trip-select" class="trip-select" aria-label="Putovanje" hidden></select>
     </div>
     <h1 id="trip-title">Učitavam…</h1>
-    <div class="meta"><p><span id="updated">—</span> <span id="stale"></span></p><button type="button" id="refresh" class="refresh" hidden><span class="ri" aria-hidden="true">↻</span> Osveži</button></div>
+    <div class="meta"><p><span id="updated">—</span> <span id="stale"></span></p><button type="button" id="refresh" class="refresh" hidden><span class="ri" aria-hidden="true">↻</span> Osveži</button><a href="#obavestenja" id="bell" class="refresh" hidden><span aria-hidden="true">🔔</span> Obaveštenja</a></div>
     <p class="lede" id="headline"></p>
   </div>
 </header>
@@ -63,7 +63,7 @@
 
   <section id="istorija" class="sec">
     <h2>Poslednja 3 dana</h2>
-    <p class="note">Otvorene staze (%) po danu i ukupan novi sneg po prognozi tih dana. Beleži se jednom dnevno, u osvežavanju oko 13:36.</p>
+    <p class="note">Otvorene staze (%) po danu i ukupan novi sneg po prognozi tih dana. Beleži se jednom dnevno, u osvežavanju oko 12h.</p>
     <div class="card" id="trend"></div>
   </section>
 
@@ -73,6 +73,19 @@
       <div class="card"><h3>🚗 Put i naredni dani</h3><p id="outlook"></p></div>
       <div class="card"><h3>❄️ Novi sneg narednih dana</h3><p id="snowtrend"></p></div>
       <div class="card"><h3>⚠️ Lavine (van staza)</h3><p id="aval"></p></div>
+    </div>
+  </section>
+
+  <section id="obavestenja" class="sec" hidden>
+    <div class="card notify">
+      <h2>🔔 Obaveštenja za ekipu</h2>
+      <p class="note">Oko 6h stiže predlog za danas, a oko 12h izveštaj i predlog za sutra. U 9h i 19h poruka stiže samo kad se nešto bitno promeni: najbolje skijalište, otvaranje ili zatvaranje staza, Sellaronda, Marmolada, jak sneg ili vetar.</p>
+      <ol class="steps">
+        <li>Instaliraj besplatnu aplikaciju ntfy: <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">App Store</a> ili <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Google Play</a>.</li>
+        <li>U aplikaciji tapni <b>+</b> i upiši temu <code id="ntfy-topic"></code> <button type="button" class="btn ghost small" id="ntfy-copy">Kopiraj temu</button></li>
+        <li>Tapni <b>Subscribe</b> i dozvoli obaveštenja.</li>
+      </ol>
+      <p class="note">Na računaru temu možeš da pratiš i u pregledaču: <a id="ntfy-web" target="_blank" rel="noopener">ntfy.sh</a>.</p>
     </div>
   </section>
 
@@ -98,7 +111,7 @@
       <ul class="list" id="sources"></ul>
       <h3 class="ages-h">Starost podataka</h3>
       <ul class="list" id="ages"></ul>
-      <p class="note">Claude osvežava podatke tri puta dnevno, oko 6:36, 13:36 i 19:36, do 17. decembra. Dugme Osveži u zaglavlju odmah proverava da li je stiglo nešto novo. Vreme vožnje i koordinate su okvirni, a rutu uvek proveri u Google Maps.</p>
+      <p class="note">Claude osvežava podatke četiri puta dnevno, oko 6, 9, 12 i 19h, do 17. decembra. Dugme Osveži u zaglavlju odmah proverava da li je stiglo nešto novo. Vreme vožnje i koordinate su okvirni, a rutu uvek proveri u Google Maps.</p>
     </div>
   </section>
 </main>

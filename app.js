@@ -118,8 +118,9 @@ function nextUpdate() {
   const now = belgradeNow(), pad = (x) => x.padStart(5, '0');
   if (now.date > until) return ', osvežavanja su završena';
   const n = ups.find((x) => pad(x) > now.hm);
-  if (n) return ', sledeće oko ' + n.replace(/^0/, '');
-  return now.date >= until ? ', ovo je poslednje osvežavanje' : ', sledeće sutra oko ' + ups[0].replace(/^0/, '');
+  const fmt = (x) => x.replace(/^0/, '').replace(/:00$/, 'h');
+  if (n) return ', sledeće oko ' + fmt(n);
+  return now.date >= until ? ', ovo je poslednje osvežavanje' : ', sledeće sutra oko ' + fmt(ups[0]);
 }
 
 function renderHeader() {
@@ -315,7 +316,7 @@ function renderCards() {
     const tr = h('div', {class: 'transfer'}, (MODE[a.transfer_mode] || '') + ' Prva žičara: ' + a.lift + ' · ' + transferText(a) + (a.depart ? ' · polazak ~' + a.depart + ' za ' + a.first_lift : ''), h('small', null, a.transfer_note || ''));
     const parts = [head, tr];
     if (st) {
-      const lab = v.past ? 'stanje tog dana u 14h' : (b && d === b.today ? 'stanje danas' : 'iz izveštaja ' + day(a.report_date) + ' (ne prognozira se)');
+      const lab = v.past ? 'stanje tog dana u podne' : (b && d === b.today ? 'stanje danas' : 'iz izveštaja ' + day(a.report_date) + ' (ne prognozira se)');
       parts.push(h('div', {class: 'bar', role: 'img', 'aria-label': st.pct_open + '% staza otvoreno'}, h('div', {style: 'width:' + Math.max(0, Math.min(100, num(st.pct_open))) + '%'})),
         h('div', {class: 'barl'}, st.pct_open + '% otvoreno · ' + st.km_open + ' od ' + st.km_total + ' km · ' + lab));
     } else parts.push(h('div', {class: 'na'}, 'Za ovaj dan nema zabeleženog stanja staza.'));
@@ -448,6 +449,19 @@ function renderSources() {
     secU.length ? h('li', null, h('b', null, 'Delovi skijališta: '), secU.map((x) => (/^\d{4}-\d{2}-\d{2}$/.test(x) ? day(x) : x)).join(', ')) : null);
 }
 
+function renderNotify() {
+  const t = S.trip.ntfy;
+  $('#obavestenja').hidden = !t; $('#bell').hidden = !t;
+  if (!t) return;
+  $('#ntfy-topic').textContent = t;
+  $('#ntfy-web').href = 'https://ntfy.sh/' + encodeURIComponent(t);
+  $('#ntfy-web').textContent = 'ntfy.sh/' + t;
+  $('#ntfy-copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(t); toast('Tema je kopirana. Nalepi je u ntfy.'); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('#ntfy-topic')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Tema je označena. Kopiraj je.'); }
+  };
+}
+
 function select(d) { S.sel = d; renderDays(); renderHero(); renderCards(); renderMatrix(); updateMap(); }
 
 function tabs() {
@@ -466,7 +480,7 @@ async function loadData() {
   S.scores = computeScores();
   S.checked = Date.now();
 }
-function renderAll() { renderHeader(); renderDays(); renderHero(); renderCards(); renderMatrix(); renderTrend(); renderInfo(); renderProfile(); renderTrips(); renderSources(); }
+function renderAll() { renderHeader(); renderDays(); renderHero(); renderCards(); renderMatrix(); renderTrend(); renderInfo(); renderProfile(); renderTrips(); renderSources(); renderNotify(); }
 
 /* Ručno osvežavanje: proveri brief.json; ako je stigao noviji izveštaj, učitaj sve ponovo. */
 async function refresh(manual) {

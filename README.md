@@ -6,14 +6,15 @@ Web aplikacija za ekipu: gde skijati danas i sutra, stanje staza po skijalištu 
 
 ## Kako se puni
 
-Podatke za aktivno putovanje svaki dan oko 14h osvežava Claude (zakazani zadatak). Upisuje JSON fajlove u `trips/<putovanje>/data/` i pravi commit u ovaj repo, a GitHub Pages zatim objavi novu verziju.
+Podatke za aktivno putovanje osvežava Claude (zakazani zadatak) četiri puta dnevno, oko 6, 9, 12 i 19h. Upisuje JSON fajlove u `trips/<putovanje>/data/` i pravi commit u ovaj repo, a GitHub Pages zatim objavi novu verziju.
 
 | Fajl | Šta sadrži | Izvor |
 |---|---|---|
 | `areas.json` | skijališta: otvorene staze i žičare, sneg, prva žičara i transfer od smeštaja, koordinate | skiresort.com, sno.co.uk, plan putovanja |
 | `forecast.json` | dnevna prognoza po skijalištu (srednja visina) | snow-forecast.com |
 | `sectors.json` | delovi skijališta i njihov status | valgardena.it, fassa.com, opis |
-| `history.json` | dnevni snimak stanja u 14h | Claude |
+| `history.json` | dnevni snimak stanja u podne | Claude |
+| `notify.json` | poslednja poruka za ekipu; GitHub Action `ntfy.yml` je šalje na ntfy temu iz `trip.json` | Claude |
 | `brief.json` | rezime dana, Sellaronda, lavine, trend snega | PeakVisor, valgardena.it |
 | `geo.json` | približna linija Sellaronde i tačke za mapu | Claude |
 
@@ -26,3 +27,7 @@ Svako putovanje je folder u `trips/` sa `trip.json` (destinacija, smeštaj, datu
 ## Ocena dana
 
 Ocena 0–100 za svako skijalište i dan: koliko je terena otvoreno (procenat i kilometri), vidljivost po prognozi, bonus za skijalište koje je novo za ekipu, minus za jak vetar i vožnju kolima. Težine su u `trip.json` (`scoring`).
+
+## Obaveštenja (ntfy)
+
+Kad osvežavanje upiše novu poruku u `trips/<putovanje>/data/notify.json`, GitHub Action `.github/workflows/ntfy.yml` je pošalje na ntfy.sh, na temu iz polja `ntfy` u `trip.json`. Ekipa instalira besplatnu aplikaciju ntfy i pretplati se na tu temu (uputstvo je u aplikaciji, deo Obaveštenja). Ručno pokretanje akcije (Actions → ntfy obaveštenje → Run workflow) ponovo šalje poslednju poruku.
