@@ -31,7 +31,7 @@ class H(osmium.SimpleHandler):
         if tags.get('piste:type') == 'downhill':
             self.rels.append((r.id, tags, [m.ref for m in r.members if m.type == 'w']))
 
-def main(src, rid, bbox):
+def main(src, rid, bbox, name=''):
     h = H()
     h.apply_file(src, locations=True)
     pistes, in_rel = [], set()
@@ -47,10 +47,10 @@ def main(src, rid, bbox):
         if w_id in in_rel or tags.get('piste:type') != 'downhill' or tags.get('area') == 'yes':
             continue
         pistes.append({'k': f'w{w_id}', 'n': tags.get('piste:name') or tags.get('name') or tags.get('ref') or '', 'd': tags.get('piste:difficulty', ''), 'l': [simplify(pts)]})
-    out = {'v': 1, 'region': rid, 'bbox': bbox, 'generated': datetime.datetime.utcnow().isoformat() + 'Z',
+    out = {'v': 1, 'region': rid, 'name': name, 'bbox': bbox, 'generated': datetime.datetime.utcnow().isoformat() + 'Z',
            'license': '© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)', 'pistes': pistes}
     json.dump(out, open(f'osm/pistes-{rid}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f'{rid}: {len(pistes)} staza ({len(h.rels)} relacija, {len(h.ways)} linija)')
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], json.loads(sys.argv[3]))
+    main(sys.argv[1], sys.argv[2], json.loads(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else '')
