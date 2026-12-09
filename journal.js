@@ -286,6 +286,23 @@ function pisteList(ps) {
   return h('div', {class: 'pistes'}, ...named.map(pisteChip), unnamed ? h('span', {class: 'na small'}, '+ ' + unnamed + ' bez naziva u OpenStreetMap-u') : null);
 }
 
+/* Zbir po grupi (društvo ili porodica): medijana i raspon 25–75 % visinske razlike i najveće brzine. */
+function groupStats(days, g) {
+  const ds = (days || []).filter((d) => d.group === g), q = (a, p) => a.length ? a[Math.floor(p * (a.length - 1))] : null;
+  const v = ds.filter((d) => d.vert && d.hours >= 3).map((d) => d.vert).sort((a, b) => a - b);
+  const h = ds.filter((d) => d.hours >= 3).map((d) => d.hours).sort((a, b) => a - b);
+  const m = ds.filter((d) => d.vmax).map((d) => d.vmax).sort((a, b) => a - b);
+  return {days: ds.length, v25: q(v, 0.25), v50: q(v, 0.5), v75: q(v, 0.75), h50: q(h, 0.5), m25: q(m, 0.25), m75: q(m, 0.75), mmax: m.length ? m[m.length - 1] : null};
+}
+const round100 = (x) => Math.round(x / 100) * 100;
+/* Rečenica za deo „Kako biramo za ekipu”, iz šifrovane istorije (samo kad je aplikacija otključana). */
+function crewLine() {
+  if (!S.ist || !S.ist.days || !S.ist.days.some((d) => d.group)) return null;
+  const g = groupStats(S.ist.days, 'drustvo');
+  if (!g.days || !g.v25) return null;
+  return 'Po Strava zapisima organizatora sa skijanja sa društvom (' + pl(g.days, 'dan', 'dana', 'dana') + '): obično ' + nf(round100(g.v25)) + '–' + nf(round100(g.v75)) + ' m visinske razlike dnevno, oko ' + String(Math.round(g.h50 * 2) / 2).replace('.', ',') + ' h na stazi i najveće brzine ' + g.m25 + '–' + g.m75 + ' km/h.';
+}
+
 function renderJournal() {
   const locked = !!S.lock, admin = isAdmin(), open = !!S.dk;
   const show = open || admin;
@@ -323,17 +340,26 @@ function renderHistory(open, admin) {
   const big = (n, l) => h('div', {class: 'big'}, h('strong', null, n), h('small', null, l));
   const parts = [
     h('div', {class: 'bigs'}, big(nf(T.days || 0), 'dana na snegu'), big(String(T.seasons || (I.seasons || []).length), 'sezona'), big(nf(T.km || 0), 'km'), big(T.vmax ? T.vmax.kmh + ' km/h' : '—', 'najbrže')),
+    groupBlock(I.days),
     T.vmax ? h('p', {class: 'small na'}, 'Najveća brzina: ' + T.vmax.resort + ', ' + day(T.vmax.date) + ' Vrednosti preko 110 km/h su izbačene kao GPS greške.') : null,
     h('h4', null, 'Sezone'),
     h('div', {class: 'seasons'}, ...(I.seasons || []).map((s) => h('div', {class: 'season'},
       h('div', {class: 'season-head'}, h('b', null, s.season), h('span', {class: 'na'}, pl(s.days, 'dan', 'dana', 'dana') + ', ' + nf(s.km) + ' km' + (s.vmax ? ', do ' + s.vmax + ' km/h' : ''))),
-      h('div', {class: 'chips'}, ...s.resorts.map((r) => h('span', {class: 'chip-s'}, r.name + ' ', h('b', null, String(r.days)))))))),
+      h('div', {class: 'chips'}, ...s.resorts.map((r) => h('span', {class: 'chip-s' + (r.group === 'porodica' ? ' fam' : ''), title: r.group === 'porodica' ? 'sa porodicom' : 'sa društvom'}, r.name + ' ', h('b', null, String(r.days)))))))),
+    (I.days || []).some((d) => d.group) ? h('p', {class: 'small na'}, 'Isprekidan okvir: skijanje sa porodicom.') : null,
     h('h4', null, 'Dolomiti po GPS-u'),
     h('p', {class: 'small'}, 'Vožene staze: ' + rid.length + ' (plavih ' + byDiff('blue') + ', crvenih ' + byDiff('red') + ', crnih ' + byDiff('black') + '), za ' + pl((I.dolomiti || []).length, 'dan', 'dana', 'dana') + '.'),
     h('details', {class: 'sec-det'}, h('summary', null, 'Sve vožene staze sa imenom'), pisteList(rid.filter((r) => r.name).sort((a, b) => a.name.localeCompare(b.name)))),
     h('p', {class: 'small na'}, 'Izvor: ' + (I.source || 'Strava') + '. Staze prepoznaje aplikacija iz OpenStreetMap-a, pa nazivi i boje zavise od tih podataka.')
   ];
   el.replaceChildren(...kids(parts));
+}
+
+function groupBlock(days) {
+  if (!(days || []).some((d) => d.group)) return null;
+  const col = (title, g) => h('div', {class: 'grp'}, h('b', null, title), h('span', null, pl(g.days, 'dan', 'dana', 'dana')),
+    h('span', null, g.v50 ? 'visinska razlika oko ' + nf(round100(g.v50)) + ' m na dan' : ''), h('span', null, g.m25 ? 'najveća brzina ' + g.m25 + '–' + g.m75 + ' km/h' : ''));
+  return h('div', {class: 'grps'}, col('Sa društvom', groupStats(days, 'drustvo')), col('Sa porodicom', groupStats(days, 'porodica')));
 }
 
 function renderLockBox(locked, admin) {
@@ -358,7 +384,7 @@ function wireJournal() {
   $('#hist-file').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const st = stat('#hist-status'); $('#hist-import').disabled = true;
-    try { const n = await importHistory(f, st); st(''); renderHistory(true, true); toast('Istorija je uvezena. Prepoznate vožene staze: ' + n + '.'); }
+    try { const n = await importHistory(f, st); st(''); renderHistory(true, true); renderProfile(); toast('Istorija je uvezena. Prepoznate vožene staze: ' + n + '.'); }
     catch (x) { st('Uvoz nije uspeo: ' + (x.message || x)); }
     finally { $('#hist-import').disabled = false; }
   });

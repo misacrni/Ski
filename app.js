@@ -467,7 +467,8 @@ function renderInfo() {
 
 function renderProfile() {
   const t = S.trip, W = t.scoring;
-  $('#team').replaceChildren(...t.team.map((x) => h('li', null, x)), h('li', null, 'Dan: prva žičara ' + t.day.first_lift + ', pauza ' + t.day.break + ', zatvaranje oko ' + t.day.last_lift + '.'));
+  const cl = typeof crewLine === 'function' ? crewLine() : null;
+  $('#team').replaceChildren(...t.team.map((x) => h('li', null, x)), h('li', null, 'Dan: prva žičara ' + t.day.first_lift + ', pauza ' + t.day.break + ', zatvaranje oko ' + t.day.last_lift + '.'), ...(cl ? [h('li', null, cl)] : []));
   const news = S.d.areas.filter((a) => a.new_for_team).map((a) => a.area).join(', ') || 'nijedno';
   $('#formula').textContent = 'Teren = pola procenta otvorenih staza + pola otvorenih kilometara (najviše 100). Vreme: sunce ' + W.weather_points.sun + ', malo oblaka ' + W.weather_points.partly + ', oblačno ' + W.weather_points.cloud + ', sneg ' + W.weather_points.snow +
     '. Ocena = ' + W.terrain_weight + ' × teren + ' + W.weather_weight + ' × vreme + ' + W.new_area_bonus + ' za novo skijalište − vetar (' + W.wind_penalty.map((p) => p.min_kmh + ' km/h: ' + p.points).join(', ') + ') − vožnja (1 poen na ' + W.drive_minutes_per_point + ' min, najviše ' + W.drive_penalty_max + '). Sveži sneg nema bonus jer ekipa voli tvrdu utabanu podlogu. Novo znači da organizator tu nije skijao po Strava zapisima od sezone 2019/20: ' + news + '.';
