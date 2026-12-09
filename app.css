@@ -336,3 +336,11 @@ body.locked{overflow:hidden}
 
 .fisline{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:8px 10px;border-radius:var(--r-sm);background:var(--soft)}
 .fis-badge{flex:0 0 auto;font:700 12px/1 var(--display);letter-spacing:.06em;padding:4px 6px;border-radius:6px;background:var(--ink);color:var(--snow);margin-top:1px}
+
+.daylist{display:grid;gap:2px;margin-top:6px}
+.dayrow{display:grid;grid-template-columns:5.6em 1fr auto auto;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.dr-res{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr-v{font-variant-numeric:tabular-nums}
+.grp-tog{font:600 13px var(--text);padding:4px 10px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+span.grp-tog{display:inline-flex;align-items:center;cursor:default}
+.grp-tog.fam{border-style:dashed;background:var(--soft)}
