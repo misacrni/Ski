@@ -1,5 +1,5 @@
-# Preuzima skijaške staze iz OpenStreetMap-a u osm/pistes-<oblast>.json, da aplikacija ne zavisi od Overpass servera.
-# Pokreće se kad se promeni osm/request.json ili ručno (Actions → OSM staze → Run workflow).
+# Preuzima skijaške staze iz OpenStreetMap-a (Geofabrik izvod za severoistok Italije) u osm/pistes-<oblast>.json,
+# da aplikacija ne zavisi od Overpass servera. Pokreće se kad se promeni osm/request.json ili ručno.
 name: OSM staze
 
 on:
@@ -18,11 +18,26 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Preuzmi staze
-        run: python3 .github/scripts/osm_pistes.py
+      - name: Alati
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool
+          pip install --quiet osmium
+      - name: Preuzmi izvod i izdvoj staze
+        run: |
+          set -euo pipefail
+          SRC=$(jq -r '.source' osm/request.json)
+          curl -sSfL --retry 3 -o /tmp/src.osm.pbf "$SRC"
+          jq -c '.regions[]' osm/request.json | while read -r reg; do
+            id=$(echo "$reg" | jq -r '.id'); bb=$(echo "$reg" | jq -c '.bbox')
+            b=$(echo "$reg" | jq -r '.bbox | "\(.[1]),\(.[0]),\(.[3]),\(.[2])"')
+            osmium extract -b "$b" /tmp/src.osm.pbf -o /tmp/reg.osm.pbf --overwrite
+            osmium tags-filter /tmp/reg.osm.pbf w/piste:type=downhill r/piste:type=downhill -o /tmp/pistes.osm.pbf --overwrite
+            python3 .github/scripts/osm_pistes.py /tmp/pistes.osm.pbf "$id" "$bb"
+          done
       - name: Sačuvaj u repo
         run: |
           git config user.name "github-actions[bot]"

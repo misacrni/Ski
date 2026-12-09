@@ -1,7 +1,7 @@
 {
- "note": "Oblasti za koje GitHub Action preuzima staze iz OpenStreetMap-a. Promena ovog fajla pokreće preuzimanje.",
- "requested": "2026-12-09T18:00:00+01:00",
- "tile": [0.1, 0.12],
+ "note": "Oblasti za koje GitHub Action pravi fajl sa stazama iz OpenStreetMap-a. Promena ovog fajla pokreće preuzimanje.",
+ "requested": "2026-12-09T18:20:00+01:00",
+ "source": "https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf",
  "regions": [
   {"id": "dolomiti", "bbox": [46.25, 11.40, 46.85, 12.45]}
  ]
