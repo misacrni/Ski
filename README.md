@@ -2,7 +2,7 @@
 
 Web aplikacija za ekipu: gde skijati danas i sutra, stanje staza po skijalištu i po delovima skijališta, prognoza, transfer od smeštaja i mapa sa reljefom i ski stazama. Radi na telefonu, tabletu i računaru, a na telefonu može da se doda na početni ekran.
 
-**Link:** https://misacrni.github.io/ski/
+**Link:** https://misacrni.github.io/Ski/
 
 ## Kako se puni
 
