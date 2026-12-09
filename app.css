@@ -353,4 +353,10 @@ span.grp-tog{display:inline-flex;align-items:center;cursor:default}
 .triprow small{color:var(--muted)}
 .grp-tog.mix{border-color:var(--glacier) var(--fair) var(--fair) var(--glacier)}
 .piste .x{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+/* Staza kao dugme: prikaz na mapi. */
+button.piste{font:inherit;font-size:14px;color:var(--ink);border:1px solid transparent;cursor:pointer;min-height:32px}
+button.piste:hover{border-color:var(--glacier)}
+button.piste:disabled{opacity:.6;cursor:progress}
+.map-piste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:10px 12px;border:2px solid var(--glacier);border-radius:var(--r-md);background:var(--panel);font-size:14px}
+.map-piste .piste{font-weight:600}
 .prev-day{padding:8px 0;border-bottom:1px solid var(--line)}

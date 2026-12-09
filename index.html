@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="app.css?v=20261210a">
+<link rel="stylesheet" href="app.css?v=20261210b">
 </head>
 <body>
 <div class="login" id="login" hidden>
@@ -55,7 +55,8 @@
 
   <section id="mapa" class="sec">
     <h2>Mapa i transfer od smeštaja</h2>
-    <p class="note">Reljef i ski staze su sa OpenTopoMap i OpenSnowMap. Tačke su prve žičare, obojene po oceni za izabrani dan. Dodirni tačku za transfer i rutu u Google Maps.</p>
+    <p class="note">Reljef i ski staze su sa OpenTopoMap i OpenSnowMap. Tačke su prve žičare, obojene po oceni za izabrani dan. Dodirni tačku za transfer i rutu u Google Maps. Staza iz dnevnika ili istorije se ovde prikaže kad je dodirneš.</p>
+    <div id="map-piste" class="map-piste" role="status" hidden></div>
     <div class="card map-card"><div id="map" class="map" aria-label="Mapa skijališta"></div></div>
     <div class="legend"><span><i class="sw hi"></i>ocena 70+</span><span><i class="sw mid"></i>50–69</span><span><i class="sw lo"></i>ispod 50</span><span><i class="ln"></i>Sellaronda (približno)</span><span>🏠 smeštaj</span></div>
   </section>
@@ -220,8 +221,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="crypto.js?v=20261210a"></script>
-<script src="journal.js?v=20261210a"></script>
-<script src="app.js?v=20261210a"></script>
+<script src="crypto.js?v=20261210b"></script>
+<script src="journal.js?v=20261210b"></script>
+<script src="app.js?v=20261210b"></script>
 </body>
 </html>
