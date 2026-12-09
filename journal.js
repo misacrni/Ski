@@ -360,7 +360,7 @@ async function importHistory(file, status) {
   const prev = (S.ist && S.ist.days) || [], manual = new Map(prev.filter((d) => d.groupManual).map((d) => [d.date, d.group]));
   const dates = new Set(imp.days.map((d) => d.date));
   const days = imp.days.map((d) => Object.assign({}, d, manual.has(d.date) ? {group: manual.get(d.date), groupManual: true} : {}))
-    .concat(prev.filter((d) => !dates.has(d.date) && d.src))
+    .concat(prev.filter((d) => !dates.has(d.date) && d.src && d.ps)) /* dan dodat starijom verzijom (bez staza) se dodaje ponovo */
     .sort((a, b) => (a.date < b.date ? -1 : 1));
   const ist = {v: 2, owner: imp.owner || 'Miloš', missing: imp.missing || '', updated: new Date().toISOString(), source: imp.source, note: imp.note, totals: imp.totals, seasons: imp.seasons, resorts: imp.resorts, days: days};
   rebuildAgg(ist);
