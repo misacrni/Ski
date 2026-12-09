@@ -1,12 +1,5 @@
 [
  {
-  "kind": "home",
-  "name": "Apartmani Evaldo",
-  "lat": 46.4979,
-  "lon": 11.875,
-  "note": "Via Mesdì 77/78, Arabba"
- },
- {
   "kind": "massif",
   "name": "Sella",
   "lat": 46.512,
