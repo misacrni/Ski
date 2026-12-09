@@ -98,7 +98,16 @@ async function fetchPistes(bb) {
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 100000);
       try {
         const r = await fetch(url, {method: 'POST', body: new URLSearchParams({data: q}), signal: ctl.signal});
-        if (r.ok) { const j = await r.json(); clearTimeout(tm); return parsePistes(j); }
+        if (r.ok) {
+          const txt = await r.text(); clearTimeout(tm);
+          let j = null; try { j = JSON.parse(txt); } catch (e) { j = null; }
+          if (j && Array.isArray(j.elements)) {
+            if (j.remark && /error/i.test(j.remark) && !j.elements.length) { last = 'server: ' + j.remark.slice(0, 80); continue; }
+            return parsePistes(j);
+          }
+          last = 'server nije vratio podatke (' + txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) + ')';
+          continue;
+        }
         last = 'server je vratio ' + r.status + (r.status === 429 ? ' (previše zahteva)' : r.status === 504 ? ' (preopterećen)' : '');
       } catch (e) { last = e.name === 'AbortError' ? 'isteklo vreme čekanja' : (e.message || 'nema veze'); }
       clearTimeout(tm);
