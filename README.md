@@ -1,0 +1,28 @@
+# Ski – dnevni izveštaj
+
+Web aplikacija za ekipu: gde skijati danas i sutra, stanje staza po skijalištu i po delovima skijališta, prognoza, transfer od smeštaja i mapa sa reljefom i ski stazama. Radi na telefonu, tabletu i računaru, a na telefonu može da se doda na početni ekran.
+
+**Link:** https://misacrni.github.io/ski/
+
+## Kako se puni
+
+Podatke za aktivno putovanje svaki dan oko 14h osvežava Claude (zakazani zadatak). Upisuje JSON fajlove u `trips/<putovanje>/data/` i pravi commit u ovaj repo, a GitHub Pages zatim objavi novu verziju.
+
+| Fajl | Šta sadrži | Izvor |
+|---|---|---|
+| `areas.json` | skijališta: otvorene staze i žičare, sneg, prva žičara i transfer od smeštaja, koordinate | skiresort.com, sno.co.uk, plan putovanja |
+| `forecast.json` | dnevna prognoza po skijalištu (srednja visina) | snow-forecast.com |
+| `sectors.json` | delovi skijališta i njihov status | valgardena.it, fassa.com, opis |
+| `history.json` | dnevni snimak stanja u 14h | Claude |
+| `brief.json` | rezime dana, Sellaronda, lavine, trend snega | PeakVisor, valgardena.it |
+| `geo.json` | približna linija Sellaronde i tačke za mapu | Claude |
+
+Mapa: © OpenStreetMap saradnici, OpenTopoMap (CC-BY-SA), OpenSnowMap (CC-BY-SA).
+
+## Putovanja
+
+Svako putovanje je folder u `trips/` sa `trip.json` (destinacija, smeštaj, datumi, ekipa, plan, težine ocene) i `data/`. Spisak je u `trips/index.json`; aktivno putovanje se otvara podrazumevano, a ostala preko `?trip=<id>`.
+
+## Ocena dana
+
+Ocena 0–100 za svako skijalište i dan: koliko je terena otvoreno (procenat i kilometri), vidljivost po prognozi, bonus za skijalište koje je novo za ekipu, minus za jak vetar i vožnju kolima. Težine su u `trip.json` (`scoring`).

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ski">
+<title>Ski – dnevni izveštaj</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero-top" id="vrh">
+  <svg class="peaks" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L48 70 L78 92 L130 30 L170 80 L196 58 L250 112 L282 82 L330 40 L362 74 L400 52 L400 120 Z"/></svg>
+  <div class="wrap">
+    <div class="trip-row">
+      <span class="kicker" id="trip-kicker">Ski izveštaj</span>
+      <nav class="topnav" aria-label="Delovi stranice">
+        <a href="#danas">Danas</a><a href="#skijalista">Skijališta</a><a href="#prognoza">Prognoza</a><a href="#istorija">3 dana</a><a href="#info">Info</a><a href="#izvori">Izvori</a>
+      </nav>
+      <select id="trip-select" class="trip-select" aria-label="Putovanje" hidden></select>
+    </div>
+    <h1 id="trip-title">Učitavam…</h1>
+    <p class="meta"><span id="updated">—</span> <span id="stale"></span></p>
+    <p class="lede" id="headline"></p>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <section id="danas" class="sec">
+    <div class="label">Izaberi dan. Tačka označava dan skijanja, a isprekidan okvir prethodni dan.</div>
+    <div class="days" id="days" role="group" aria-label="Dani"></div>
+    <div class="card hero" id="hero"></div>
+  </section>
+
+  <section id="mapa" class="sec">
+    <h2>Mapa i transfer od smeštaja</h2>
+    <p class="note">Reljef i ski staze su sa OpenTopoMap i OpenSnowMap. Tačke su prve žičare, obojene po oceni za izabrani dan. Dodirni tačku za transfer i rutu u Google Maps.</p>
+    <div class="card map-card"><div id="map" class="map" aria-label="Mapa skijališta"></div></div>
+    <div class="legend"><span><i class="sw hi"></i>ocena 70+</span><span><i class="sw mid"></i>50–69</span><span><i class="sw lo"></i>ispod 50</span><span><i class="ln"></i>Sellaronda (približno)</span><span>🏠 smeštaj</span></div>
+  </section>
+
+  <section id="skijalista" class="sec">
+    <h2>Skijališta · <span id="cards-day">—</span></h2>
+    <p class="note">Poređano po oceni. Za buduće dane staze su iz poslednjeg izveštaja (otvaranje staza se ne prognozira), menja se samo vreme.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="prognoza" class="sec">
+    <h2>Prognoza po danima</h2>
+    <p class="note">Najviša temperatura na srednjoj visini i novi sneg. Bleđe kolone su prethodni dani. Dodirni dan da ga izabereš.</p>
+    <div class="card"><div class="mwrap"><div class="matrix" id="matrix"></div></div></div>
+  </section>
+
+  <section id="istorija" class="sec">
+    <h2>Poslednja 3 dana</h2>
+    <p class="note">Otvorene staze (%) po danu i ukupan novi sneg po prognozi tih dana. Beleži se svaki dan u 14h.</p>
+    <div class="card" id="trend"></div>
+  </section>
+
+  <section id="info" class="sec">
+    <div class="grid2">
+      <div class="card"><h3>🔄 Sellaronda</h3><div id="sella"></div></div>
+      <div class="card"><h3>🚗 Put i naredni dani</h3><p id="outlook"></p></div>
+      <div class="card"><h3>❄️ Novi sneg narednih dana</h3><p id="snowtrend"></p></div>
+      <div class="card"><h3>⚠️ Lavine (van staza)</h3><p id="aval"></p></div>
+    </div>
+  </section>
+
+  <section id="ekipa" class="sec">
+    <div class="card">
+      <h2>Kako biramo za ekipu</h2>
+      <ul class="list" id="team"></ul>
+      <details class="details"><summary>Tačna formula ocene</summary><p id="formula"></p></details>
+    </div>
+  </section>
+
+  <section id="putovanja" class="sec">
+    <div class="card">
+      <h2>Putovanja i istorija skijanja</h2>
+      <ul class="list" id="trips"></ul>
+      <p class="note" id="history-note">Kad uvezemo tvoje Slopes/Strava zapise, ovde će biti skijališta i staze koje si već vozio, a nova će se sama označavati.</p>
+    </div>
+  </section>
+
+  <section id="izvori" class="sec">
+    <div class="card">
+      <h2>Izvori podataka</h2>
+      <ul class="list" id="sources"></ul>
+      <p class="note">Podatke svaki dan oko 14h osvežava Claude. Vreme vožnje i koordinate su okvirni, a rutu uvek proveri u Google Maps.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Navigacija">
+  <a href="#danas" data-tab="danas"><span>🏔️</span>Danas</a>
+  <a href="#mapa" data-tab="mapa"><span>🗺️</span>Mapa</a>
+  <a href="#skijalista" data-tab="skijalista"><span>⛷️</span>Skijališta</a>
+  <a href="#prognoza" data-tab="prognoza"><span>🌤️</span>Prognoza</a>
+  <a href="#info" data-tab="info"><span>ℹ️</span>Info</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

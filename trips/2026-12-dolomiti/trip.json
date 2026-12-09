@@ -1,0 +1,39 @@
+{
+ "id": "2026-12-dolomiti",
+ "name": "Dolomiti 2026",
+ "region": "Dolomiti Superski",
+ "dates": {"travel": "2026-12-12", "from": "2026-12-13", "to": "2026-12-17"},
+ "base": {"name": "Apartmani Evaldo", "address": "Via Mesdì 77/78, Arabba", "lat": 46.4979, "lon": 11.8750},
+ "day": {"first_lift": "8:30", "break": "oko 12h, do 45 min", "last_lift": "16:30"},
+ "team": [
+  "Napredni do profesionalni skijaši, race skije, brzo i mnogo kilometara.",
+  "Tvrde, utabane staze za carving; najviše crvene, uz crne i plave.",
+  "Volimo nove staze i skijališta."
+ ],
+ "plan": [
+  {"date": "2026-12-13", "ids": ["valgardena"], "txt": "Sellaronda do Secede"},
+  {"date": "2026-12-14", "ids": ["cortina"], "txt": "Cortina"},
+  {"date": "2026-12-15", "ids": ["carezza", "obereggen"], "txt": "Carezza + noćno Obereggen"},
+  {"date": "2026-12-16", "ids": ["plose"], "txt": "Plose (Trametsch)"},
+  {"date": "2026-12-17", "ids": ["civetta"], "txt": "Civetta, pa kući"}
+ ],
+ "scoring": {
+  "terrain_weight": 0.55,
+  "weather_weight": 0.45,
+  "weather_points": {"sun": 100, "partly": 85, "cloud": 55, "snow": 35},
+  "new_area_bonus": 8,
+  "wind_penalty": [{"min_kmh": 40, "points": 25}, {"min_kmh": 25, "points": 10}],
+  "drive_minutes_per_point": 4,
+  "drive_penalty_max": 20
+ },
+ "sources": [
+  {"what": "Staze, žičare, dubina snega", "label": "skiresort.com", "url": "https://www.skiresort.com/en/snow-reports/dolomiti-superski/"},
+  {"what": "Rezerva za staze i sneg", "label": "OnTheSnow", "url": "https://www.onthesnow.co.uk/dolomiti-superski/skireport"},
+  {"what": "Delovi Val Gardene i Sellaronda", "label": "valgardena.it", "url": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/"},
+  {"what": "Delovi Val di Fasse i Carezze", "label": "fassa.com", "url": "https://fassa.com/en/ski-lifts-slopes/lifts"},
+  {"what": "Prognoza po skijalištu", "label": "snow-forecast.com", "url": "https://www.snow-forecast.com/"},
+  {"what": "Lavine i sneg za 2 nedelje", "label": "PeakVisor", "url": "https://peakvisor.com/snow-report/dolomites"},
+  {"what": "Žičare kod Evalda", "label": "sno.co.uk", "url": "https://www.sno.co.uk/ski-holidays/apartments-evaldo_18599"},
+  {"what": "Mapa", "label": "OpenTopoMap i OpenSnowMap", "url": "https://opentopomap.org/"}
+ ]
+}

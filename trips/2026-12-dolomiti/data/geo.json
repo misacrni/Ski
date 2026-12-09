@@ -1,0 +1,167 @@
+[
+ {
+  "kind": "home",
+  "name": "Apartmani Evaldo",
+  "lat": 46.4979,
+  "lon": 11.875,
+  "note": "Via Mesdì 77/78, Arabba"
+ },
+ {
+  "kind": "massif",
+  "name": "Sella",
+  "lat": 46.512,
+  "lon": 11.818,
+  "rx_km": 4.2,
+  "ry_km": 3.2
+ },
+ {
+  "kind": "massif",
+  "name": "Marmolada",
+  "lat": 46.434,
+  "lon": 11.858,
+  "rx_km": 3.5,
+  "ry_km": 1.6
+ },
+ {
+  "kind": "massif",
+  "name": "Sassolungo",
+  "lat": 46.522,
+  "lon": 11.733,
+  "rx_km": 1.8,
+  "ry_km": 1.2
+ },
+ {
+  "kind": "pass",
+  "name": "Campolongo",
+  "lat": 46.5203,
+  "lon": 11.8728
+ },
+ {
+  "kind": "pass",
+  "name": "Pordoi",
+  "lat": 46.4878,
+  "lon": 11.8122
+ },
+ {
+  "kind": "pass",
+  "name": "Gardena",
+  "lat": 46.5497,
+  "lon": 11.8069
+ },
+ {
+  "kind": "pass",
+  "name": "Sella",
+  "lat": 46.5086,
+  "lon": 11.7569
+ },
+ {
+  "kind": "pass",
+  "name": "Falzarego",
+  "lat": 46.5189,
+  "lon": 12.0089
+ },
+ {
+  "kind": "pass",
+  "name": "Costalunga",
+  "lat": 46.4036,
+  "lon": 11.6125
+ },
+ {
+  "kind": "town",
+  "name": "Corvara",
+  "lat": 46.55,
+  "lon": 11.8727
+ },
+ {
+  "kind": "town",
+  "name": "Selva",
+  "lat": 46.5556,
+  "lon": 11.76
+ },
+ {
+  "kind": "town",
+  "name": "Canazei",
+  "lat": 46.4767,
+  "lon": 11.7708
+ },
+ {
+  "kind": "town",
+  "name": "Cortina",
+  "lat": 46.5405,
+  "lon": 12.1357
+ },
+ {
+  "kind": "town",
+  "name": "Alleghe",
+  "lat": 46.4067,
+  "lon": 12.0219
+ },
+ {
+  "kind": "town",
+  "name": "Bressanone",
+  "lat": 46.7156,
+  "lon": 11.6567
+ },
+ {
+  "kind": "town",
+  "name": "Vigo di Fassa",
+  "lat": 46.4189,
+  "lon": 11.6747
+ },
+ {
+  "kind": "road",
+  "name": "Arabba – Campolongo – Corvara",
+  "lat": null,
+  "lon": null,
+  "path": "46.4975,11.8745;46.5203,11.8728;46.55,11.8727"
+ },
+ {
+  "kind": "road",
+  "name": "Corvara – Passo Gardena – Selva",
+  "lat": null,
+  "lon": null,
+  "path": "46.55,11.8727;46.5531,11.855;46.5497,11.8069;46.5556,11.76"
+ },
+ {
+  "kind": "road",
+  "name": "Arabba – Pordoi – Canazei",
+  "lat": null,
+  "lon": null,
+  "path": "46.4975,11.8745;46.4878,11.8122;46.4767,11.7708"
+ },
+ {
+  "kind": "road",
+  "name": "Canazei – Passo Sella – Selva",
+  "lat": null,
+  "lon": null,
+  "path": "46.4767,11.7708;46.495,11.75;46.5086,11.7569;46.53,11.759;46.5556,11.76"
+ },
+ {
+  "kind": "road",
+  "name": "Arabba – Falzarego – Cortina",
+  "lat": null,
+  "lon": null,
+  "path": "46.4975,11.8745;46.4833,11.95;46.493,11.985;46.5189,12.0089;46.53,12.089;46.5405,12.1357"
+ },
+ {
+  "kind": "road",
+  "name": "Pieve – Caprile – Alleghe",
+  "lat": null,
+  "lon": null,
+  "path": "46.4833,11.95;46.4417,11.99;46.4067,12.0219"
+ },
+ {
+  "kind": "road",
+  "name": "Canazei – Vigo – Costalunga",
+  "lat": null,
+  "lon": null,
+  "path": "46.4767,11.7708;46.475,11.741;46.428,11.689;46.4189,11.6747;46.4036,11.6125"
+ },
+ {
+  "kind": "ski",
+  "name": "Sellaronda",
+  "lat": null,
+  "lon": null,
+  "path": "46.4975,11.8745;46.5203,11.8728;46.55,11.8727;46.5531,11.855;46.5497,11.8069;46.5556,11.76;46.53,11.759;46.5086,11.7569;46.48,11.775;46.4878,11.8122"
+ }
+]

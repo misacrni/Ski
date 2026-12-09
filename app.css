@@ -1,0 +1,204 @@
+/* Ski – dnevni izveštaj
+   Paleta: noćno alpsko plavo, sneg, enrosadira (ružičasti sjaj Dolomita u sumrak), boje staza.
+   Tipografija: Barlow Condensed za naslove i brojeve (kao planinske table), Barlow za tekst. */
+:root{
+  --snow:#f5f7fa; --panel:#ffffff; --ink:#14213d; --muted:#5d6b80; --line:#dce3ec; --soft:#eef2f7;
+  --glacier:#2f6fb3; --rose:#ef7c8e; --piste-red:#d7263d; --piste-black:#1b1b1f;
+  --good:#1e8e5a; --fair:#d98e04; --poor:#8a8f98;
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --text:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--snow:#0d1526;--panel:#141f35;--ink:#e9eef6;--muted:#9aa8bd;--line:#24324d;--soft:#1a2741;--glacier:#6aa5e8;--rose:#f292a2;--good:#43b37c;--fair:#e6a93a;--poor:#7d8796}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.5 var(--text);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--glacier);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--glacier);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2,h3{margin:0;font-family:var(--display);letter-spacing:.01em}
+h2{font-size:26px;font-weight:600;line-height:1.1;margin-bottom:4px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.note{color:var(--muted);font-size:14px;margin:0 0 12px;max-width:68ch}
+.label{color:var(--muted);font-size:14px;margin-bottom:8px}
+.sec{margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.na{color:var(--muted)}
+.err{color:var(--piste-red)}
+
+/* ---------- header: noćno nebo i vrhovi u enrosadiri ---------- */
+.hero-top{position:relative;overflow:hidden;color:#f4f7fb;background:#14213d;padding:calc(18px + env(safe-area-inset-top)) 0 34px}
+.hero-top::before{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,transparent,rgba(239,124,142,.28))}
+.hero-top .peaks{position:absolute;left:0;right:0;bottom:0;width:100%;height:84px;fill:#f5f7fa;opacity:.96}
+@media (prefers-color-scheme:dark){.hero-top .peaks{fill:#0d1526}}
+.hero-top .wrap{position:relative;padding-bottom:28px}
+.trip-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kicker{font-size:14px;color:#c9d4e6}
+.trip-select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:var(--r-sm);padding:5px 10px;font:500 14px var(--text)}
+.hero-top h1{font-size:clamp(34px,7vw,52px);font-weight:700;line-height:1;margin:8px 0 6px}
+.meta{margin:0;font-size:14px;color:#c9d4e6}
+.meta .warn{color:#ffd27a;font-weight:600}
+.lede{margin:12px 0 0;max-width:62ch;font-size:16px;color:#e8edf5}
+.topnav{display:none}
+.trip-row .kicker{flex:1;min-width:0}
+
+/* ---------- dani ---------- */
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
+.days::-webkit-scrollbar{display:none}
+.chip{position:relative;flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:66px;padding:8px 10px 7px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.chip b{font:600 17px/1.1 var(--display)}
+.chip i{font-style:normal;font-size:22px;line-height:1.2}
+.chip small{font-size:13px;color:var(--muted)}
+.chip.past{border-style:dashed;background:transparent}
+.chip.on{background:var(--ink);color:var(--snow);border-color:var(--ink)}
+.chip.on small{color:inherit;opacity:.75}
+.chip.trip::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+
+/* ---------- glavni izbor: ski karta ---------- */
+.hero{margin-top:12px;padding:0;border:0;background:none}
+.ticket{position:relative;display:grid;grid-template-columns:104px 1fr;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;left:96px;width:16px;height:16px;border-radius:50%;background:var(--snow);border:1px solid var(--line)}
+.ticket::before{top:-9px}.ticket::after{bottom:-9px}
+.stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:16px 8px;color:#fff;border-right:2px dashed rgba(255,255,255,.55)}
+.stub.hi{background:var(--good)}.stub.mid{background:var(--fair)}.stub.lo,.stub.na{background:var(--poor)}
+.stub span{font-size:13px;opacity:.9}
+.stub b{font:700 54px/0.95 var(--display);font-variant-numeric:tabular-nums}
+.stub small{font-size:12px;opacity:.85}
+.ticket-body{padding:14px 16px 14px 22px;min-width:0}
+.t-day{font-size:14px;color:var(--muted)}
+.t-name{font:700 clamp(30px,6vw,40px)/1 var(--display);margin:4px 0 8px}
+.t-why{font-size:15px}
+.t-transfer{margin-top:8px;font-size:14px;color:var(--muted)}
+.under{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:15px}
+.under b{font-weight:600}
+.score{display:inline-block;min-width:34px;text-align:center;padding:1px 8px;border-radius:999px;font:700 15px/1.5 var(--display);font-variant-numeric:tabular-nums;color:#fff;background:var(--poor)}
+.score.hi{background:var(--good)}.score.mid{background:var(--fair)}.score.na{background:var(--line);color:var(--muted)}
+.planmark{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--rose);margin-right:6px;vertical-align:0}
+
+/* ---------- mapa ---------- */
+.map-card{padding:0;overflow:hidden;border-radius:var(--r-lg)}
+.map{height:min(68vh,520px);min-height:340px;background:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sw.hi{background:var(--good)}.sw.mid{background:var(--fair)}.sw.lo{background:var(--poor)}
+.ln{display:inline-block;width:18px;border-top:3px dashed var(--good);margin-right:5px;vertical-align:3px}
+.pin-wrap{background:none;border:0}
+.pin{position:relative;width:0;height:0}
+.pin .dot{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);background:#8a8f98;color:#fff;font:700 14px/1 var(--display)}
+.pin.hi .dot{background:#1e8e5a}.pin.mid .dot{background:#d98e04}
+.pin.plan .dot{outline:3px solid #ef7c8e;outline-offset:2px}
+.pin .lbl{position:absolute;top:-12px;left:18px;white-space:nowrap;background:rgba(255,255,255,.94);color:#14213d;padding:1px 7px;border-radius:8px;font:600 15px/1.4 var(--display);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.pin.l .lbl{left:auto;right:18px}
+.pin.t .lbl{left:0;transform:translateX(-50%);top:-46px}
+.pin .lbl.minor{display:none}
+.z-near .pin .lbl.minor{display:block}
+.pin-home{font-size:22px;line-height:28px;text-align:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.leaflet-container{font-family:var(--text)}
+.leaflet-popup-content{font-size:14px;line-height:1.5;margin:10px 12px}
+
+/* ---------- kartice skijališta ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+.area{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--line)}
+.area.hi{border-left-color:var(--good)}.area.mid{border-left-color:var(--fair)}.area.lo{border-left-color:var(--poor)}
+.area.plan{box-shadow:0 0 0 2px var(--rose)}
+.area-top{display:flex;gap:10px;align-items:flex-start}
+.rank{flex:0 0 auto;font:600 20px/1 var(--display);color:var(--muted);width:22px;padding-top:4px;font-variant-numeric:tabular-nums}
+.area-name{flex:1;min-width:0;font:700 24px/1.05 var(--display)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;font-family:var(--text)}
+.tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.tag.plan{background:color-mix(in srgb,var(--rose) 22%,transparent);color:color-mix(in srgb,var(--rose) 70%,var(--ink))}
+.tag.new{background:color-mix(in srgb,var(--glacier) 15%,transparent);color:var(--glacier)}
+.area-top .score{font-size:20px;padding:2px 10px}
+.transfer{font-size:14px}
+.transfer small{display:block;color:var(--muted);font-size:13px}
+.bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bar>div{height:100%;border-radius:999px;background:var(--glacier)}
+.barl{font-size:13px;color:var(--muted);margin-top:-4px;font-variant-numeric:tabular-nums}
+.wx{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-sm);background:var(--soft)}
+.wx i{font-style:normal;font-size:26px}
+.wx small{display:block;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stats small{display:block;font-size:12px;color:var(--muted)}
+.stats strong{font:600 19px/1.2 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec-det{border-top:1px solid var(--line);padding-top:8px}
+.sec-det summary{cursor:pointer;font-size:14px;font-weight:600;padding:4px 0}
+.srow{padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.srow:last-of-type{border-bottom:0}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+.shead b{font:600 17px/1.2 var(--display)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--good);border-color:currentColor}
+.pill.warn{color:var(--fair);border-color:currentColor}
+.pill.bad{color:var(--piste-red);border-color:currentColor}
+.sfit{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:6px}
+
+/* ---------- prognoza po danima ---------- */
+.mwrap{overflow-x:auto;margin:-4px}
+.matrix{display:grid;gap:3px;min-width:max-content;font-size:13px;padding:4px}
+.mh{border:0;background:none;font:inherit;color:var(--muted);display:flex;flex-direction:column;align-items:center;padding:4px 2px;border-radius:8px;cursor:pointer}
+.mh b{color:var(--ink);font:600 16px/1.1 var(--display)}
+.mh.past{opacity:.65}
+.mh.on{background:var(--ink)}.mh.on b,.mh.on span{color:var(--snow)}
+.mname{position:sticky;left:0;z-index:1;background:var(--panel);display:flex;align-items:center;padding-right:8px;font:600 16px/1.05 var(--display);max-width:118px}
+.mc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:8px;font-variant-numeric:tabular-nums}
+.mc i{font-style:normal;font-size:18px}
+.mc b{font:600 16px/1.2 var(--display)}
+.mc small{font-weight:600;color:var(--glacier)}
+.mc.past{opacity:.65}
+.mc.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.mc.sun{background:color-mix(in srgb,#f5b301 20%,transparent)}
+.mc.partly{background:color-mix(in srgb,#f5b301 9%,transparent)}
+.mc.cloud{background:color-mix(in srgb,var(--muted) 12%,transparent)}
+.mc.snow{background:color-mix(in srgb,var(--glacier) 18%,transparent)}
+
+/* ---------- trend ---------- */
+.trow{display:grid;grid-template-columns:minmax(96px,1.2fr) 100px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.trow:last-child{border-bottom:0}
+.trow>div:first-child{font:600 17px/1.1 var(--display)}
+.trow strong{font:600 18px var(--display);font-variant-numeric:tabular-nums}
+
+/* ---------- info i liste ---------- */
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+.grid2 p{margin:0}
+.srow2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list{margin:8px 0 0;padding-left:18px}
+.list li{margin:5px 0}
+.details{margin-top:12px}
+.details summary{cursor:pointer;font-weight:600}
+.details p{color:var(--muted);font-size:14px}
+
+/* ---------- donja navigacija (telefon) ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;color:var(--muted);text-decoration:none;padding:3px 8px;border-radius:var(--r-sm);min-width:58px}
+.tabbar a span{font-size:20px}
+.tabbar a.on{color:var(--ink);font-weight:600;background:var(--soft)}
+
+/* ---------- tablet ---------- */
+@media (min-width:640px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ticket{grid-template-columns:132px 1fr}
+  .ticket::before,.ticket::after{left:124px}
+  .stub b{font-size:66px}
+}
+
+/* ---------- računar i veliki tablet: mapa stoji desno ---------- */
+@media (min-width:1024px){
+  body{padding-bottom:32px}
+  .tabbar{display:none}
+  .topnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .topnav a{color:#e8edf5;text-decoration:none;font:600 17px var(--display);padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
+  .topnav a:hover{background:rgba(255,255,255,.1)}
+  main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,42%);column-gap:24px;align-items:start}
+  main.wrap>.sec{grid-column:1}
+  main.wrap>#mapa{grid-column:2;grid-row:1 / span 8;position:sticky;top:16px;margin-top:28px}
+  #mapa .map{height:calc(100vh - 190px);max-height:none}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1400px){
+  .wrap{max-width:1400px}
+}
