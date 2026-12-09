@@ -7,12 +7,6 @@
   "from": "2026-12-13",
   "to": "2026-12-17"
  },
- "base": {
-  "name": "Apartmani Evaldo",
-  "address": "Via Mesdì 77/78, Arabba",
-  "lat": 46.4979,
-  "lon": 11.875
- },
  "day": {
   "first_lift": "8:30",
   "break": "oko 12h, do 45 min",
@@ -114,11 +108,6 @@
    "what": "Lavine i sneg za 2 nedelje",
    "label": "PeakVisor",
    "url": "https://peakvisor.com/snow-report/dolomites"
-  },
-  {
-   "what": "Žičare kod Evalda",
-   "label": "sno.co.uk",
-   "url": "https://www.sno.co.uk/ski-holidays/apartments-evaldo_18599"
   },
   {
    "what": "Mapa",
