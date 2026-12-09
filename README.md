@@ -49,4 +49,4 @@ Organizator u aplikaciji postavlja lozinku i deli je sa ekipom. Lozinka otključ
 
 Podaci o stazama, snegu i prognozi ostaju nešifrovani jer ih zakazano osvežavanje upisuje bez lozinke, a i inače su javni. Starije verzije fajlova u istoriji ovog repoa i dalje sadrže ono što je ranije bilo javno.
 
-Dnevnik: organizator izveze dan iz Slopesa kao GPX i doda ga u aplikaciji. Aplikacija u pregledaču preuzme staze iz OpenStreetMap-a (Overpass), prepozna vožene staze i označi nove. GPX i GPS tačke se ne objavljuju.
+Dnevnik: organizator izveze dan iz Slopesa kao GPX i doda ga u aplikaciji. Aplikacija u pregledaču prepozna vožene staze iz OpenStreetMap-a, izbroji prolaze i označi nove. Staze za skijališta iz istorije su u `osm/` (GitHub Action ih pravi iz Geofabrik izvoda, spisak u `osm/request.json`), a za ostala mesta aplikacija pita Overpass. GPX i GPS tačke se ne objavljuju.

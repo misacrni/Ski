@@ -86,6 +86,9 @@ const bboxOf = (pts, pad) => {
 };
 
 /* ---------- staze iz OpenStreetMap-a ---------- */
+/* Ćirilična imena (Kopaonik) prikazuju se latinicom. */
+const CYR = {'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'ђ': 'đ', 'е': 'e', 'ж': 'ž', 'з': 'z', 'и': 'i', 'ј': 'j', 'к': 'k', 'л': 'l', 'љ': 'lj', 'м': 'm', 'н': 'n', 'њ': 'nj', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'ћ': 'ć', 'у': 'u', 'ф': 'f', 'х': 'h', 'ц': 'c', 'ч': 'č', 'џ': 'dž', 'ш': 'š'};
+const latin = (x) => String(x || '').replace(/[\u0400-\u04FF]/g, (ch) => { const lo = ch.toLowerCase(), t = CYR[lo]; if (t === undefined) return ch; return ch === lo ? t : t.charAt(0).toUpperCase() + t.slice(1); });
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Staze (way) sa geometrijom i relacije (imenovane staze) bez geometrije: manji odgovor, manje grešaka. */
@@ -119,67 +122,71 @@ async function fetchPistes(bb) {
 }
 function parsePistes(j) {
   const els = (j && j.elements) || [], ways = new Map(), out = new Map(), inRel = new Set();
+  const wname = (t) => latin(t['piste:name'] || t.name || t.ref || ''), low = (x) => String(x || '').trim().toLowerCase();
   for (const el of els) if (el.type === 'way' && Array.isArray(el.geometry)) ways.set(el.id, el);
   for (const el of els) {
     if (el.type !== 'relation') continue;
-    const t = el.tags || {}, lines = [];
-    for (const m of el.members || []) { const w = m.type === 'way' && ways.get(m.ref); if (w) { lines.push(w.geometry.map((g) => [g.lat, g.lon])); inRel.add(w.id); } }
-    if (lines.length) out.set('r' + el.id, {key: 'r' + el.id, name: t.name || t['piste:name'] || t.ref || '', diff: t['piste:difficulty'] || '', lines: lines});
+    const t = el.tags || {}, rname = latin(t.name || t['piste:name'] || t.ref || '');
+    const mem = (el.members || []).filter((m) => m.type === 'way' && ways.has(m.ref)).map((m) => ways.get(m.ref));
+    if (!mem.length) continue;
+    /* Ture (Sellaronda, Grande Guerra…) idu preko mnogo staza sa svojim imenima: preskaču se, a delovi ostaju svoje staze. */
+    const lines = mem.map((w) => w.geometry.map((g) => [g.lat, g.lon]));
+    const len = lines.reduce((x, l) => x + l.reduce((y, q, i) => y + (i ? meters(l[i - 1], q) : 0), 0), 0);
+    const other = new Set(mem.map((w) => low(wname(w.tags || {}))).filter((n) => n && n !== low(rname)));
+    if (len > 12000 || other.size >= 3) continue;
+    out.set('r' + el.id, {key: 'r' + el.id, name: rname, diff: t['piste:difficulty'] || '', lines: lines});
+    mem.forEach((w) => { const n = low(wname(w.tags || {})); if (!n || n === low(rname)) inRel.add(w.id); });
   }
   for (const [id, el] of ways) {
     if (inRel.has(id)) continue;
     const t = el.tags || {};
-    if (t.area === 'yes') continue;
-    out.set('w' + id, {key: 'w' + id, name: t['piste:name'] || t.name || t.ref || '', diff: t['piste:difficulty'] || '', lines: [el.geometry.map((g) => [g.lat, g.lon])]});
+    if (t.area === 'yes' || t['piste:type'] !== 'downhill') continue;
+    out.set('w' + id, {key: 'w' + id, name: wname(t), diff: t['piste:difficulty'] || '', lines: [el.geometry.map((g) => [g.lat, g.lon])]});
   }
   return [...out.values()];
 }
-/* Staze iz repoa (osm/pistes-*.json, preuzima ih GitHub Action), da pregledač ne zavisi od Overpass servera. */
-let OSM = null;
-async function osmData() {
-  if (OSM !== null) return OSM;
-  const c = repoCfg(), name = 'osm/pistes-dolomiti.json';
+/* Staze iz repoa: osm/index.json navodi skijališta (okvir i fajl), a fajlove pravi GitHub Action iz Geofabrik izvoda,
+   da pregledač ne zavisi od Overpass servera. Van tih skijališta ostaje Overpass. */
+let OSMI = null; const OSMF = new Map();
+async function repoJson(name) {
+  const c = repoCfg();
   for (const u of [name, 'https://raw.githubusercontent.com/' + c.owner + '/' + c.repo + '/' + c.branch + '/' + name]) {
-    try { const r = await fetch(u + '?v=' + Date.now(), {cache: 'no-store'}); if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.pistes)) { OSM = j; return OSM; } } } catch (e) { /* sledeći izvor */ }
+    try { const r = await fetch(u + '?v=' + Date.now(), {cache: 'no-store'}); if (r.ok) return await r.json(); } catch (e) { /* sledeći izvor */ }
   }
-  OSM = false; return OSM;
+  return null;
 }
-const within = (bb, r) => bb[0] >= r[0] && bb[1] >= r[1] && bb[2] <= r[2] && bb[3] <= r[3];
-async function pistesFor(bb) {
-  const o = await osmData();
-  if (o && within(bb, o.bbox)) {
-    return o.pistes.filter((p) => p.l.some((line) => line.some((q) => q[0] >= bb[0] && q[0] <= bb[2] && q[1] >= bb[1] && q[1] <= bb[3])))
-      .map((p) => ({key: p.k, name: p.n, diff: p.d, lines: p.l}));
+async function osmIndex() {
+  if (OSMI) return OSMI;
+  const j = await repoJson('osm/index.json');
+  OSMI = j && Array.isArray(j.regions) ? j.regions : [{id: 'dolomiti', name: 'Dolomiti Superski', bbox: [46.25, 11.40, 46.85, 12.45], file: 'osm/pistes-dolomiti.json'}];
+  return OSMI;
+}
+async function osmRegion(reg) {
+  if (!OSMF.has(reg.id)) { const j = await repoJson(reg.file); OSMF.set(reg.id, j && Array.isArray(j.pistes) ? j : false); }
+  return OSMF.get(reg.id);
+}
+const inBox = (p, b) => p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3];
+/* Skijalište u čijem okviru je većina tačaka dana (vožnja do skijališta se ne računa). */
+async function regionOf(pts) {
+  let best = null, bn = 0;
+  for (const r of await osmIndex()) { let n = 0; for (const p of pts) if (inBox(p, r.bbox)) n++; if (n > bn) { bn = n; best = r; } }
+  return best && bn >= pts.length * 0.5 ? best : null;
+}
+/* Tačke u krugu od 15 km oko medijane, da put autom ne raširi okvir za upit. */
+function corePts(pts) {
+  const med = (a) => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
+  const c = [med(pts.map((p) => p[0])), med(pts.map((p) => p[1]))], k = pts.filter((p) => meters(p, c) <= 15000);
+  return k.length ? k : pts;
+}
+async function pistesNear(pts) {
+  const reg = await regionOf(pts), o = reg && await osmRegion(reg);
+  if (o) {
+    const bb = bboxOf(pts.filter((p) => inBox(p, reg.bbox)), 0.005);
+    return o.pistes.filter((p) => p.l.some((line) => line.some((q) => inBox(q, bb)))).map((p) => ({key: p.k, name: latin(p.n), diff: p.d, lines: p.l}));
   }
-  return fetchPistes(bb);
+  return fetchPistes(bboxOf(corePts(pts), 0.005));
 }
 
-/* Dani u istoj oblasti dele jedan upit: okviri koji se preklapaju spajaju se. */
-function clusterBoxes(dayPts, pad) {
-  const boxes = dayPts.filter((p) => p.length).map((p) => bboxOf(p, pad));
-  const hit = (a, c) => !(a[2] < c[0] || c[2] < a[0] || a[3] < c[1] || c[3] < a[1]);
-  let merged = true;
-  while (merged) {
-    merged = false;
-    for (let i = 0; i < boxes.length && !merged; i++) for (let k = i + 1; k < boxes.length && !merged; k++) {
-      if (hit(boxes[i], boxes[k])) { const a = boxes[i], c = boxes[k]; boxes[i] = [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[2], c[2]), Math.max(a[3], c[3])]; boxes.splice(k, 1); merged = true; }
-    }
-  }
-  return boxes;
-}
-/* Veliku oblast deli na manje pločice (do 0,08° x 0,1°) i zadržava samo one kroz koje prolazi trag. */
-function tiles(boxes, dayPts) {
-  const all = dayPts.flat(), out = [];
-  for (const b of boxes) {
-    const nLat = Math.max(1, Math.ceil((b[2] - b[0]) / 0.08)), nLon = Math.max(1, Math.ceil((b[3] - b[1]) / 0.1));
-    const dLat = (b[2] - b[0]) / nLat, dLon = (b[3] - b[1]) / nLon;
-    for (let i = 0; i < nLat; i++) for (let k = 0; k < nLon; k++) {
-      const t = [b[0] + i * dLat, b[1] + k * dLon, b[0] + (i + 1) * dLat, b[1] + (k + 1) * dLon].map((x) => Math.round(x * 1e4) / 1e4);
-      if (all.some((p) => p[0] >= t[0] - 0.003 && p[0] <= t[2] + 0.003 && p[1] >= t[1] - 0.003 && p[1] <= t[3] + 0.003)) out.push(t);
-    }
-  }
-  return out;
-}
 /* Staza je vožena ako je spust prešao bar 60 % staze duže od 200 m (i bar 150 m po njoj) ili bar 600 m bilo koje staze;
    kratki spojevi i staze pored kojih se samo prošlo se ne broje. Prolaz = jedan spust (između dve žičare)
    koji je prešao bar 150 m staze ili trećinu kraće staze. Tačke su [lat, lon] ili [lat, lon, vreme]. */
@@ -215,8 +222,9 @@ function matchPistes(pistes, pts) {
   }
   return res;
 }
-/* Ista staza je u OpenStreetMap-u često podeljena na više delova sa istim imenom: grupiše ih po imenu i boji. */
-const gkey = (p) => (p.name ? p.name.trim().toLowerCase() : '#' + p.key) + '|' + (p.diff || '');
+/* Ista staza je u OpenStreetMap-u često podeljena na više delova sa istim imenom: grupiše ih po imenu i boji
+   (novice i easy su obe plave). */
+const gkey = (p) => (p.name ? p.name.trim().toLowerCase() : '#' + p.key) + '|' + diffCls(p.diff);
 function groupPistes(ps) {
   const m = new Map();
   for (const p of ps) {
@@ -226,14 +234,33 @@ function groupPistes(ps) {
   }
   return [...m.values()].map((x) => ({name: x.name, diff: x.diff, passes: x.runs.size || x.n || 1, novo: x.novo, key: x.key}));
 }
-/* Zbir po stazi (ime i boja) za istoriju: prolazi, dani i prvi dan. */
-function addNamed(ist, date, ps) {
-  ist.named = ist.named || {};
+/* Zbir po stazi (skijalište, ime i boja) za istoriju: prolazi, dani i prvi dan. */
+function addNamed(acc, date, ps, resort) {
+  acc.named = acc.named || {};
+  const res = resort || 'Nepoznato skijalište';
   for (const gp of groupPistes(ps)) {
     if (!gp.name) continue;
-    const r = ist.named[gp.key] || (ist.named[gp.key] = {name: gp.name, diff: gp.diff, passes: 0, days: 0, first: date});
+    const k = res + '|' + gp.key;
+    const r = acc.named[k] || (acc.named[k] = {name: gp.name, diff: gp.diff, resort: res, passes: 0, days: 0, first: date});
     r.passes += gp.passes; r.days += 1; if (date < r.first) r.first = date;
   }
+}
+/* Staze dana u istoriji čuvaju se sažeto: k = OSM ključ, n = ime, d = težina, r = spustovi u kojima je prođena. */
+const packPs = (ps) => (ps || []).map((p) => ({k: p.key, n: p.name, d: p.diff, r: p.runs || []}));
+const unpackPs = (ps) => (ps || []).map((p) => ({key: p.k, name: p.n, diff: p.d, runs: p.r}));
+/* Zbirovi (vožene staze i staze po imenu) računaju se iznova iz dana, pa ponovni uvoz ili dodat dan ne dupliraju ništa. */
+function rebuildAgg(ist) {
+  const ridden = {}, acc = {};
+  for (const d of ist.days || []) {
+    if (!d.ps) continue;
+    const ps = unpackPs(d.ps);
+    ps.forEach((p) => { const r = ridden[p.key] || (ridden[p.key] = {name: p.name, diff: p.diff, first: d.date, count: 0}); r.count++; if (d.date < r.first) r.first = d.date; });
+    addNamed(acc, d.date, ps, d.resort);
+  }
+  ist.ridden = ridden; ist.named = acc.named || {};
+  const vm = (ist.days || []).filter((d) => d.vmax && d.vmax <= 110).sort((a, b) => b.vmax - a.vmax)[0];
+  ist.totals = Object.assign({}, ist.totals, {vmax: vm ? {kmh: vm.vmax, date: vm.date, resort: vm.resort} : null});
+  if ((ist.days || []).filter((d) => d.season === '2019/20').length >= 4) ist.missing = '';
 }
 
 /* ---------- GitHub: čitanje i upis fajla (organizator) ---------- */
@@ -322,40 +349,26 @@ async function setPassword(pw) {
 }
 
 /* ---------- uvoz istorije (fajl koji je pripremio Claude) ---------- */
+/* Fajl ima dane sa već prepoznatim stazama (isti postupak kao u aplikaciji), bez GPS tačaka. Ručne oznake društvo/porodica
+   i dani dodati kasnije (GPX, dnevnik) ostaju. */
 async function importHistory(file, status) {
   let imp;
   try { imp = JSON.parse(await file.text()); } catch (e) { throw new Error('fajl nije ispravan JSON (izaberi Ski-istorija-uvoz.json)'); }
-  if (!imp || imp.kind !== 'ski-istorija-uvoz' || !Array.isArray(imp.dolomiti)) throw new Error('ovo nije fajl za uvoz istorije (izaberi Ski-istorija-uvoz.json)');
-  const ridden = {}, days = [], acc = {};
-  let pistes = [], pisteErr = null;
-  const dayPts = imp.dolomiti.map((d) => d.pts), all = dayPts.flat();
-  status('Učitavam staze…');
-  const local = await osmData();
-  const boxes = local && all.length && within(bboxOf(all, 0.008), local.bbox) ? [bboxOf(all, 0.008)] : tiles(clusterBoxes(dayPts, 0.008), dayPts);
-  try {
-    for (let i = 0; i < boxes.length; i++) {
-      if (!local) status('Preuzimam staze iz OpenStreetMap-a, oblast ' + (i + 1) + ' od ' + boxes.length + '…');
-      const got = await pistesFor(boxes[i]);
-      const seen = new Set(pistes.map((p) => p.key));
-      got.forEach((p) => { if (!seen.has(p.key)) pistes.push(p); });
-      if (!local && i < boxes.length - 1) await sleep(1200);
-    }
-  } catch (e) { pisteErr = e.message || String(e); pistes = []; }
-  imp.dolomiti.forEach((d, i) => {
-    status('Prepoznajem staze: dan ' + (i + 1) + ' od ' + imp.dolomiti.length + '…');
-    const got = pistes.length ? matchPistes(pistes, d.pts) : [];
-    got.forEach((p) => { const r = ridden[p.key] || (ridden[p.key] = {name: p.name, diff: p.diff, first: d.date, count: 0}); r.count++; if (d.date < r.first) r.first = d.date; });
-    addNamed(acc, d.date, got);
-    days.push({date: d.date, areas: d.areas, zones: (d.zones || []).map((z) => z.zone), pistes: got.map((p) => p.key)});
-  });
-  const old = new Map(((S.ist && S.ist.days) || []).filter((d) => d.groupManual).map((d) => [d.date, d.group]));
-  (imp.days || []).forEach((d) => { if (old.has(d.date)) { d.group = old.get(d.date); d.groupManual = true; } });
-  const ist = {v: 1, owner: imp.owner || 'Miloš', missing: imp.missing || '', updated: new Date().toISOString(), source: imp.source, note: imp.note, totals: imp.totals, seasons: imp.seasons, resorts: imp.resorts, days: imp.days, dolomiti: days, ridden: ridden, named: acc.named || {}, pistes_pending: !!pisteErr};
+  if (!imp || imp.kind !== 'ski-istorija-uvoz' || !Array.isArray(imp.days)) throw new Error('ovo nije fajl za uvoz istorije (izaberi Ski-istorija-uvoz.json)');
+  if (!imp.days.some((d) => Array.isArray(d.ps))) throw new Error('ovo je stariji fajl za uvoz, bez staza za sva skijališta. Izaberi najnoviji Ski-istorija-uvoz.json');
+  status('Spajam dane…');
+  const prev = (S.ist && S.ist.days) || [], manual = new Map(prev.filter((d) => d.groupManual).map((d) => [d.date, d.group]));
+  const dates = new Set(imp.days.map((d) => d.date));
+  const days = imp.days.map((d) => Object.assign({}, d, manual.has(d.date) ? {group: manual.get(d.date), groupManual: true} : {}))
+    .concat(prev.filter((d) => !dates.has(d.date) && d.src))
+    .sort((a, b) => (a.date < b.date ? -1 : 1));
+  const ist = {v: 2, owner: imp.owner || 'Miloš', missing: imp.missing || '', updated: new Date().toISOString(), source: imp.source, note: imp.note, totals: imp.totals, seasons: imp.seasons, resorts: imp.resorts, days: days};
+  rebuildAgg(ist);
   status('Objavljujem šifrovanu istoriju…');
   S.pendingIst = ist;
   await sealPut(PATHS.ist, ist, 'Istorija skijanja (šifrovano)');
   S.ist = ist; S.pendingIst = null;
-  return {n: Object.keys(ridden).length, pisteErr: pisteErr};
+  return {n: Object.keys(ist.named).length, days: days.length, kept: days.length - imp.days.length};
 }
 
 /* ---------- dani iz GPX-a (jedan ili više fajlova odjednom) ---------- */
@@ -388,7 +401,7 @@ async function analyzeDays(files, status, keep) {
   for (const it of uniq) {
     status('Prepoznajem staze: ' + day(it.date) + '…');
     let got = [], pisteErr = null;
-    try { got = matchPistes(await pistesFor(bboxOf(it.dp, 0.005)), it.dp); } catch (e) { pisteErr = e.message || String(e); }
+    try { got = matchPistes(await pistesNear(it.dp), it.dp); } catch (e) { pisteErr = e.message || String(e); }
     const prior = ((S.log && S.log.days) || []).filter((d) => d.date < it.date).flatMap((d) => d.pistes);
     const seen = new Set([...Object.entries(ridden).filter(([, r]) => r.first < it.date).map(([k]) => k), ...prior.map((p) => p.key), ...batch]);
     const seenNames = new Set([...Object.values(ridden).filter((r) => r.first < it.date && r.name).map((r) => gkey(r)), ...prior.filter((p) => p.name).map(gkey), ...[...batchNames]]);
@@ -401,10 +414,6 @@ async function analyzeDays(files, status, keep) {
   return {days: out, skipped: skipped};
 }
 const stripDay = (d) => { const x = Object.assign({}, d); delete x.kmAll; delete x.hours; delete x.pisteErr; delete x.resort; return x; };
-function addRidden(ist, d) {
-  ist.ridden = ist.ridden || {};
-  d.pistes.forEach((p) => { const r = ist.ridden[p.key]; if (!r) ist.ridden[p.key] = {name: p.name, diff: p.diff, first: d.date, count: 1}; else if (r.first !== d.date) { r.count = (r.count || 0) + 1; if (d.date < r.first) r.first = d.date; } });
-}
 async function saveDays(list, notify) {
   const log = S.log || {v: 1, trip: S.trip.id, days: []}, dates = new Set(list.map((d) => d.date));
   log.days = log.days.filter((x) => !dates.has(x.date)).concat(list.map(stripDay)).sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -412,7 +421,16 @@ async function saveDays(list, notify) {
   const label = list.length === 1 ? list[0].date : list[0].date + '…' + list[list.length - 1].date;
   await sealPut(PATHS.log(), log, 'Dnevnik ' + label + ' (šifrovano)');
   S.log = log;
-  if (S.ist) { list.forEach((d) => { addRidden(S.ist, d); addNamed(S.ist, d.date, d.pistes); }); S.ist.updated = new Date().toISOString(); await sealPut(PATHS.ist, S.ist, 'Istorija: staze ' + label + ' (šifrovano)'); }
+  if (S.ist) {
+    const res = S.trip.region || 'Dolomiti Superski';
+    for (const d of list) {
+      const x = {date: d.date, season: seasonOf(d.date), resort: res, km: d.kmAll, vmax: d.vmax <= 110 ? d.vmax : null, vert: d.vert, hours: d.hours, group: 'drustvo', src: 'dnevnik', ps: packPs(d.pistes)};
+      const i = S.ist.days.findIndex((y) => y.date === d.date);
+      if (i < 0) S.ist.days.push(x); else if (S.ist.days[i].src) S.ist.days[i] = Object.assign(x, {group: S.ist.days[i].group, groupManual: S.ist.days[i].groupManual}); else S.ist.days[i].ps = x.ps;
+    }
+    S.ist.days.sort((a, b) => (a.date < b.date ? -1 : 1)); rebuildAgg(S.ist); S.ist.updated = new Date().toISOString();
+    await sealPut(PATHS.ist, S.ist, 'Istorija: dan iz dnevnika ' + label + ' (šifrovano)');
+  }
   if (notify) {
     const lines = list.map((d) => { const gp = groupPistes(d.pistes), nw = gp.filter((p) => p.novo && p.name); return day(d.date) + ': ' + pl(gp.length, 'staza', 'staze', 'staza') + ', ' + pl(gp.filter((p) => p.novo).length, 'nova', 'nove', 'novih') + (nw.length ? ' (' + nw.slice(0, 8).map((p) => p.name).join(', ') + ')' : '') + '.'; });
     await ghPut(S.base + 'data/notify.json', JSON.stringify({id: new Date().toISOString(), title: 'Dnevnik ' + (list.length === 1 ? day(list[0].date) : pl(list.length, 'dan', 'dana', 'dana')), message: lines.join('\n').slice(0, 900), tags: ['skier', 'memo'], priority: 3, click: 'https://misacrni.github.io/Ski/#dnevnik'}, null, 1) + '\n', 'Obaveštenje: dnevnik ' + label);
@@ -425,15 +443,11 @@ async function addHistoryDays(files, status) {
   for (const d of r.days) {
     if (have.has(d.date)) { r.skipped.push(day(d.date) + ' već postoji u istoriji'); continue; }
     const resort = d.resort || (d.areas.length ? 'Dolomiti Superski' : 'Nepoznato skijalište');
-    S.ist.days.push({date: d.date, season: seasonOf(d.date), resort: resort, km: d.kmAll, vmax: d.vmax <= 110 ? d.vmax : null, vert: d.vert, hours: d.hours, group: FAMILY.includes(resort) ? 'porodica' : 'drustvo', src: 'gpx'});
-    addRidden(S.ist, d); addNamed(S.ist, d.date, d.pistes);
-    if (d.areas.length) (S.ist.dolomiti = S.ist.dolomiti || []).push({date: d.date, areas: d.areas.map(areaLabel), zones: [], pistes: d.pistes.map((p) => p.key)});
-    if (S.ist.totals && d.vmax <= 110 && (!S.ist.totals.vmax || d.vmax > S.ist.totals.vmax.kmh)) S.ist.totals.vmax = {kmh: d.vmax, date: d.date, resort: resort};
+    S.ist.days.push({date: d.date, season: seasonOf(d.date), resort: resort, km: d.kmAll, vmax: d.vmax <= 110 ? d.vmax : null, vert: d.vert, hours: d.hours, group: FAMILY.includes(resort) ? 'porodica' : 'drustvo', src: 'gpx', ps: packPs(d.pistes)});
     added.push(d); have.add(d.date);
   }
   if (added.length) {
-    S.ist.days.sort((a, b) => (a.date < b.date ? -1 : 1));
-    if (S.ist.days.filter((d) => d.season === '2019/20').length >= 4) S.ist.missing = '';
+    S.ist.days.sort((a, b) => (a.date < b.date ? -1 : 1)); rebuildAgg(S.ist);
     S.ist.updated = new Date().toISOString();
     status('Objavljujem šifrovanu istoriju…');
     await sealPut(PATHS.ist, S.ist, 'Istorija: ' + pl(added.length, 'dan', 'dana', 'dana') + ' iz GPX-a (šifrovano)');
@@ -447,7 +461,13 @@ const outsideTrip = (days) => (days || []).filter((d) => !inTrip(d.date));
 async function removeDay(date) {
   if (!S.log) return;
   S.log.days = S.log.days.filter((d) => d.date !== date); S.log.updated = new Date().toISOString();
-  try { await sealPut(PATHS.log(), S.log, 'Dnevnik: obrisan ' + date + ' (šifrovano)'); renderJournal(); toast('Dan je obrisan iz dnevnika.'); }
+  const inIst = S.ist && S.ist.days.some((d) => d.date === date && d.src === 'dnevnik');
+  if (inIst) { S.ist.days = S.ist.days.filter((d) => !(d.date === date && d.src === 'dnevnik')); rebuildAgg(S.ist); S.ist.updated = new Date().toISOString(); }
+  try {
+    await sealPut(PATHS.log(), S.log, 'Dnevnik: obrisan ' + date + ' (šifrovano)');
+    if (inIst) await sealPut(PATHS.ist, S.ist, 'Istorija: obrisan ' + date + ' (šifrovano)');
+    renderJournal(); toast('Dan je obrisan iz dnevnika.');
+  }
   catch (x) { toast('Nije obrisano: ' + (x.message || x)); }
 }
 async function moveToHistory() {
@@ -456,11 +476,10 @@ async function moveToHistory() {
   for (const d of out) {
     if (!have.has(d.date)) {
       const m = /(?:skiing|riding|day) at (.+)$/i.exec(d.slopes || ''), resort = m ? m[1].trim() : (d.areas && d.areas.length ? 'Dolomiti Superski' : 'Nepoznato skijalište');
-      S.ist.days.push({date: d.date, season: seasonOf(d.date), resort: resort, km: d.km, vmax: d.vmax <= 110 ? d.vmax : null, vert: d.vert, hours: null, group: FAMILY.includes(resort) ? 'porodica' : 'drustvo', src: 'gpx'});
+      S.ist.days.push({date: d.date, season: seasonOf(d.date), resort: resort, km: d.km, vmax: d.vmax <= 110 ? d.vmax : null, vert: d.vert, hours: null, group: FAMILY.includes(resort) ? 'porodica' : 'drustvo', src: 'gpx', ps: packPs(d.pistes)});
     }
   }
-  S.ist.days.sort((a, b) => (a.date < b.date ? -1 : 1));
-  if (S.ist.days.filter((d) => d.season === '2019/20').length >= 4) S.ist.missing = '';
+  S.ist.days.sort((a, b) => (a.date < b.date ? -1 : 1)); rebuildAgg(S.ist);
   S.ist.updated = new Date().toISOString();
   S.log.days = S.log.days.filter((d) => inTrip(d.date)); S.log.updated = new Date().toISOString();
   try {
@@ -478,10 +497,14 @@ const kids = (arr) => arr.filter((x) => x != null && x !== false);
 /* Dugme koje odmah otvara prijavu organizatora, da se ne traži na dnu stranice. */
 const orgBtn = () => h('button', {type: 'button', class: 'btn small', onclick: () => { $('#admin-token').value = ''; openDlg('#admin-dialog'); }}, 'Prijavi se kao organizator');
 const areaLabel = (id) => (AREA_REF[id] ? shortName(areaName(id)) : id);
-function pisteChip(p) { return h('span', {class: 'piste ' + diffCls(p.diff), title: p.passes ? pl(p.passes, 'prolaz', 'prolaza', 'prolaza') : ''}, h('i', {'aria-hidden': 'true'}), p.name || 'bez naziva', p.passes > 1 ? h('span', {class: 'x'}, ' ×' + p.passes) : null, p.novo ? h('b', null, ' novo') : null); }
-/* Staze grupisane po imenu i boji, sa brojem prolaza; bez imena se samo broje. */
+const pisteName = (n) => (!n ? 'bez naziva' : /^\d+[a-z]?$/i.test(n.trim()) ? 'Staza ' + n.trim() : n);
+function pisteChip(p) {
+  const n = p.passes || 1, tip = diffName(p.diff) + ', ' + pl(n, 'prolaz', 'prolaza', 'prolaza') + (p.days > 1 ? ' u ' + pl(p.days, 'dan', 'dana', 'dana') : '');
+  return h('span', {class: 'piste ' + diffCls(p.diff), title: tip}, h('i', {'aria-hidden': 'true'}), h('span', {class: 'x'}, n + '×'), pisteName(p.name), p.novo ? h('b', null, ' novo') : null);
+}
+/* Staze grupisane po imenu i boji, rangirane po broju prolaza; bez imena se samo broje. */
 function pisteList(ps, grouped) {
-  const gs = grouped ? ps : groupPistes(ps), named = gs.filter((p) => p.name).sort((a, b) => (b.novo - a.novo) || (b.passes - a.passes) || a.name.localeCompare(b.name)), unnamed = gs.length - named.length;
+  const gs = grouped ? ps : groupPistes(ps), named = gs.filter((p) => p.name).sort((a, b) => (b.passes - a.passes) || a.name.localeCompare(b.name, 'sr')), unnamed = gs.length - named.length;
   return h('div', {class: 'pistes'}, ...named.map(pisteChip), unnamed ? h('span', {class: 'na small'}, '+ ' + unnamed + ' bez naziva u OpenStreetMap-u') : null);
 }
 const namedCount = (ps) => groupPistes(ps).filter((p) => p.name).length;
@@ -536,10 +559,10 @@ function renderHistory(open, admin) {
   const el = $('#hist-body'), I = S.ist;
   $('#hist-import').hidden = !(admin && open); $('#hist-add').hidden = !(admin && open && S.ist);
   if (!open) { el.replaceChildren(); return; }
-  if (!I) { el.replaceChildren(...kids([h('p', {class: 'note'}, admin ? 'Tapni Uvezi istoriju i izaberi fajl Ski-istorija-uvoz.json koji je pripremio Claude. Iz njega se prepoznaju staze koje si već vozio, a objavljuju se samo šifrovani zbirovi, bez GPS-a.' : 'Istorija još nije uvezena. Uvoz radi organizator: prijavi se GitHub tokenom, pa se ovde pojavi dugme Uvezi istoriju.'), admin ? null : orgBtn()])); return; }
+  if (!I) { el.replaceChildren(...kids([h('p', {class: 'note'}, admin ? 'Tapni Uvezi istoriju i izaberi fajl Ski-istorija-uvoz.json koji je pripremio Claude. U njemu su dani i već prepoznate staze sa svih skijališta, bez GPS tačaka, a u repo ide samo šifrovano.' : 'Istorija još nije uvezena. Uvoz radi organizator: prijavi se GitHub tokenom, pa se ovde pojavi dugme Uvezi istoriju.'), admin ? null : orgBtn()])); return; }
   const T = I.totals || {}, rid = Object.values(I.ridden || {}), ds = I.days || [];
   const nDays = ds.length || T.days || 0, nSeasons = ds.length ? new Set(ds.map((d) => d.season)).size : (T.seasons || 0), nKm = ds.length ? Math.round(ds.reduce((x, d) => x + (d.km || 0), 0)) : (T.km || 0);
-  const nm = I.named ? Object.values(I.named).map((r) => ({name: r.name, diff: r.diff, passes: r.passes})) : groupPistes(rid.filter((r) => r.name).map((r) => ({name: r.name, diff: r.diff, key: r.name}))).map((x) => Object.assign(x, {passes: 0}));
+  const nm = I.named ? Object.values(I.named).map((r) => ({name: r.name, diff: r.diff, passes: r.passes, days: r.days, resort: r.resort || 'Dolomiti Superski'})) : [];
   const nmDiff = (k) => nm.filter((r) => diffCls(r.diff) === k).length;
   $('#hist-sub').textContent = (I.owner || '') + (I.seasons && I.seasons.length ? ', od sezone ' + I.seasons[I.seasons.length - 1].season : '');
   const big = (n, l) => h('div', {class: 'big'}, h('strong', null, n), h('small', null, l));
@@ -554,15 +577,21 @@ function renderHistory(open, admin) {
     (I.days || []).some((d) => d.group) ? h('p', {class: 'small na'}, 'Isprekidan okvir: skijanje sa porodicom.') : null,
     I.missing ? h('p', {class: 'small na'}, I.missing) : null,
     dayList(I, admin),
-    h('h4', null, 'Dolomiti po GPS-u'),
-    I.pistes_pending ? h('p', {class: 'note'}, 'Staze još nisu prepoznate, jer OpenStreetMap nije odgovorio pri uvozu. Ponovi uvoz istim fajlom.') : null,
-    h('p', {class: 'small'}, 'Vožene staze sa imenom: ' + nm.length + ' (plavih ' + nmDiff('blue') + ', crvenih ' + nmDiff('red') + ', crnih ' + nmDiff('black') + '), za ' + pl((I.dolomiti || []).length, 'dan', 'dana', 'dana') + '. Broj uz stazu je koliko puta ste je prošli.'),
-    h('details', {class: 'sec-det'}, h('summary', null, 'Sve vožene staze sa imenom (' + nm.length + ')'), pisteList(nm.slice().sort((a, b) => (b.passes - a.passes) || a.name.localeCompare(b.name)), true)),
+    h('h4', null, 'Vožene staze po GPS-u'),
+    nm.length ? h('p', {class: 'small'}, 'Staza sa imenom: ' + nm.length + ' (plavih ' + nmDiff('blue') + ', crvenih ' + nmDiff('red') + ', crnih ' + nmDiff('black') + '). Broj ispred imena je koliko puta si se spustio tom stazom, a lista je poređana po tom broju.')
+      : h('p', {class: 'note'}, 'Staze još nisu prepoznate. Uvezi najnoviji Ski-istorija-uvoz.json.'),
+    ...resortGroups(nm).map(([res, list]) => h('details', {class: 'sec-det'}, h('summary', null, res + ' (' + pl(list.length, 'staza', 'staze', 'staza') + ', ' + pl(list.reduce((x, r) => x + r.passes, 0), 'prolaz', 'prolaza', 'prolaza') + ')'), pisteList(list, true))),
     h('p', {class: 'small na'}, 'Izvor: ' + (I.source || 'Strava') + '. Staze prepoznaje aplikacija iz OpenStreetMap-a, pa nazivi i boje zavise od tih podataka.')
   ];
   el.replaceChildren(...kids(parts));
 }
 
+/* Staze po skijalištu; skijališta poređana po broju prolaza. */
+function resortGroups(nm) {
+  const by = new Map();
+  nm.forEach((r) => (by.get(r.resort) || by.set(r.resort, []).get(r.resort)).push(r));
+  return [...by.entries()].sort((a, b) => b[1].reduce((x, r) => x + r.passes, 0) - a[1].reduce((x, r) => x + r.passes, 0));
+}
 /* Sezone i skijališta računaju se iz dana, pa prate ručne oznake društvo/porodica. */
 function seasonChips(I) {
   const days = I.days || [];
@@ -640,8 +669,8 @@ function wireJournal() {
   $('#hist-file').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const st = stat('#hist-status'); $('#hist-import').disabled = true;
-    try { const r = await importHistory(f, st); st(r.pisteErr ? 'Istorija je uvezena, ali staze nisu prepoznate: ' + r.pisteErr + '. Kasnije ponovo tapni Uvezi istoriju i izaberi isti fajl.' : ''); renderHistory(true, true); renderProfile(); toast(r.pisteErr ? 'Istorija je uvezena bez prepoznatih staza.' : 'Istorija je uvezena. Prepoznate vožene staze: ' + r.n + '.'); }
-    catch (x) { st((S.pendingIst ? 'Staze su prepoznate, ali objava nije uspela: ' : 'Uvoz nije uspeo: ') + (x.message || x) + '.'); }
+    try { const r = await importHistory(f, st); st(r.kept ? 'Dani dodati ranije (GPX ili dnevnik) su zadržani: ' + r.kept + '.' : ''); renderHistory(true, true); renderProfile(); toast('Istorija je uvezena: ' + pl(r.days, 'dan', 'dana', 'dana') + ', ' + pl(r.n, 'staza', 'staze', 'staza') + ' sa imenom.'); }
+    catch (x) { st((S.pendingIst ? 'Istorija je spremna, ali objava nije uspela: ' : 'Uvoz nije uspeo: ') + (x.message || x) + '.'); }
     finally { $('#hist-import').disabled = false; $('#hist-retry').hidden = !S.pendingIst; }
   });
   $('#hist-retry').addEventListener('click', async () => {
