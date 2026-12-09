@@ -518,13 +518,6 @@ function groupStats(days, g) {
   return {days: ds.length, v25: q(v, 0.25), v50: q(v, 0.5), v75: q(v, 0.75), h50: q(h, 0.5), m25: q(m, 0.25), m75: q(m, 0.75), mmax: m.length ? m[m.length - 1] : null};
 }
 const round100 = (x) => Math.round(x / 100) * 100;
-/* Rečenica za deo „Kako biramo za ekipu”, iz šifrovane istorije (samo kad je aplikacija otključana). */
-function crewLine() {
-  if (!S.ist || !S.ist.days || !S.ist.days.some((d) => d.group)) return null;
-  const g = groupStats(S.ist.days, 'drustvo');
-  if (!g.days || !g.v25) return null;
-  return 'Po Strava zapisima organizatora sa skijanja sa društvom (' + pl(g.days, 'dan', 'dana', 'dana') + '): obično ' + nf(round100(g.v25)) + '–' + nf(round100(g.v75)) + ' m visinske razlike dnevno, oko ' + String(Math.round(g.h50 * 2) / 2).replace('.', ',') + ' h na stazi i najveće brzine ' + g.m25 + '–' + g.m75 + ' km/h.';
-}
 
 function renderJournal() {
   const locked = !!S.lock, admin = isAdmin(), open = !!S.dk;
@@ -574,14 +567,13 @@ function renderHistory(open, admin) {
     h('div', {class: 'seasons'}, ...seasonChips(I).map((s) => h('div', {class: 'season'},
       h('div', {class: 'season-head'}, h('b', null, s.season), h('span', {class: 'na'}, pl(s.days, 'dan', 'dana', 'dana') + ', ' + nf(s.km) + ' km' + (s.vmax ? ', do ' + s.vmax + ' km/h' : ''))),
       h('div', {class: 'chips'}, ...s.chips.map((r) => h('span', {class: 'chip-s' + (r.group === 'porodica' ? ' fam' : ''), title: r.group === 'porodica' ? 'sa porodicom' : 'sa društvom'}, r.name + ' ', h('b', null, String(r.days)))))))),
-    (I.days || []).some((d) => d.group) ? h('p', {class: 'small na'}, 'Isprekidan okvir: skijanje sa porodicom.') : null,
+    (I.days || []).some((d) => d.group) ? h('p', {class: 'small na legend'}, h('span', {class: 'chip-s'}, 'sa društvom'), ' ', h('span', {class: 'chip-s fam'}, 'sa porodicom')) : null,
     I.missing ? h('p', {class: 'small na'}, I.missing) : null,
     dayList(I, admin),
     h('h4', null, 'Vožene staze po GPS-u'),
     nm.length ? h('p', {class: 'small'}, 'Staza sa imenom: ' + nm.length + ' (plavih ' + nmDiff('blue') + ', crvenih ' + nmDiff('red') + ', crnih ' + nmDiff('black') + '). Broj ispred imena je koliko puta si se spustio tom stazom, a lista je poređana po tom broju.')
       : h('p', {class: 'note'}, 'Staze još nisu prepoznate. Uvezi najnoviji Ski-istorija-uvoz.json.'),
     ...resortGroups(nm).map(([res, list]) => h('details', {class: 'sec-det'}, h('summary', null, res + ' (' + pl(list.length, 'staza', 'staze', 'staza') + ', ' + pl(list.reduce((x, r) => x + r.passes, 0), 'prolaz', 'prolaza', 'prolaza') + ')'), pisteList(list, true))),
-    h('p', {class: 'small na'}, 'Izvor: ' + (I.source || 'Strava') + '. Staze prepoznaje aplikacija iz OpenStreetMap-a, pa nazivi i boje zavise od tih podataka.')
   ];
   el.replaceChildren(...kids(parts));
 }
@@ -642,9 +634,9 @@ function dayList(I, admin) {
 
 function groupBlock(days) {
   if (!(days || []).some((d) => d.group)) return null;
-  const col = (title, g) => h('div', {class: 'grp'}, h('b', null, title), h('span', null, pl(g.days, 'dan', 'dana', 'dana')),
+  const col = (title, g, cls) => h('div', {class: 'grp ' + cls}, h('b', null, title), h('span', null, pl(g.days, 'dan', 'dana', 'dana')),
     h('span', null, g.v50 ? 'visinska razlika oko ' + nf(round100(g.v50)) + ' m na dan' : ''), h('span', null, g.m25 ? 'najveća brzina ' + g.m25 + '–' + g.m75 + ' km/h' : ''));
-  return h('div', {class: 'grps'}, col('Sa društvom', groupStats(days, 'drustvo')), col('Sa porodicom', groupStats(days, 'porodica')));
+  return h('div', {class: 'grps'}, col('Sa društvom', groupStats(days, 'drustvo'), 'fr'), col('Sa porodicom', groupStats(days, 'porodica'), 'fam'));
 }
 
 function renderLockBox(locked, admin) {

@@ -321,13 +321,16 @@ body.locked{overflow:hidden}
 .season-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .season-head b{font:600 18px var(--display)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip-s{font-size:13.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+/* Društvo i porodica: okvir u boji (plavo i narandžasto), isto u sezonama, putovanjima i zbirovima. */
+.chip-s{font-size:13.5px;padding:2px 10px;border-radius:999px;border:2px solid var(--glacier)}
 .chip-s b{color:var(--glacier)}
 @media (min-width:640px){.bigs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-.chip-s.fam{border-style:dashed}
+.chip-s.fam{border-color:var(--fair)}
+.legend .chip-s{display:inline-block;margin-right:4px}
 .grps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 10px}
-.grp{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.grp{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--r-md);border:2px solid var(--glacier);font-size:14px;color:var(--muted)}
+.grp.fam{border-color:var(--fair)}
 .grp b{font:600 17px var(--display);color:var(--ink)}
 
 .tag.fis{background:var(--soft);color:var(--muted)}
@@ -341,13 +344,13 @@ body.locked{overflow:hidden}
 .dayrow{display:grid;grid-template-columns:5.6em 1fr auto auto;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
 .dr-res{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dr-v{font-variant-numeric:tabular-nums}
-.grp-tog{font:600 13px var(--text);padding:4px 10px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.grp-tog{font:600 13px var(--text);padding:4px 10px;min-height:32px;border-radius:999px;border:2px solid var(--glacier);background:var(--panel);color:var(--ink);cursor:pointer}
 span.grp-tog{display:inline-flex;align-items:center;cursor:default}
-.grp-tog.fam{border-style:dashed;background:var(--soft)}
+.grp-tog.fam{border-color:var(--fair)}
 
 .triprow{display:grid;grid-template-columns:7.2em 1fr auto;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
 .triprow .dr-res{white-space:normal}
 .triprow small{color:var(--muted)}
-.grp-tog.mix{background:linear-gradient(90deg,var(--panel) 50%,var(--soft) 50%)}
+.grp-tog.mix{border-color:var(--glacier) var(--fair) var(--fair) var(--glacier)}
 .piste .x{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .prev-day{padding:8px 0;border-bottom:1px solid var(--line)}

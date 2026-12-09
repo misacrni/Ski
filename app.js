@@ -66,6 +66,14 @@ function wishOpen(id) {
 }
 const wishRows = (id) => (S.d.fis || []).filter((f) => f.id === id && ((S.trip.scoring.wishes || []).some((x) => x.id === id && x.piste === f.piste)));
 
+/* Duge staze: otvoreni kilometri po otvorenoj žičari. Više kilometara po žičari znači duže spustove i manje vožnje žičarom. */
+const kmPerLift = (s) => (num(s.lifts_open) > 0 ? num(s.km_open) / num(s.lifts_open) : 0);
+function longPts(kpl) {
+  const L = S.trip.scoring.long_runs;
+  if (!L || !kpl) return 0;
+  return Math.round(L.max * Math.max(0, Math.min(1, (kpl - L.from_km_per_lift) / (L.to_km_per_lift - L.from_km_per_lift))));
+}
+const kmL = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
 function computeScores() {
   const W = S.trip.scoring;
   const byId = new Map(S.d.areas.map((a) => [a.id, a]));
@@ -84,8 +92,9 @@ function computeScores() {
     const isFuture = w.date >= firstFuture && w !== s;
     const fis = isFuture ? wishOpen(a.id) : [];
     const wish = fis.length ? (W.wish_bonus || 0) : 0;
-    const score = Math.max(0, Math.min(100, Math.round(W.terrain_weight * terrain + W.weather_weight * weather + nov + wish - windPen - drivePen)));
-    out.set(w.id + '|' + w.date, {score, terrain: Math.round(terrain), weather, nov, wish, fis, windPen, drivePen});
+    const kpl = kmPerLift(s), long = longPts(kpl);
+    const score = Math.max(0, Math.min(100, Math.round(W.terrain_weight * terrain + W.weather_weight * weather + nov + wish + long - windPen - drivePen)));
+    out.set(w.id + '|' + w.date, {score, terrain: Math.round(terrain), weather, nov, wish, fis, long, kpl, windPen, drivePen});
   }
   return out;
 }
@@ -206,8 +215,8 @@ function verdict(all, p) {
     if (s.status === 'zatvoreno') warn.push(s.sector + ' je zatvoren');
     else if (s.open == null) warn.push(s.sector + ': proveri status');
   });
-  const w = warn.length ? ' ⚠️ ' + warn.join(', ') + '.' : '';
-  if (top.a.id === best.a.id) return '✅ Plan je i najbolji izbor po oceni za ovaj dan.' + w;
+  const w = warn.length ? ' Pažnja: ' + warn.join(', ') + '.' : '';
+  if (top.a.id === best.a.id) return 'Plan je i najbolji izbor po oceni za ovaj dan.' + w;
   const diff = best.sc.score - top.sc.score;
   const why = [];
   if (best.sc.terrain - top.sc.terrain >= 8) why.push('više otvorenog terena (' + best.st.km_open + ' prema ' + top.st.km_open + ' km)');
@@ -215,8 +224,9 @@ function verdict(all, p) {
   if (top.sc.drivePen - best.sc.drivePen >= 5) why.push('kraći transfer');
   if (best.sc.nov > top.sc.nov) why.push('novo skijalište');
   if ((best.sc.wish || 0) > (top.sc.wish || 0)) why.push('otvorena ' + best.sc.fis.join(' i '));
-  if (diff < 8) return '👍 Plan je blizu najboljeg (' + best.a.area + ' je jači za ' + diff + ').' + w;
-  return '💡 Predlog je ' + best.a.area + ', jači za ' + diff + ' poena' + (why.length ? ': ' + why.join(', ') : '') + '.' + w;
+  if ((best.sc.long || 0) - (top.sc.long || 0) >= 2) why.push('duže staze (' + kmL(best.sc.kpl) + ' prema ' + kmL(top.sc.kpl) + ' km po žičari)');
+  if (diff < 8) return 'Plan je blizu najboljeg (' + best.a.area + ' je jači za ' + diff + ').' + w;
+  return 'Predlog je ' + best.a.area + ', jači za ' + diff + ' poena' + (why.length ? ': ' + why.join(', ') : '') + '.' + w;
 }
 
 function renderPlanBox(d, all) {
@@ -373,7 +383,7 @@ function renderCards() {
     if (st) {
       const lab = v.past ? 'stanje tog dana u podne' : (b && d === b.today ? 'stanje danas' : 'iz izveštaja ' + day(a.report_date) + ' (ne prognozira se)');
       parts.push(h('div', {class: 'bar', role: 'img', 'aria-label': st.pct_open + '% staza otvoreno'}, h('div', {style: 'width:' + Math.max(0, Math.min(100, num(st.pct_open))) + '%'})),
-        h('div', {class: 'barl'}, st.pct_open + '% otvoreno · ' + st.km_open + ' od ' + st.km_total + ' km · ' + lab));
+        h('div', {class: 'barl'}, st.pct_open + '% otvoreno · ' + st.km_open + ' od ' + st.km_total + ' km' + (kmPerLift(st) ? ' · ' + kmL(kmPerLift(st)) + ' km po žičari' : '') + ' · ' + lab));
     } else parts.push(h('div', {class: 'na'}, 'Za ovaj dan nema zabeleženog stanja staza.'));
     parts.push(f ? h('div', {class: 'wx'}, h('i', null, ICON[f.icon] || ''), h('div', null, f.sky, h('small', null, f.tmax + '° / ' + f.tmin + '° · vetar ' + f.wind_kmh + ' km/h · na ' + a.fc_elev_m + ' m'))) : h('div', {class: 'wx'}, h('span', {class: 'na'}, 'Za ovaj dan još nema prognoze.')));
     const stat = (l, val) => h('div', null, h('small', null, l), h('strong', null, val));
@@ -480,16 +490,18 @@ function renderInfo() {
 
 function renderProfile() {
   const t = S.trip, W = t.scoring;
-  const cl = typeof crewLine === 'function' ? crewLine() : null;
-  $('#team').replaceChildren(...t.team.map((x) => h('li', null, x)), h('li', null, 'Dan: prva žičara ' + t.day.first_lift + ', pauza ' + t.day.break + ', zatvaranje oko ' + t.day.last_lift + '.'), ...(cl ? [h('li', null, cl)] : []));
+  const L = W.long_runs;
+  $('#team').replaceChildren(...t.team.map((x) => h('li', null, x)),
+    L ? h('li', null, 'Dodatni poeni za duge staze: što više otvorenih kilometara po žičari, to su spustovi duži, a vožnje žičarom manje.') : null,
+    h('li', null, 'Dan: prva žičara ' + t.day.first_lift + ', pauza ' + t.day.break + ', zatvaranje oko ' + t.day.last_lift + '.'));
   const news = S.d.areas.filter((a) => a.new_for_team).map((a) => a.area).join(', ') || 'nijedno';
   $('#formula').textContent = 'Teren = pola procenta otvorenih staza + pola otvorenih kilometara (najviše 100). Vreme: sunce ' + W.weather_points.sun + ', malo oblaka ' + W.weather_points.partly + ', oblačno ' + W.weather_points.cloud + ', sneg ' + W.weather_points.snow +
-    '. Ocena = ' + W.terrain_weight + ' × teren + ' + W.weather_weight + ' × vreme + ' + W.new_area_bonus + ' za novo skijalište + ' + (W.wish_bonus || 0) + ' kad je otvorena FIS staza sa liste želja (' + (W.wishes || []).map((x) => x.piste).join(', ') + ') − vetar (' + W.wind_penalty.map((p) => p.min_kmh + ' km/h: ' + p.points).join(', ') + ') − vožnja (1 poen na ' + W.drive_minutes_per_point + ' min, najviše ' + W.drive_penalty_max + '). Sveži sneg nema bonus jer ekipa voli tvrdu utabanu podlogu. Novo znači da organizator tu nije skijao po Strava zapisima od sezone 2019/20: ' + news + '.';
+    '. Ocena = ' + W.terrain_weight + ' × teren + ' + W.weather_weight + ' × vreme + ' + W.new_area_bonus + ' za novo skijalište + ' + (W.wish_bonus || 0) + ' kad je otvorena FIS staza sa liste želja (' + (W.wishes || []).map((x) => x.piste).join(', ') + ')' + (L ? ' + do ' + L.max + ' za duge staze (otvoreni km po otvorenoj žičari: ' + kmL(L.from_km_per_lift) + ' km i manje 0, ' + kmL(L.to_km_per_lift) + ' km i više ' + L.max + ')' : '') + ' − vetar (' + W.wind_penalty.map((p) => p.min_kmh + ' km/h: ' + p.points).join(', ') + ') − vožnja (1 poen na ' + W.drive_minutes_per_point + ' min, najviše ' + W.drive_penalty_max + '). Sveži sneg nema bonus jer ekipa voli tvrdu utabanu podlogu. Novo znači da organizator tu nije skijao po Strava zapisima od sezone 2019/20: ' + news + '.';
 }
 
 function renderTrips() {
   $('#trips').replaceChildren(...S.trips.map((x) => h('li', null, x.id === S.trip.id ? h('b', null, x.name) : h('a', {href: '?trip=' + encodeURIComponent(x.id)}, x.name), ' · ' + x.region + ' · ' + day(x.from) + '–' + day(x.to))),
-    h('li', {class: 'na'}, 'Novo putovanje: javi Claudeu destinaciju, smeštaj, datume i plan.'));
+    h('li', {class: 'na'}, 'Novo putovanje dodaje organizator: destinacija, smeštaj, datumi i plan.'));
 }
 
 function renderSources() {

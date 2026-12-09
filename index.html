@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="app.css?v=20261209n">
+<link rel="stylesheet" href="app.css?v=20261210a">
 </head>
 <body>
 <div class="login" id="login" hidden>
@@ -36,12 +36,12 @@
     <div class="trip-row">
       <span class="kicker" id="trip-kicker">Ski plan</span>
       <nav class="topnav" aria-label="Delovi stranice">
-        <a href="#danas">Danas</a><a href="#skijalista">Skijališta</a><a href="#prognoza">Prognoza</a><a href="#istorija">3 dana</a><a href="#info">Info</a><a href="#dnevnik">Dnevnik</a><a href="#obavestenja">Obaveštenja</a><a href="#izvori">Izvori</a><a href="#organizator">Organizator</a>
+        <a href="#danas">Danas</a><a href="#skijalista">Skijališta</a><a href="#prognoza">Prognoza</a><a href="#istorija">3 dana</a><a href="#info">Info</a><a href="#dnevnik">Dnevnik</a><a href="#obavestenja">Objave</a><a href="#izvori">Izvori</a><a href="#organizator">Organizator</a>
       </nav>
       <select id="trip-select" class="trip-select" aria-label="Putovanje" hidden></select>
     </div>
     <h1 id="trip-title">Učitavam…</h1>
-    <div class="meta"><p><span id="updated">—</span> <span id="stale"></span></p><button type="button" id="refresh" class="refresh" hidden><span class="ri" aria-hidden="true">↻</span> Osveži</button><a href="#obavestenja" id="bell" class="refresh" hidden><span aria-hidden="true">🔔</span> Obaveštenja</a></div>
+    <div class="meta"><p><span id="updated">—</span> <span id="stale"></span></p><button type="button" id="refresh" class="refresh" hidden><span class="ri" aria-hidden="true">↻</span> Osveži</button><a href="#obavestenja" id="bell" class="refresh" hidden><span aria-hidden="true">🔔</span> Objave</a></div>
     <p class="lede" id="headline"></p>
   </div>
 </header>
@@ -80,10 +80,10 @@
 
   <section id="info" class="sec">
     <div class="grid2">
-      <div class="card"><h3>🔄 Sellaronda</h3><div id="sella"></div></div>
-      <div class="card"><h3>🚗 Put i naredni dani</h3><p id="outlook"></p></div>
-      <div class="card"><h3>❄️ Novi sneg narednih dana</h3><p id="snowtrend"></p></div>
-      <div class="card"><h3>⚠️ Lavine (van staza)</h3><p id="aval"></p></div>
+      <div class="card"><h3>Sellaronda</h3><div id="sella"></div></div>
+      <div class="card"><h3>Put i naredni dani</h3><p id="outlook"></p></div>
+      <div class="card"><h3>Novi sneg narednih dana</h3><p id="snowtrend"></p></div>
+      <div class="card"><h3>Lavine (van staza)</h3><p id="aval"></p></div>
     </div>
   </section>
 
@@ -103,7 +103,7 @@
 
   <section id="obavestenja" class="sec" hidden>
     <div class="card notify">
-      <h2>🔔 Obaveštenja za ekipu</h2>
+      <h2>Objave</h2>
       <p class="note">Oko 6h stiže predlog za danas, a oko 12h izveštaj i predlog za sutra. U 9h i 19h poruka stiže samo kad se nešto bitno promeni: najbolje skijalište, otvaranje ili zatvaranje staza, Sellaronda, Marmolada, jak sneg ili vetar.</p>
       <ol class="steps">
         <li>Instaliraj besplatnu aplikaciju ntfy: <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">App Store</a> ili <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Google Play</a>.</li>
@@ -116,7 +116,7 @@
 
   <section id="ekipa" class="sec">
     <div class="card">
-      <h2>Kako biramo za ekipu</h2>
+      <h2>Kako ocenjujemo skijalište</h2>
       <ul class="list" id="team"></ul>
       <details class="details"><summary>Tačna formula ocene</summary><p id="formula"></p></details>
     </div>
@@ -220,8 +220,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="crypto.js?v=20261209n"></script>
-<script src="journal.js?v=20261209n"></script>
-<script src="app.js?v=20261209n"></script>
+<script src="crypto.js?v=20261210a"></script>
+<script src="journal.js?v=20261210a"></script>
+<script src="app.js?v=20261210a"></script>
 </body>
 </html>

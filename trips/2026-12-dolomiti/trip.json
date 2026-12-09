@@ -15,7 +15,7 @@
  "team": [
   "Napredni do ekspertski nivo: tvrde skije za carving, velike brzine i mnogo kilometara.",
   "Tvrde, utabane staze za carving; najviše crvene, uz crne i plave.",
-  "Volimo nove staze i skijališta."
+  "Prednost imaju skijališta i staze na kojima ekipa još nije skijala."
  ],
  "plan": [
   {
@@ -99,7 +99,12 @@
     "id": "valdifassa",
     "piste": "La VolatA"
    }
-  ]
+  ],
+  "long_runs": {
+   "max": 6,
+   "from_km_per_lift": 1.5,
+   "to_km_per_lift": 3.5
+  }
  },
  "sources": [
   {
@@ -136,6 +141,11 @@
    "what": "Mapa",
    "label": "OpenTopoMap i OpenSnowMap",
    "url": "https://opentopomap.org/"
+  },
+  {
+   "what": "Staze u dnevniku i istoriji",
+   "label": "© OpenStreetMap contributors (ODbL)",
+   "url": "https://www.openstreetmap.org/copyright"
   }
  ],
  "updates": [

@@ -29,7 +29,7 @@ Svako putovanje je folder u `trips/` sa `trip.json` (destinacija, smeštaj, datu
 
 Ocena 0–100 za svako skijalište i dan: koliko je terena otvoreno (procenat i kilometri), vidljivost po prognozi, bonus za skijalište koje je novo za ekipu, minus za jak vetar i vožnju kolima. Težine su u `trip.json` (`scoring`).
 
-## Obaveštenja (ntfy)
+## Objave (ntfy)
 
 Kad osvežavanje upiše novu poruku u `trips/<putovanje>/data/notify.json`, GitHub Action `.github/workflows/ntfy.yml` je pošalje na ntfy.sh, na temu iz polja `ntfy` u `trip.json`. Ekipa instalira besplatnu aplikaciju ntfy i pretplati se na tu temu (uputstvo je u aplikaciji, deo Obaveštenja). Ručno pokretanje akcije (Actions → ntfy obaveštenje → Run workflow) ponovo šalje poslednju poruku.
 
