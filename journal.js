@@ -91,7 +91,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Staze (way) sa geometrijom i relacije (imenovane staze) bez geometrije: manji odgovor, manje grešaka. */
 async function fetchPistes(bb) {
   const b = bb.join(',');
-  const q = '[out:json][timeout:90];way["piste:type"="downhill"](' + b + ');out tags geom;rel["piste:type"="downhill"](' + b + ');out body;';
+  const q = '[out:json][timeout:60];way["piste:type"="downhill"](' + b + ');out tags geom;rel["piste:type"="downhill"](' + b + ');out body;';
   let last = '';
   for (let round = 0; round < 2; round++) {
     for (const url of OVERPASS) {
@@ -146,6 +146,19 @@ function clusterBoxes(dayPts, pad) {
     }
   }
   return boxes;
+}
+/* Veliku oblast deli na manje pločice (do 0,08° x 0,1°) i zadržava samo one kroz koje prolazi trag. */
+function tiles(boxes, dayPts) {
+  const all = dayPts.flat(), out = [];
+  for (const b of boxes) {
+    const nLat = Math.max(1, Math.ceil((b[2] - b[0]) / 0.08)), nLon = Math.max(1, Math.ceil((b[3] - b[1]) / 0.1));
+    const dLat = (b[2] - b[0]) / nLat, dLon = (b[3] - b[1]) / nLon;
+    for (let i = 0; i < nLat; i++) for (let k = 0; k < nLon; k++) {
+      const t = [b[0] + i * dLat, b[1] + k * dLon, b[0] + (i + 1) * dLat, b[1] + (k + 1) * dLon].map((x) => Math.round(x * 1e4) / 1e4);
+      if (all.some((p) => p[0] >= t[0] - 0.003 && p[0] <= t[2] + 0.003 && p[1] >= t[1] - 0.003 && p[1] <= t[3] + 0.003)) out.push(t);
+    }
+  }
+  return out;
 }
 /* Staza je vožena ako je spust pokrio bar pola njenih tačaka ili bar 600 m. */
 function matchPistes(pistes, descPts) {
@@ -258,7 +271,7 @@ async function importHistory(file, status) {
   if (!imp || imp.kind !== 'ski-istorija-uvoz' || !Array.isArray(imp.dolomiti)) throw new Error('ovo nije fajl za uvoz istorije (izaberi Ski-istorija-uvoz.json)');
   const ridden = {}, days = [];
   let pistes = [], pisteErr = null;
-  const boxes = clusterBoxes(imp.dolomiti.map((d) => d.pts), 0.008);
+  const dayPts = imp.dolomiti.map((d) => d.pts), boxes = tiles(clusterBoxes(dayPts, 0.008), dayPts);
   try {
     for (let i = 0; i < boxes.length; i++) {
       status('Preuzimam staze iz OpenStreetMap-a, oblast ' + (i + 1) + ' od ' + boxes.length + '…');
