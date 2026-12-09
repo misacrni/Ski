@@ -1,0 +1,34 @@
+# Preuzima skijaške staze iz OpenStreetMap-a u osm/pistes-<oblast>.json, da aplikacija ne zavisi od Overpass servera.
+# Pokreće se kad se promeni osm/request.json ili ručno (Actions → OSM staze → Run workflow).
+name: OSM staze
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['osm/request.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: osm
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preuzmi staze
+        run: python3 .github/scripts/osm_pistes.py
+      - name: Sačuvaj u repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add osm/
+          if git diff --cached --quiet; then echo "Nema promena."; exit 0; fi
+          git commit -m "OSM staze: osveženo"
+          git pull --rebase origin main
+          git push
