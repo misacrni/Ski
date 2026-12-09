@@ -22,5 +22,21 @@
   "note": "Status još nije potvrđen.",
   "updated": "2026-12-09",
   "src": "https://www.skiresort.com/en/snow-reports/dolomiti-superski/"
+ },
+ {
+  "id": "kronplatz",
+  "piste": "Erta",
+  "open": null,
+  "note": "Status još nije potvrđen.",
+  "updated": "2026-12-09",
+  "src": "https://www.skiresort.com/en/snow-reports/dolomiti-superski/"
+ },
+ {
+  "id": "valdifassa",
+  "piste": "La VolatA",
+  "open": null,
+  "note": "Status još nije potvrđen. Staza je na Passo San Pellegrino, oko 40 min autom od smeštaja.",
+  "updated": "2026-12-09",
+  "src": "https://fassa.com/en/ski-lifts-slopes/lifts"
  }
 ]

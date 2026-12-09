@@ -90,6 +90,14 @@
    {
     "id": "cortina",
     "piste": "Olympia delle Tofane"
+   },
+   {
+    "id": "kronplatz",
+    "piste": "Erta"
+   },
+   {
+    "id": "valdifassa",
+    "piste": "La VolatA"
    }
   ]
  },
@@ -165,8 +173,8 @@
   ],
   "valdifassa": [
    {
-    "piste": "La VolatA (Passo San Pellegrino)",
-    "info": "spust i super-G ženskog Svetskog kupa, ove sezone 9. i 10.1.2027; 2,4 km i 630 m visinske razlike."
+    "piste": "La VolatA",
+    "info": "spust i super-G ženskog Svetskog kupa na Passo San Pellegrino, ove sezone 9. i 10.1.2027; 2,4 km i 630 m visinske razlike."
    }
   ]
  }
