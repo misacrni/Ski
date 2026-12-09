@@ -180,7 +180,8 @@ function tiles(boxes, dayPts) {
   }
   return out;
 }
-/* Staza je vožena ako je spust pokrio bar pola njenih tačaka ili bar 600 m. Prolaz = jedan spust (između dve žičare)
+/* Staza je vožena ako je spust prešao bar 60 % staze duže od 200 m (i bar 150 m po njoj) ili bar 600 m bilo koje staze;
+   kratki spojevi i staze pored kojih se samo prošlo se ne broje. Prolaz = jedan spust (između dve žičare)
    koji je prešao bar 150 m staze ili trećinu kraće staze. Tačke su [lat, lon] ili [lat, lon, vreme]. */
 function matchPistes(pistes, pts) {
   const tagged = []; let run = 0;
@@ -207,7 +208,7 @@ function matchPistes(pistes, pts) {
         }
       }
     }
-    if (total >= 3 && (hit / total >= 0.5 || hitLen >= 600)) {
+    if ((len >= 200 && hit / total >= 0.6 && hitLen >= 150) || hitLen >= 600) {
       const runs = [...per.entries()].filter(([, l]) => l >= Math.min(150, len / 3)).map(([r]) => r);
       res.push({key: p.key, name: p.name, diff: p.diff, runs: runs.length ? runs : [[...per.entries()].sort((x, y) => y[1] - x[1])[0][0]]});
     }
@@ -519,11 +520,11 @@ function renderLog(open, admin) {
   const out = outsideTrip(days);
   const warn = admin && out.length ? h('div', {class: 'banner'}, h('span', null, 'Ovi dani nisu sa ovog putovanja (' + out.map((d) => day(d.date)).join(', ') + '), mesto im je u Istoriji skijanja.'), h('button', {type: 'button', class: 'btn small', onclick: moveToHistory}, 'Prebaci u istoriju')) : null;
   el.replaceChildren(...kids([warn]), ...days.slice().reverse().map((d) => {
-    const gp = groupPistes(d.pistes), nw = gp.filter((p) => p.novo);
+    const gp = groupPistes(d.pistes), nw = gp.filter((p) => p.novo && p.name), gn = gp.filter((p) => p.name);
     const stat = (l, v) => h('div', null, h('small', null, l), h('strong', null, v));
     return h('article', {class: 'card logday'},
       h('div', {class: 'log-head'}, h('h3', null, dayLabel(d.date)), h('span', {class: 'na'}, d.areas.map(areaLabel).join(', '))),
-      h('div', {class: 'stats'}, stat('Staze', String(gp.length)), stat('Nove', String(nw.length)), stat('Spust', nf(d.km) + ' km'), stat('Visinska razlika', nf(d.vert) + ' m')),
+      h('div', {class: 'stats'}, stat('Staze', String(gn.length)), stat('Nove', String(nw.length)), stat('Spust', nf(d.km) + ' km'), stat('Visinska razlika', nf(d.vert) + ' m')),
       h('p', {class: 'small na'}, pl(d.runs, 'spust', 'spusta', 'spustova') + ', najveća brzina oko ' + d.vmax + ' km/h'),
       nw.length ? h('div', null, h('h4', null, 'Nove staze'), pisteList(nw, true)) : h('p', {class: 'note'}, 'Tog dana nijedna nova staza.'),
       h('details', {class: 'sec-det'}, h('summary', null, 'Sve staze tog dana (' + gp.length + ')'), pisteList(gp, true)),
@@ -690,10 +691,10 @@ function openDayPreview(list) {
   $('#day-title').textContent = one ? dayLabel(list[0].date) : pl(list.length, 'dan', 'dana', 'dana') + ' za dnevnik';
   const replaced = new Set(((S.log && S.log.days) || []).map((d) => d.date));
   const block = (d) => {
-    const gp = groupPistes(d.pistes), nw = gp.filter((p) => p.novo);
+    const gp = groupPistes(d.pistes), nw = gp.filter((p) => p.novo && p.name), gn = gp.filter((p) => p.name);
     return h('div', {class: one ? '' : 'prev-day'}, ...kids([
       one ? null : h('h4', null, dayLabel(d.date)),
-      h('p', null, (d.areas.map(areaLabel).join(', ') || d.resort || 'Skijalište nije prepoznato') + '. ' + pl(gp.length, 'staza', 'staze', 'staza') + ', od toga ' + pl(nw.length, 'nova', 'nove', 'novih') + '. ' + nf(d.km) + ' km spusta, ' + nf(d.vert) + ' m visinske razlike, ' + pl(d.runs, 'spust', 'spusta', 'spustova') + ', najveća brzina oko ' + d.vmax + ' km/h.'),
+      h('p', null, (d.areas.map(areaLabel).join(', ') || d.resort || 'Skijalište nije prepoznato') + '. ' + pl(gn.length, 'staza', 'staze', 'staza') + ' sa imenom, od toga ' + pl(nw.length, 'nova', 'nove', 'novih') + '. ' + nf(d.km) + ' km spusta, ' + nf(d.vert) + ' m visinske razlike, ' + pl(d.runs, 'spust', 'spusta', 'spustova') + ', najveća brzina oko ' + d.vmax + ' km/h.'),
       replaced.has(d.date) ? h('p', {class: 'small na'}, 'Ovaj dan već postoji u dnevniku i biće zamenjen.') : null,
       d.pisteErr ? h('p', {class: 'small na'}, 'Staze nisu prepoznate: ' + d.pisteErr + '.') : null,
       nw.length ? pisteList(nw, true) : null,
