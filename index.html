@@ -29,12 +29,13 @@
       <select id="trip-select" class="trip-select" aria-label="Putovanje" hidden></select>
     </div>
     <h1 id="trip-title">Učitavam…</h1>
-    <p class="meta"><span id="updated">—</span> <span id="stale"></span></p>
+    <div class="meta"><p><span id="updated">—</span> <span id="stale"></span></p><button type="button" id="refresh" class="refresh" hidden><span class="ri" aria-hidden="true">↻</span> Osveži</button></div>
     <p class="lede" id="headline"></p>
   </div>
 </header>
 
 <main class="wrap" id="app">
+  <div class="banner" id="banner" role="region" aria-label="Obaveštenje" hidden></div>
   <section id="danas" class="sec">
     <div class="label">Izaberi dan. Tačka označava dan skijanja, a isprekidan okvir prethodni dan.</div>
     <div class="days" id="days" role="group" aria-label="Dani"></div>
@@ -62,7 +63,7 @@
 
   <section id="istorija" class="sec">
     <h2>Poslednja 3 dana</h2>
-    <p class="note">Otvorene staze (%) po danu i ukupan novi sneg po prognozi tih dana. Beleži se svaki dan u 14h.</p>
+    <p class="note">Otvorene staze (%) po danu i ukupan novi sneg po prognozi tih dana. Beleži se jednom dnevno, u osvežavanju oko 13:36.</p>
     <div class="card" id="trend"></div>
   </section>
 
@@ -95,7 +96,9 @@
     <div class="card">
       <h2>Izvori podataka</h2>
       <ul class="list" id="sources"></ul>
-      <p class="note">Podatke svaki dan oko 14h osvežava Claude. Vreme vožnje i koordinate su okvirni, a rutu uvek proveri u Google Maps.</p>
+      <h3 class="ages-h">Starost podataka</h3>
+      <ul class="list" id="ages"></ul>
+      <p class="note">Claude osvežava podatke tri puta dnevno, oko 6:36, 13:36 i 19:36, do 17. decembra. Dugme Osveži u zaglavlju odmah proverava da li je stiglo nešto novo. Vreme vožnje i koordinate su okvirni, a rutu uvek proveri u Google Maps.</p>
     </div>
   </section>
 </main>
@@ -107,6 +110,31 @@
   <a href="#prognoza" data-tab="prognoza"><span>🌤️</span>Prognoza</a>
   <a href="#info" data-tab="info"><span>ℹ️</span>Info</a>
 </nav>
+
+<dialog class="sheet" id="plan-dialog" aria-labelledby="plan-title">
+  <form id="plan-form" method="dialog">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="plan-title">Plan za dan</h2>
+    <p class="note" id="plan-day"></p>
+    <fieldset>
+      <legend>Gde bi skijao? Najviše dva skijališta.</legend>
+      <div class="opts" id="plan-areas"></div>
+    </fieldset>
+    <fieldset id="plan-sectors-fs" hidden>
+      <legend>Delovi koje ne želiš da propustiš</legend>
+      <div class="opts" id="plan-sectors"></div>
+    </fieldset>
+    <label class="fld" for="plan-note">Beleška za ekipu <span class="na">(nije obavezno)</span></label>
+    <textarea id="plan-note" rows="2" maxlength="200" placeholder="npr. Saslong pre pauze, pivo na Seceda u 12h"></textarea>
+    <div class="sheet-actions">
+      <button type="button" class="btn ghost" id="plan-clear">Vrati plan putovanja</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="plan-cancel">Otkaži</button>
+      <button type="submit" class="btn">Sačuvaj plan</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js"></script>

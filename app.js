@@ -4,7 +4,7 @@
 const DOW = ['ned', 'pon', 'uto', 'sre', 'čet', 'pet', 'sub'];
 const ICON = {sun: '☀️', partly: '⛅', cloud: '☁️', snow: '🌨️'};
 const MODE = {'pešice': '🚶', 'na skijama': '⛷️', 'autom': '🚗'};
-const S = {trips: [], trip: null, base: '', d: {}, scores: new Map(), sel: null, open: new Set(), map: null, layer: null};
+const S = {trips: [], trip: null, base: '', d: {}, scores: new Map(), sel: null, open: new Set(), map: null, layer: null, userPlans: {}, editDate: null, checked: 0, busy: false};
 
 const $ = (s) => document.querySelector(s);
 function h(tag, props, ...kids) {
@@ -31,7 +31,14 @@ function rel(d) { const b = brief(); if (!b) return null; if (d === b.today) ret
 const dayLabel = (d) => { const r = rel(d); return (r ? r + ', ' : '') + day(d); };
 const isPast = (d) => { const b = brief(); return !!(b && d < b.today); };
 const tripDay = (d) => !!(S.trip && d >= S.trip.dates.from && d <= S.trip.dates.to);
-const planFor = (d) => ((S.trip && S.trip.plan) || []).find((p) => p.date === d) || null;
+const areaName = (id) => ((S.d.areas || []).find((a) => a.id === id) || {}).area || id;
+/* Plan dana: tvoj plan (sačuvan na ovom uređaju) ima prednost nad planom putovanja iz trip.json. */
+function planFor(d) {
+  const u = S.userPlans && S.userPlans[d];
+  if (u && Array.isArray(u.ids) && u.ids.length) return {ids: u.ids, sectors: u.sectors || [], note: u.note || '', txt: u.ids.map(areaName).join(' + '), source: 'tvoj'};
+  const t = ((S.trip && S.trip.plan) || []).find((p) => p.date === d);
+  return t ? {ids: t.ids, sectors: [], note: '', txt: t.txt, source: 'putovanje'} : null;
+}
 const scoreCls = (s) => (s == null ? 'na' : s >= 70 ? 'hi' : s >= 50 ? 'mid' : 'lo');
 const scoreColor = (s) => (s >= 70 ? 'var(--ok)' : s >= 50 ? 'var(--warn)' : 'var(--bad)');
 const shortName = (n) => String(n).split(' (')[0].split(' / ')[0];
@@ -97,17 +104,35 @@ function routeUrl(a) {
 }
 
 /* ---------- render ---------- */
+/* ---------- svežina podataka ---------- */
+const hm = (dt) => dt.toLocaleTimeString('sr-Latn-RS', {hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Belgrade'});
+const ago = (hrs) => (hrs < 1 ? Math.max(1, Math.round(hrs * 60)) + ' min' : Math.round(hrs) + ' h');
+function belgradeNow() {
+  const parts = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Belgrade', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date());
+  const g = (k) => (parts.find((x) => x.type === k) || {}).value;
+  return {date: g('year') + '-' + g('month') + '-' + g('day'), hm: g('hour') + ':' + g('minute')};
+}
+function nextUpdate() {
+  const ups = (S.trip.updates || []).slice().sort(), until = S.trip.updates_until || S.trip.dates.to;
+  if (!ups.length) return '';
+  const now = belgradeNow(), pad = (x) => x.padStart(5, '0');
+  if (now.date > until) return ', osvežavanja su završena';
+  const n = ups.find((x) => pad(x) > now.hm);
+  if (n) return ', sledeće oko ' + n.replace(/^0/, '');
+  return now.date >= until ? ', ovo je poslednje osvežavanje' : ', sledeće sutra oko ' + ups[0].replace(/^0/, '');
+}
+
 function renderHeader() {
   const t = S.trip, b = brief();
   $('#trip-kicker').textContent = t.region + ', smeštaj ' + t.base.name;
   $('#trip-title').textContent = t.name + ', ' + day(t.dates.from) + '–' + day(t.dates.to).split(' ')[1];
   if (b) {
     const u = new Date(b.updated_at);
-    $('#updated').textContent = 'Ažurirano ' + (isNaN(u) ? b.updated_at : day(String(b.updated_at).slice(0, 10)) + ' u ' + u.toLocaleTimeString('sr-Latn-RS', {hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Belgrade'}));
+    $('#updated').textContent = 'Podaci od ' + (isNaN(u) ? b.updated_at : day(String(b.updated_at).slice(0, 10)) + ' u ' + hm(u));
     const hrs = (Date.now() - u.getTime()) / 36e5;
     const st = $('#stale');
-    st.className = hrs > 30 ? 'warn' : '';
-    st.textContent = hrs > 30 ? '· ⚠ podaci nisu osveženi ' + Math.round(hrs) + ' h' : '· sledeće oko 14h';
+    st.className = 'age ' + (hrs < 9 ? 'fresh' : hrs < 14 ? 'aging' : 'old');
+    st.textContent = (isNaN(hrs) ? '' : 'pre ' + ago(hrs)) + nextUpdate();
     $('#headline').textContent = b.headline || '';
   }
   const ts = $('#trip-select');
@@ -145,26 +170,146 @@ function renderHero() {
       h('div', {class: 't-why'}, why.join(', ')),
       h('div', {class: 't-transfer'}, (MODE[a.transfer_mode] || '') + ' ' + a.lift + ', ' + transferText(a) + (a.depart ? ', polazak oko ' + a.depart : ''))));
   const under = h('div', {class: 'under'});
-  const p = planFor(d);
-  if (p) {
-    const line = h('div', null, h('span', {class: 'planmark', 'aria-hidden': 'true'}), 'Po planu: ', h('b', null, p.txt), ' ');
-    p.ids.forEach((id, i) => { const v = all.find((x) => x.a.id === id); if (i) line.append(' i '); if (v && v.sc) line.append(h('span', {class: 'score ' + scoreCls(v.sc.score)}, String(v.sc.score))); });
-    under.append(line);
-  }
   if (list.length > 1) {
     const run = h('div', null, 'Zatim ');
     list.slice(1, 3).forEach((x, i) => { if (i) run.append(', '); run.append(x.a.area + ' ', h('span', {class: 'score ' + scoreCls(x.sc.score)}, String(x.sc.score))); });
     under.append(run);
   }
-  el.replaceChildren(ticket, under);
+  el.replaceChildren(ticket, under, renderPlanBox(d, all));
 }
+
+/* ---------- plan dana ---------- */
+const secStatus = (s) => (s.open != null && s.total != null ? s.open + '/' + s.total + ' staza' : 'status nepoznat');
+const secCls = (s) => (s.open == null ? '' : s.status === 'otvoreno' ? 'ok' : s.status === 'zatvoreno' ? 'bad' : 'warn');
+
+function verdict(all, p) {
+  const ranked = all.filter((v) => v.sc);
+  const mine = ranked.filter((v) => p.ids.includes(v.a.id));
+  if (!ranked.length || !mine.length) return 'Za ovaj dan još nema ocene za tvoj izbor.';
+  const best = ranked[0];
+  const top = mine.reduce((x, y) => (x.sc.score >= y.sc.score ? x : y));
+  const warn = [];
+  S.d.sectors.filter((s) => p.ids.includes(s.id) && p.sectors.includes(s.sector)).forEach((s) => {
+    if (s.status === 'zatvoreno') warn.push(s.sector + ' je zatvoren');
+    else if (s.open == null) warn.push(s.sector + ': proveri status');
+  });
+  const w = warn.length ? ' ⚠️ ' + warn.join(', ') + '.' : '';
+  if (top.a.id === best.a.id) return '✅ Tvoj izbor je i najbolji po oceni za ovaj dan.' + w;
+  const diff = best.sc.score - top.sc.score;
+  const why = [];
+  if (best.sc.terrain - top.sc.terrain >= 8) why.push('više otvorenog terena (' + best.st.km_open + ' prema ' + top.st.km_open + ' km)');
+  if (best.sc.weather - top.sc.weather >= 15) why.push('bolje vreme (' + best.f.sky.toLowerCase() + ')');
+  if (top.sc.drivePen - best.sc.drivePen >= 5) why.push('kraći transfer');
+  if (best.sc.nov > top.sc.nov) why.push('novo za ekipu');
+  if (diff < 8) return '👍 Tvoj izbor je blizu najboljeg (' + best.a.area + ' je jači za ' + diff + ').' + w;
+  return '💡 Predlog je ' + best.a.area + ', jači za ' + diff + ' poena' + (why.length ? ': ' + why.join(', ') : '') + '.' + w;
+}
+
+function renderPlanBox(d, all) {
+  const p = planFor(d);
+  const box = h('div', {class: 'planbox'});
+  box.append(h('div', {class: 'plan-head'},
+    h('div', null, h('span', {class: 'planmark', 'aria-hidden': 'true'}), h('b', null, p ? (p.source === 'tvoj' ? 'Tvoj plan' : 'Plan putovanja') : 'Za ovaj dan nema plana'), p ? ': ' + p.txt : ''),
+    h('button', {type: 'button', class: 'btn small', onclick: () => openPlan(d)}, p && p.source === 'tvoj' ? 'Izmeni plan' : 'Napravi svoj plan')));
+  if (!p) return box;
+  const ranked = all.filter((v) => v.sc);
+  p.ids.forEach((id) => {
+    const v = all.find((x) => x.a.id === id); if (!v) return;
+    const rank = ranked.findIndex((x) => x.a.id === id) + 1;
+    const facts = [rank ? rank + '. od ' + ranked.length : null, v.st ? v.st.km_open + ' km otvoreno' : null, v.f ? (ICON[v.f.icon] || '') + ' ' + v.f.sky : null].filter(Boolean).join(', ');
+    box.append(h('div', {class: 'plan-area'}, h('span', {class: 'score ' + scoreCls(v.sc ? v.sc.score : null)}, v.sc ? String(v.sc.score) : '—'), h('b', null, v.a.area), h('span', {class: 'na'}, facts)));
+    const secs = S.d.sectors.filter((s) => s.id === id && p.sectors.includes(s.sector));
+    if (secs.length) box.append(h('div', {class: 'plan-secs'}, ...secs.map((s) => h('span', {class: 'pill ' + secCls(s)}, s.sector + ': ' + secStatus(s)))));
+  });
+  if (p.note) box.append(h('div', {class: 'plan-note'}, '📝 ' + p.note));
+  box.append(h('div', {class: 'verdict'}, verdict(all, p)));
+  if (Object.keys(S.userPlans).length) box.append(h('div', {class: 'plan-tools'}, h('button', {type: 'button', class: 'btn ghost small', onclick: sharePlans}, 'Podeli moje planove sa ekipom')));
+  return box;
+}
+
+const PLAN_KEY = () => 'ski-plans:' + S.trip.id;
+function loadPlans() { try { const v = JSON.parse(localStorage.getItem(PLAN_KEY()) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+function savePlans() { try { localStorage.setItem(PLAN_KEY(), JSON.stringify(S.userPlans)); } catch (e) { toast('Plan nije sačuvan: pregledač ne dozvoljava čuvanje.'); } }
+const selectedAreas = () => [...document.querySelectorAll('#plan-areas input:checked')].map((i) => i.value);
+const selectedSectors = () => [...document.querySelectorAll('#plan-sectors input:checked')].map((i) => i.value);
+
+function renderSectorOpts(chosen) {
+  const ids = selectedAreas(), secs = S.d.sectors.filter((s) => ids.includes(s.id));
+  $('#plan-sectors-fs').hidden = !secs.length;
+  $('#plan-sectors').replaceChildren(...secs.map((s, i) => h('label', {class: 'opt', for: 'ps-' + i},
+    h('input', {type: 'checkbox', id: 'ps-' + i, value: s.sector, checked: chosen.has(s.sector) || null}),
+    h('span', null, s.sector + (ids.length > 1 ? ' (' + shortName(areaName(s.id)) + ')' : '')), h('span', {class: 'pill ' + secCls(s)}, secStatus(s)))));
+}
+
+function openPlan(d) {
+  S.editDate = d;
+  const p = planFor(d), chosen = new Set(p ? p.ids : []);
+  $('#plan-day').textContent = dayLabel(d) + (p && p.source === 'putovanje' ? ' Polazna tačka je plan putovanja.' : '');
+  $('#plan-areas').replaceChildren(...view(d).map((v) => h('label', {class: 'opt', for: 'pa-' + v.a.id},
+    h('input', {type: 'checkbox', id: 'pa-' + v.a.id, value: v.a.id, checked: chosen.has(v.a.id) || null, onchange: (e) => {
+      if (selectedAreas().length > 2) { e.target.checked = false; toast('Najviše dva skijališta po danu.'); }
+      renderSectorOpts(new Set(selectedSectors()));
+    }}),
+    h('span', null, v.a.area), v.sc ? h('span', {class: 'score ' + scoreCls(v.sc.score)}, String(v.sc.score)) : null)));
+  renderSectorOpts(new Set(p ? p.sectors : []));
+  $('#plan-note').value = p ? p.note : '';
+  $('#plan-clear').hidden = !(p && p.source === 'tvoj');
+  const dlg = $('#plan-dialog');
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+}
+function closePlan() { const dlg = $('#plan-dialog'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+function rerenderPlan() { renderHero(); renderCards(); updateMap(); }
+
+function wirePlanDialog() {
+  $('#plan-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ids = selectedAreas();
+    if (!ids.length) { toast('Izaberi bar jedno skijalište.'); return; }
+    S.userPlans[S.editDate] = {ids: ids, sectors: selectedSectors(), note: $('#plan-note').value.trim().slice(0, 200), at: new Date().toISOString()};
+    savePlans(); closePlan(); rerenderPlan(); toast('Plan je sačuvan na ovom uređaju.');
+  });
+  $('#plan-clear').addEventListener('click', () => { delete S.userPlans[S.editDate]; savePlans(); closePlan(); rerenderPlan(); toast('Vraćen je plan putovanja.'); });
+  $('#plan-cancel').addEventListener('click', closePlan);
+}
+
+const encodePlans = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const decodePlans = (s) => JSON.parse(decodeURIComponent(escape(atob(s))));
+async function sharePlans() {
+  const u = new URL(location.href); u.search = ''; u.hash = '';
+  u.searchParams.set('trip', S.trip.id); u.searchParams.set('plans', encodePlans(S.userPlans));
+  const url = u.toString();
+  try { if (navigator.share) { await navigator.share({title: 'Ski plan', text: 'Moj plan za ' + S.trip.name, url: url}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('Link sa planom je kopiran. Pošalji ga ekipi.'); }
+  catch (e) { showBanner(h('span', null, 'Kopiraj ovaj link i pošalji ga ekipi: '), h('input', {class: 'linkbox', value: url, readonly: 'readonly', onfocus: (ev) => ev.target.select()})); }
+}
+function checkImport() {
+  const q = new URLSearchParams(location.search).get('plans');
+  if (!q) return;
+  let inc; try { inc = decodePlans(q); } catch (e) { return; }
+  const clean = {};
+  for (const [d, p] of Object.entries(inc || {})) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !p || !Array.isArray(p.ids)) continue;
+    const ids = p.ids.map(String).filter((id) => S.d.areas.some((a) => a.id === id)).slice(0, 2);
+    if (ids.length) clean[d] = {ids: ids, sectors: Array.isArray(p.sectors) ? p.sectors.map(String).slice(0, 12) : [], note: String(p.note || '').slice(0, 200), at: String(p.at || '')};
+  }
+  const n = Object.keys(clean).length;
+  const drop = () => { const u = new URL(location.href); u.searchParams.delete('plans'); history.replaceState(null, '', u); hideBanner(); };
+  if (!n) { drop(); return; }
+  showBanner(h('span', null, 'Dobio si plan za ' + n + (n === 1 ? ' dan' : ' dana') + ' (' + Object.keys(clean).sort().map(day).join(', ') + '). Sačuvati ga na ovom uređaju?'),
+    h('button', {type: 'button', class: 'btn small', onclick: () => { Object.assign(S.userPlans, clean); savePlans(); drop(); rerenderPlan(); toast('Plan je sačuvan.'); }}, 'Sačuvaj plan'),
+    h('button', {type: 'button', class: 'btn ghost small', onclick: drop}, 'Ne'));
+}
+function showBanner(...kids) { const b = $('#banner'); b.replaceChildren(...kids); b.hidden = false; }
+function hideBanner() { $('#banner').hidden = true; }
+let toastTimer = null;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200); }
 
 function renderCards() {
   const d = sel(), b = brief(), p = planFor(d);
   $('#cards-day').textContent = dayLabel(d);
   $('#cards').replaceChildren(...view(d).map((v, i) => {
     const a = v.a, st = v.st, f = v.f, inPlan = !!(p && p.ids.includes(a.id));
-    const tags = h('div', {class: 'tags'}, inPlan && h('span', {class: 'tag plan'}, '📌 po planu'), a.new_for_team && h('span', {class: 'tag new'}, 'novo za ekipu'), h('span', {class: 'tag'}, (MODE[a.transfer_mode] || '') + ' ' + a.transfer_mode));
+    const tags = h('div', {class: 'tags'}, inPlan && h('span', {class: 'tag plan'}, p.source === 'tvoj' ? '📌 tvoj plan' : '📌 po planu'), a.new_for_team && h('span', {class: 'tag new'}, 'novo za ekipu'), h('span', {class: 'tag'}, (MODE[a.transfer_mode] || '') + ' ' + a.transfer_mode));
     const head = h('div', {class: 'area-top'}, h('span', {class: 'rank'}, String(i + 1)), h('div', {class: 'area-name'}, a.area, tags),
       v.sc ? h('span', {class: 'score ' + scoreCls(v.sc.score)}, String(v.sc.score)) : h('span', {class: 'score'}, '—'));
     const tr = h('div', {class: 'transfer'}, (MODE[a.transfer_mode] || '') + ' Prva žičara: ' + a.lift + ' · ' + transferText(a) + (a.depart ? ' · polazak ~' + a.depart + ' za ' + a.first_lift : ''), h('small', null, a.transfer_note || ''));
@@ -292,6 +437,15 @@ function renderTrips() {
 
 function renderSources() {
   $('#sources').replaceChildren(...S.trip.sources.map((s) => h('li', null, h('b', null, s.what + ': '), link(s.url, s.label))));
+  const b = brief(), fmt = (x) => { const dt = new Date(x); return isNaN(dt) ? String(x) : day(String(x).slice(0, 10)) + ' ' + hm(dt); };
+  const span = (arr) => { const v = [...new Set(arr.filter(Boolean))].sort(); return !v.length ? 'nepoznato' : v.length === 1 ? fmt(v[0]) : fmt(v[0]) + ' do ' + fmt(v[v.length - 1]); };
+  const rd = [...new Set(S.d.areas.map((a) => a.report_date).filter(Boolean))].sort();
+  const secU = [...new Set(S.d.sectors.map((s) => s.updated).filter(Boolean))].sort();
+  $('#ages').replaceChildren(
+    h('li', null, h('b', null, 'Poslednje osvežavanje: '), b ? fmt(b.updated_at) : 'nepoznato'),
+    h('li', null, h('b', null, 'Prognoza izdata: '), span(S.d.forecast.map((f) => f.issued))),
+    h('li', null, h('b', null, 'Izveštaj o stazama: '), rd.length ? rd.map(day).join(', ') : 'nepoznato'),
+    secU.length ? h('li', null, h('b', null, 'Delovi skijališta: '), secU.map((x) => (/^\d{4}-\d{2}-\d{2}$/.test(x) ? day(x) : x)).join(', ')) : null);
 }
 
 function select(d) { S.sel = d; renderDays(); renderHero(); renderCards(); renderMatrix(); updateMap(); }
@@ -305,6 +459,34 @@ function tabs() {
 
 async function getJSON(u) { const r = await fetch(u + '?v=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
 
+const DATA = ['areas', 'forecast', 'brief', 'history', 'sectors', 'geo'];
+async function loadData() {
+  const res = await Promise.all(DATA.map((n) => getJSON(S.base + 'data/' + n + '.json').catch(() => null)));
+  DATA.forEach((n, i) => { if (Array.isArray(res[i])) S.d[n] = res[i]; else if (!S.d[n]) S.d[n] = []; });
+  S.scores = computeScores();
+  S.checked = Date.now();
+}
+function renderAll() { renderHeader(); renderDays(); renderHero(); renderCards(); renderMatrix(); renderTrend(); renderInfo(); renderProfile(); renderTrips(); renderSources(); }
+
+/* Ručno osvežavanje: proveri brief.json; ako je stigao noviji izveštaj, učitaj sve ponovo. */
+async function refresh(manual) {
+  const btn = $('#refresh');
+  if (S.busy) return; S.busy = true; btn.classList.add('spin'); btn.disabled = true;
+  try {
+    const nb = await getJSON(S.base + 'data/brief.json');
+    const cur = brief(), fresh = Array.isArray(nb) && nb[0] && (!cur || nb[0].updated_at !== cur.updated_at);
+    S.checked = Date.now();
+    if (fresh) {
+      const keep = S.sel; await loadData();
+      if (!dates().includes(keep)) S.sel = null;
+      renderAll(); updateMap(); toast('Stigli su novi podaci od ' + hm(new Date(brief().updated_at)) + '.');
+    } else {
+      renderHeader(); if (manual) toast('Već imaš najnovije podatke.');
+    }
+  } catch (e) { if (manual) toast('Nema veze sa serverom. Pokušaj ponovo.'); }
+  finally { S.busy = false; btn.classList.remove('spin'); btn.disabled = false; }
+}
+
 async function load() {
   try {
     S.trips = await getJSON('trips/index.json');
@@ -312,17 +494,18 @@ async function load() {
     const t = S.trips.find((x) => x.id === want) || S.trips.find((x) => x.active) || S.trips[0];
     S.base = 'trips/' + t.id + '/';
     S.trip = await getJSON(S.base + 'trip.json');
-    const names = ['areas', 'forecast', 'brief', 'history', 'sectors', 'geo'];
-    const res = await Promise.all(names.map((n) => getJSON(S.base + 'data/' + n + '.json').catch(() => [])));
-    names.forEach((n, i) => { S.d[n] = Array.isArray(res[i]) ? res[i] : []; });
-    S.scores = computeScores();
+    S.userPlans = loadPlans();
+    await loadData();
   } catch (e) {
     $('#trip-title').textContent = 'Podaci nisu učitani';
     $('#headline').textContent = String(e.message || e);
     return;
   }
-  renderHeader(); renderDays(); renderHero(); renderCards(); renderMatrix(); renderTrend(); renderInfo(); renderProfile(); renderTrips(); renderSources();
-  initMap(); tabs();
+  renderAll(); initMap(); tabs(); wirePlanDialog(); checkImport();
+  $('#refresh').hidden = false;
+  $('#refresh').addEventListener('click', () => refresh(true));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - (S.checked || 0) > 6e5) refresh(false); });
+  setInterval(() => { if (document.visibilityState === 'visible') renderHeader(); }, 6e4);
 }
 
 if (typeof window !== 'undefined' && !window.__SKI_TEST__) load();
