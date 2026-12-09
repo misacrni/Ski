@@ -344,3 +344,8 @@ body.locked{overflow:hidden}
 .grp-tog{font:600 13px var(--text);padding:4px 10px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 span.grp-tog{display:inline-flex;align-items:center;cursor:default}
 .grp-tog.fam{border-style:dashed;background:var(--soft)}
+
+.triprow{display:grid;grid-template-columns:7.2em 1fr auto;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.triprow .dr-res{white-space:normal}
+.triprow small{color:var(--muted)}
+.grp-tog.mix{background:linear-gradient(90deg,var(--panel) 50%,var(--soft) 50%)}

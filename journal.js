@@ -455,22 +455,37 @@ function seasonChips(I) {
   return [...by.values()].sort((a, b) => (a.season < b.season ? 1 : -1)).map((s) => ({season: s.season, days: s.days, km: Math.round(s.km), vmax: s.vmax || null,
     chips: [...s.c.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({name: k.split('|')[0], group: k.split('|')[1], days: n}))}));
 }
-function dayList(I, admin) {
-  const days = (I.days || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
-  if (!days.length) return null;
-  const rows = days.map((d) => {
-    const fam = d.group === 'porodica';
-    const label = fam ? 'Porodica' : 'Društvo';
-    const tog = admin ? h('button', {type: 'button', class: 'grp-tog' + (fam ? ' fam' : ''), 'aria-pressed': fam ? 'true' : 'false', title: 'Promeni u ' + (fam ? 'društvo' : 'porodicu'), onclick: () => {
-      d.group = fam ? 'drustvo' : 'porodica'; d.groupManual = true; S.istDirty = true; renderHistory(true, true); renderProfile(); }}, label) : h('span', {class: 'grp-tog' + (fam ? ' fam' : '')}, label);
-    return h('div', {class: 'dayrow'}, h('span', {class: 'dr-date'}, day(d.date)), h('span', {class: 'dr-res'}, d.resort), h('span', {class: 'na dr-v'}, d.vert ? nf(round100(d.vert)) + ' m' : ''), tog);
+/* Putovanja: uzastopni dani (razmak do 2 dana) čine jedno putovanje; oznaka društvo/porodica se menja za ceo put. */
+function tripsOf(days) {
+  const ds = (days || []).slice().sort((a, b) => (a.date < b.date ? -1 : 1)), out = [];
+  for (const d of ds) {
+    const last = out[out.length - 1], prev = last && last.days[last.days.length - 1];
+    if (last && (Date.parse(d.date) - Date.parse(prev.date)) / 864e5 <= 2) last.days.push(d); else out.push({days: [d]});
+  }
+  return out.reverse().map((t) => {
+    const g = new Set(t.days.map((d) => d.group || 'drustvo'));
+    const res = [...new Set(t.days.map((d) => d.resort))];
+    return {days: t.days, from: t.days[0].date, to: t.days[t.days.length - 1].date, resorts: res, group: g.size > 1 ? 'mix' : [...g][0], vert: t.days.reduce((x, d) => x + (d.vert || 0), 0)};
   });
-  const det = h('details', {class: 'sec-det'}, h('summary', null, 'Svi dani (' + days.length + ')' + (admin ? ', oznaka društvo ili porodica' : '')), ...(admin ? [h('p', {class: 'small na'}, 'Tapni oznaku da je promeniš, pa sačuvaj.')] : []), h('div', {class: 'daylist'}, ...rows));
+}
+function dayList(I, admin) {
+  const trips = tripsOf(I.days);
+  if (!trips.length) return null;
+  const range = (t) => t.from === t.to ? day(t.from) : day(t.from).replace(/^\S+\s/, '') + '–' + day(t.to).replace(/^\S+\s/, '') + String(t.to).slice(2, 4);
+  const rows = trips.map((t) => {
+    const lab = t.group === 'porodica' ? 'Porodica' : t.group === 'mix' ? 'Mešovito' : 'Društvo';
+    const cls = 'grp-tog' + (t.group === 'porodica' ? ' fam' : t.group === 'mix' ? ' mix' : '');
+    const tog = admin ? h('button', {type: 'button', class: cls, title: 'Promeni oznaku za ceo put', onclick: () => {
+      const next = t.group === 'drustvo' ? 'porodica' : 'drustvo';
+      t.days.forEach((d) => { d.group = next; d.groupManual = true; }); S.istDirty = true; renderHistory(true, true); renderProfile(); }}, lab) : h('span', {class: cls}, lab);
+    return h('div', {class: 'triprow'}, h('span', {class: 'dr-date'}, range(t)), h('span', {class: 'dr-res'}, t.resorts.join(', '), h('small', null, ' ' + pl(t.days.length, 'dan', 'dana', 'dana'))), tog);
+  });
+  const det = h('details', {class: 'sec-det'}, h('summary', null, 'Putovanja (' + trips.length + ')' + (admin ? ', oznaka društvo ili porodica' : '')), ...(admin ? [h('p', {class: 'small na'}, 'Tapni oznaku da je promeniš za ceo put, pa sačuvaj.')] : []), h('div', {class: 'daylist'}, ...rows));
   if (S.istDirty) det.open = true;
   const save = admin && S.istDirty ? h('div', {class: 'j-tools'}, h('button', {type: 'button', class: 'btn small', onclick: async (e) => {
-    const b = e.target; b.disabled = true; b.textContent = 'Objavljujem…';
+    const btn = e.target; btn.disabled = true; btn.textContent = 'Objavljujem…';
     try { S.ist.updated = new Date().toISOString(); await sealPut(PATHS.ist, S.ist, 'Istorija: oznake društvo i porodica (šifrovano)'); S.istDirty = false; renderHistory(true, true); toast('Oznake su sačuvane.'); }
-    catch (x) { toast('Nije sačuvano: ' + (x.message || x)); b.disabled = false; b.textContent = 'Sačuvaj oznake'; }
+    catch (x) { toast('Nije sačuvano: ' + (x.message || x)); btn.disabled = false; btn.textContent = 'Sačuvaj oznake'; }
   }}, 'Sačuvaj oznake'), h('span', {class: 'small na'}, 'Izmene još nisu sačuvane.')) : null;
   return h('div', null, ...kids([det, save]));
 }
