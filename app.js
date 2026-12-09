@@ -203,7 +203,7 @@ function verdict(all, p) {
   if (best.sc.terrain - top.sc.terrain >= 8) why.push('više otvorenog terena (' + best.st.km_open + ' prema ' + top.st.km_open + ' km)');
   if (best.sc.weather - top.sc.weather >= 15) why.push('bolje vreme (' + best.f.sky.toLowerCase() + ')');
   if (top.sc.drivePen - best.sc.drivePen >= 5) why.push('kraći transfer');
-  if (best.sc.nov > top.sc.nov) why.push('novo za ekipu');
+  if (best.sc.nov > top.sc.nov) why.push('novo skijalište');
   if (diff < 8) return '👍 Plan je blizu najboljeg (' + best.a.area + ' je jači za ' + diff + ').' + w;
   return '💡 Predlog je ' + best.a.area + ', jači za ' + diff + ' poena' + (why.length ? ': ' + why.join(', ') : '') + '.' + w;
 }
@@ -237,7 +237,7 @@ function renderSectorOpts(chosen) {
   $('#plan-sectors-fs').hidden = !secs.length;
   $('#plan-sectors').replaceChildren(...secs.map((s, i) => h('label', {class: 'opt', for: 'ps-' + i},
     h('input', {type: 'checkbox', id: 'ps-' + i, value: s.sector, checked: chosen.has(s.sector) || null}),
-    h('span', null, s.sector + (ids.length > 1 ? ' (' + shortName(areaName(s.id)) + ')' : '')), h('span', {class: 'pill ' + secCls(s)}, secStatus(s)))));
+    h('span', null, s.sector + (ids.length > 1 ? ' (' + shortName(areaName(s.id)) + ')' : '')), s.novo ? h('span', {class: 'tag new'}, 'Novo') : null, h('span', {class: 'pill ' + secCls(s)}, secStatus(s)))));
 }
 
 function openPlan(d) {
@@ -351,7 +351,7 @@ function renderCards() {
   $('#cards-day').textContent = dayLabel(d);
   $('#cards').replaceChildren(...view(d).map((v, i) => {
     const a = v.a, st = v.st, f = v.f, inPlan = !!(p && p.ids.includes(a.id));
-    const tags = h('div', {class: 'tags'}, inPlan && h('span', {class: 'tag plan'}, '📌 plan ekipe'), a.new_for_team && h('span', {class: 'tag new'}, 'novo za ekipu'), h('span', {class: 'tag'}, (MODE[a.transfer_mode] || '') + ' ' + a.transfer_mode));
+    const tags = h('div', {class: 'tags'}, inPlan && h('span', {class: 'tag plan'}, '📌 plan ekipe'), a.new_for_team && h('span', {class: 'tag new'}, 'Novo'), h('span', {class: 'tag'}, (MODE[a.transfer_mode] || '') + ' ' + a.transfer_mode));
     const head = h('div', {class: 'area-top'}, h('span', {class: 'rank'}, String(i + 1)), h('div', {class: 'area-name'}, a.area, tags),
       v.sc ? h('span', {class: 'score ' + scoreCls(v.sc.score)}, String(v.sc.score)) : h('span', {class: 'score'}, '—'));
     const tr = h('div', {class: 'transfer'}, (MODE[a.transfer_mode] || '') + ' Prva žičara: ' + a.lift + ' · ' + transferText(a) + (a.depart ? ' · polazak ~' + a.depart + ' za ' + a.first_lift : ''), h('small', null, a.transfer_note || ''));
@@ -370,7 +370,7 @@ function renderCards() {
     det.addEventListener('toggle', () => { if (det.open) S.open.add(a.id); else S.open.delete(a.id); });
     mine.forEach((s) => {
       const pill = (s.open != null && s.total != null) ? h('span', {class: 'pill ' + (s.status === 'otvoreno' ? 'ok' : s.status === 'zatvoreno' ? 'bad' : 'warn')}, s.open + '/' + s.total + ' staza') : h('span', {class: 'pill'}, link(s.src, 'status ↗'));
-      det.append(h('div', {class: 'srow'}, h('div', {class: 'shead'}, h('b', null, s.sector), pill), h('div', null, s.highlights), h('div', {class: 'sfit'}, '👉 ' + s.fit)));
+      det.append(h('div', {class: 'srow'}, h('div', {class: 'shead'}, h('b', null, s.sector), s.novo ? h('span', {class: 'tag new'}, 'Novo') : null, pill), h('div', null, s.highlights), h('div', {class: 'sfit'}, '👉 ' + s.fit)));
     });
     const links = h('div', {class: 'links'}, link(routeUrl(a), '🧭 Ruta u Google Maps'), link(a.src_forecast, 'Prognoza ↗'), mine[0] && link(mine[0].src, 'Staze i žičare ↗'));
     if (mine.length) det.append(links);

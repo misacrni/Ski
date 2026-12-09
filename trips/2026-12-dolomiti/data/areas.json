@@ -235,7 +235,7 @@
   "fc_point": "Obereggen",
   "fc_elev_m": 2025,
   "src_forecast": "https://www.snow-forecast.com/resorts/NovaPonente/6day/mid",
-  "new_for_team": false,
+  "new_for_team": true,
   "first_lift": "8:30",
   "depart": "6:40"
  },
@@ -265,7 +265,7 @@
   "fc_point": "Plose",
   "fc_elev_m": 1783,
   "src_forecast": "https://www.snow-forecast.com/resorts/Bressanone/6day/mid",
-  "new_for_team": false,
+  "new_for_team": true,
   "first_lift": "8:30",
   "depart": "6:55"
  },
