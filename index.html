@@ -35,7 +35,6 @@
 </header>
 
 <main class="wrap" id="app">
-  <div class="banner" id="banner" role="region" aria-label="Obaveštenje" hidden></div>
   <section id="danas" class="sec">
     <div class="label">Izaberi dan. Tačka označava dan skijanja, a isprekidan okvir prethodni dan.</div>
     <div class="days" id="days" role="group" aria-label="Dani"></div>
@@ -114,6 +113,14 @@
       <p class="note">Claude osvežava podatke četiri puta dnevno, oko 6, 9, 12 i 19h, do 17. decembra. Dugme Osveži u zaglavlju odmah proverava da li je stiglo nešto novo. Vreme vožnje i koordinate su okvirni, a rutu uvek proveri u Google Maps.</p>
     </div>
   </section>
+  <section id="organizator" class="sec">
+    <div class="card">
+      <h3>Plan dana</h3>
+      <p class="note" id="admin-state"></p>
+      <button type="button" class="btn ghost small" id="admin-open">Prijavi se kao organizator</button>
+      <button type="button" class="btn ghost small" id="admin-out" hidden>Obriši token sa ovog uređaja</button>
+    </div>
+  </section>
 </main>
 
 <nav class="tabbar" aria-label="Navigacija">
@@ -140,10 +147,29 @@
     <label class="fld" for="plan-note">Beleška za ekipu <span class="na">(nije obavezno)</span></label>
     <textarea id="plan-note" rows="2" maxlength="200" placeholder="npr. Saslong pre pauze, pivo na Seceda u 12h"></textarea>
     <div class="sheet-actions">
-      <button type="button" class="btn ghost" id="plan-clear">Vrati plan putovanja</button>
+      <button type="button" class="btn ghost" id="plan-clear">Obriši plan za ovaj dan</button>
       <span class="grow"></span>
       <button type="button" class="btn ghost" id="plan-cancel">Otkaži</button>
-      <button type="submit" class="btn">Sačuvaj plan</button>
+      <button type="submit" class="btn" id="plan-save">Objavi plan</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="sheet" id="admin-dialog" aria-labelledby="admin-title">
+  <form id="admin-form" method="dialog">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="admin-title">Prijava organizatora</h2>
+    <p class="note">Plan se objavljuje u repo Ski na GitHub-u, isto kao rezultati u Mau Mau. Za to treba tvoj GitHub token. Čuva se samo na ovom uređaju i nikome ga ne šalji.</p>
+    <ol class="steps">
+      <li>Na GitHub-u otvori Settings, pa Developer settings, pa Personal access tokens, pa Fine-grained tokens.</li>
+      <li>Izmeni token koji koristiš za Mau Mau i dodaj mu repo <b>Ski</b>, ili napravi novi samo za repo <b>Ski</b>.</li>
+      <li>Dozvola: Contents, Read and write. Ništa drugo nije potrebno.</li>
+    </ol>
+    <label class="fld" for="admin-token">GitHub token</label>
+    <input class="txt" id="admin-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <div class="sheet-actions">
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="admin-cancel">Otkaži</button>
+      <button type="submit" class="btn" id="admin-save">Sačuvaj token</button>
     </div>
   </form>
 </dialog>

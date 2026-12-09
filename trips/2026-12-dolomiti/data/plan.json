@@ -1,0 +1,48 @@
+{
+ "updated_at": "2026-12-09T15:20:00+01:00",
+ "days": {
+  "2026-12-13": {
+   "ids": [
+    "valgardena"
+   ],
+   "sectors": [
+    "Seceda – Col Raiser"
+   ],
+   "note": "Sellaronda zelenim smerom (preko Burza) do Secede"
+  },
+  "2026-12-14": {
+   "ids": [
+    "cortina"
+   ],
+   "sectors": [],
+   "note": ""
+  },
+  "2026-12-15": {
+   "ids": [
+    "carezza",
+    "obereggen"
+   ],
+   "sectors": [
+    "Carezza",
+    "Obereggen – Pampeago – Predazzo (Latemar)"
+   ],
+   "note": "Danju Carezza, uveče noćno skijanje u Obereggenu"
+  },
+  "2026-12-16": {
+   "ids": [
+    "plose"
+   ],
+   "sectors": [
+    "Trametsch"
+   ],
+   "note": ""
+  },
+  "2026-12-17": {
+   "ids": [
+    "civetta"
+   ],
+   "sectors": [],
+   "note": "Civetta, pa kući"
+  }
+ }
+}

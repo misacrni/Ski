@@ -249,6 +249,8 @@ h3{font-size:19px;font-weight:600;margin-bottom:6px}
 .opt input{width:20px;height:20px;accent-color:var(--rose);margin:0;flex:0 0 auto}
 .opt>span:nth-of-type(1){flex:1;min-width:0}
 .fld{display:block;font-weight:600;margin:14px 0 6px}
+.sheet .txt{width:100%;font:16px/1.4 var(--text);padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--snow);color:var(--ink)}
+#organizator .btn{margin-top:4px}
 .sheet textarea{width:100%;font:16px/1.4 var(--text);padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--snow);color:var(--ink);resize:vertical}
 .sheet-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
 .sheet-actions .grow{flex:1}

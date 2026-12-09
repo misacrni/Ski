@@ -14,6 +14,7 @@ Podatke za aktivno putovanje osvežava Claude (zakazani zadatak) četiri puta dn
 | `forecast.json` | dnevna prognoza po skijalištu (srednja visina) | snow-forecast.com |
 | `sectors.json` | delovi skijališta i njihov status | valgardena.it, fassa.com, opis |
 | `history.json` | dnevni snimak stanja u podne | Claude |
+| `plan.json` | plan ekipe po danu; menja ga samo organizator iz aplikacije (GitHub token na njegovom uređaju) | organizator |
 | `notify.json` | poslednja poruka za ekipu; GitHub Action `ntfy.yml` je šalje na ntfy temu iz `trip.json` | Claude |
 | `brief.json` | rezime dana, Sellaronda, lavine, trend snega | PeakVisor, valgardena.it |
 | `geo.json` | približna linija Sellaronde i tačke za mapu | Claude |
@@ -31,3 +32,7 @@ Ocena 0–100 za svako skijalište i dan: koliko je terena otvoreno (procenat i 
 ## Obaveštenja (ntfy)
 
 Kad osvežavanje upiše novu poruku u `trips/<putovanje>/data/notify.json`, GitHub Action `.github/workflows/ntfy.yml` je pošalje na ntfy.sh, na temu iz polja `ntfy` u `trip.json`. Ekipa instalira besplatnu aplikaciju ntfy i pretplati se na tu temu (uputstvo je u aplikaciji, deo Obaveštenja). Ručno pokretanje akcije (Actions → ntfy obaveštenje → Run workflow) ponovo šalje poslednju poruku.
+
+## Plan ekipe
+
+Plan po danu je u `trips/<putovanje>/data/plan.json` i vide ga svi. Menja ga samo organizator: u aplikaciji (deo Plan dana na dnu) jednom upiše svoj fine-grained GitHub token sa dozvolom Contents: Read and write samo za ovaj repo. Token ostaje samo na njegovom uređaju, a aplikacija pri objavi menja samo izabrani dan.
