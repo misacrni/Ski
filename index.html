@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0b1f33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ski">
-<title>Ski – dnevni izveštaj</title>
+<meta name="apple-mobile-web-app-title" content="Ski plan">
+<title>Ski plan</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="app.css?v=20261209c">
+<link rel="stylesheet" href="app.css?v=20261209d">
 </head>
 <body>
 <div class="login" id="login" hidden>
   <form class="login-card" id="login-form">
     <img src="icons/icon.svg" alt="" width="64" height="64">
-    <h1>Ski</h1>
+    <h1>Ski plan</h1>
     <p class="note">Aplikacija je zaključana. Upiši lozinku koju si dobio od organizatora.</p>
     <label class="fld" for="login-pw">Lozinka</label>
     <input class="txt" id="login-pw" type="password" autocomplete="current-password" required>
@@ -34,7 +34,7 @@
   <svg class="peaks" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L48 70 L78 92 L130 30 L170 80 L196 58 L250 112 L282 82 L330 40 L362 74 L400 52 L400 120 Z"/></svg>
   <div class="wrap">
     <div class="trip-row">
-      <span class="kicker" id="trip-kicker">Ski izveštaj</span>
+      <span class="kicker" id="trip-kicker">Ski plan</span>
       <nav class="topnav" aria-label="Delovi stranice">
         <a href="#danas">Danas</a><a href="#skijalista">Skijališta</a><a href="#prognoza">Prognoza</a><a href="#istorija">3 dana</a><a href="#info">Info</a><a href="#dnevnik">Dnevnik</a><a href="#obavestenja">Obaveštenja</a><a href="#izvori">Izvori</a><a href="#organizator">Organizator</a>
       </nav>
@@ -220,8 +220,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="crypto.js?v=20261209c"></script>
-<script src="journal.js?v=20261209c"></script>
-<script src="app.js?v=20261209c"></script>
+<script src="crypto.js?v=20261209d"></script>
+<script src="journal.js?v=20261209d"></script>
+<script src="app.js?v=20261209d"></script>
 </body>
 </html>

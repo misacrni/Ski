@@ -44,7 +44,7 @@ jobs:
             if ! echo "$topic" | grep -qE '^[A-Za-z0-9_-]{6,64}$'; then echo "Nema ispravne ntfy teme u $trip/trip.json"; continue; fi
             jq --arg topic "$topic" '{
                 topic: $topic,
-                title: ((.title // "Ski") | tostring | .[0:120]),
+                title: ((.title // "Ski plan") | tostring | .[0:120]),
                 message: ((.message // "") | tostring | .[0:3500]),
                 tags: (.tags // ["skier"]),
                 priority: ((.priority // 3) | tonumber | if . < 1 then 1 elif . > 5 then 5 else . end),

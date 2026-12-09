@@ -1,4 +1,4 @@
-# Ski – dnevni izveštaj
+# Ski plan
 
 Web aplikacija za ekipu: gde skijati danas i sutra, stanje staza po skijalištu i po delovima skijališta, prognoza, transfer od smeštaja i mapa sa reljefom i ski stazama. Uz to plan ekipe po danu sa poređenjem prema predlogu i obaveštenja na telefon preko ntfy. Radi na telefonu, tabletu i računaru, a na telefonu može da se doda na početni ekran.
 

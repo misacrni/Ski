@@ -1,6 +1,6 @@
 {
- "name": "Ski – dnevni izveštaj",
- "short_name": "Ski",
+ "name": "Ski plan",
+ "short_name": "Ski plan",
  "lang": "sr-Latn",
  "start_url": "./",
  "scope": "./",

@@ -154,7 +154,7 @@ function renderHeader() {
     ts.replaceChildren(...S.trips.map((x) => { const o = new Option(x.name, x.id); o.selected = x.id === t.id; return o; }));
     ts.onchange = () => { location.search = '?trip=' + encodeURIComponent(ts.value); };
   }
-  document.title = 'Ski – ' + t.name;
+  document.title = 'Ski plan – ' + t.name;
 }
 
 function renderDays() {
