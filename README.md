@@ -36,3 +36,17 @@ Kad osvežavanje upiše novu poruku u `trips/<putovanje>/data/notify.json`, GitH
 ## Plan ekipe
 
 Plan po danu je u `trips/<putovanje>/data/plan.json` i vide ga svi. Menja ga samo organizator: u aplikaciji (deo Plan dana na dnu) jednom upiše svoj fine-grained GitHub token sa dozvolom Contents: Read and write samo za ovaj repo. Token ostaje samo na njegovom uređaju, a aplikacija pri objavi menja samo izabrani dan.
+
+## Zaključavanje i lični podaci
+
+Organizator u aplikaciji postavlja lozinku i deli je sa ekipom. Lozinka otključava ključ podataka (`lock.json`), a njime su šifrovani (AES-GCM) lični fajlovi:
+
+| Fajl | Sadržaj |
+|---|---|
+| `me/istorija.enc.json` | istorija skijanja (sezone, skijališta, vožene staze), bez GPS-a |
+| `trips/<putovanje>/data/dnevnik.enc.json` | dnevnik: staze po danu i nove staze |
+| `trips/<putovanje>/data/private.enc.json` | smeštaj |
+
+Podaci o stazama, snegu i prognozi ostaju nešifrovani jer ih zakazano osvežavanje upisuje bez lozinke, a i inače su javni. Starije verzije fajlova u istoriji ovog repoa i dalje sadrže ono što je ranije bilo javno.
+
+Dnevnik: organizator izveze dan iz Slopesa kao GPX i doda ga u aplikaciji. Aplikacija u pregledaču preuzme staze iz OpenStreetMap-a (Overpass), prepozna vožene staze i označi nove. GPX i GPS tačke se ne objavljuju.

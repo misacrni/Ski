@@ -4,7 +4,7 @@
 const DOW = ['ned', 'pon', 'uto', 'sre', 'čet', 'pet', 'sub'];
 const ICON = {sun: '☀️', partly: '⛅', cloud: '☁️', snow: '🌨️'};
 const MODE = {'pešice': '🚶', 'na skijama': '⛷️', 'autom': '🚗'};
-const S = {trips: [], trip: null, base: '', d: {}, scores: new Map(), sel: null, open: new Set(), map: null, layer: null, team: null, editDate: null, checked: 0, busy: false};
+const S = {trips: [], trip: null, base: '', d: {}, scores: new Map(), sel: null, open: new Set(), map: null, layer: null, team: null, editDate: null, lock: null, dk: null, dkRaw: null, priv: null, ist: null, log: null, draftDay: null, checked: 0, busy: false};
 
 const $ = (s) => document.querySelector(s);
 function h(tag, props, ...kids) {
@@ -102,7 +102,7 @@ function transferText(a) {
 function routeUrl(a) {
   const b = S.trip.base;
   const mode = a.transfer_mode === 'pešice' ? 'walking' : 'driving';
-  return 'https://www.google.com/maps/dir/?api=1&origin=' + b.lat + ',' + b.lon + '&destination=' + a.lift_lat + ',' + a.lift_lon + '&travelmode=' + mode;
+  return 'https://www.google.com/maps/dir/?api=1' + (b ? '&origin=' + b.lat + ',' + b.lon : '') + '&destination=' + a.lift_lat + ',' + a.lift_lon + '&travelmode=' + mode;
 }
 
 /* ---------- render ---------- */
@@ -127,7 +127,7 @@ function nextUpdate() {
 
 function renderHeader() {
   const t = S.trip, b = brief();
-  $('#trip-kicker').textContent = t.region + ', smeštaj ' + t.base.name;
+  $('#trip-kicker').textContent = t.region + (t.base && t.base.name ? ', smeštaj ' + t.base.name : '');
   $('#trip-title').textContent = t.name + ', ' + day(t.dates.from) + '–' + day(t.dates.to).split(' ')[1];
   if (b) {
     const u = new Date(b.updated_at);
@@ -318,8 +318,9 @@ async function publishPlan(d, entry) {
 
 function renderAdmin() {
   const on = isAdmin();
-  $('#admin-state').textContent = on ? '✅ Ovaj uređaj je organizator: na kartici dana imaš dugme za plan.' : 'Plan dana menja samo organizator. Ostali ga vide i porede sa predlogom.';
+  $('#admin-state').textContent = on ? '✅ Ovaj uređaj je organizator: menjaš plan dana, dnevnik, istoriju i lozinku.' : 'Plan dana, dnevnik i lozinku menja samo organizator. Ostali sve to vide.';
   $('#admin-open').hidden = on; $('#admin-out').hidden = !on;
+  if (S.trip) renderJournal();
 }
 function wireAdmin() {
   $('#admin-open').addEventListener('click', () => { $('#admin-token').value = ''; openDlg('#admin-dialog'); });
@@ -393,11 +394,11 @@ function initMap() {
   const ski = S.d.geo.find((g) => g.kind === 'ski');
   if (ski) { const pts = parsePath(ski.path); if (pts.length) L.polyline(pts.concat([pts[0]]), {color: '#14935a', weight: 4, opacity: 0.75, dashArray: '8 6'}).addTo(m).bindTooltip('Sellaronda (približno)'); }
   const b = S.trip.base;
-  L.marker([b.lat, b.lon], {icon: L.divIcon({className: 'pin-home', html: '🏠', iconSize: [28, 28], iconAnchor: [34, 30]}), zIndexOffset: 1000}).addTo(m).bindPopup('<b>' + esc(b.name) + '</b><br>' + esc(b.address));
+  if (b) L.marker([b.lat, b.lon], {icon: L.divIcon({className: 'pin-home', html: '🏠', iconSize: [28, 28], iconAnchor: [34, 30]}), zIndexOffset: 1000}).addTo(m).bindPopup('<b>' + esc(b.name || 'Smeštaj') + '</b>' + (b.address ? '<br>' + esc(b.address) : ''));
   S.map = m; S.layer = L.layerGroup().addTo(m);
   const zoomCls = () => el.classList.toggle('z-near', m.getZoom() >= 10);
   m.on('zoomend', zoomCls);
-  m.fitBounds(S.d.areas.map((a) => [num(a.lift_lat), num(a.lift_lon)]).concat([[b.lat, b.lon]]), {padding: [30, 30]});
+  m.fitBounds(S.d.areas.map((a) => [num(a.lift_lat), num(a.lift_lon)]).concat(b ? [[b.lat, b.lon]] : []), {padding: [30, 30]});
   zoomCls();
   updateMap();
 }
@@ -469,7 +470,7 @@ function renderProfile() {
   $('#team').replaceChildren(...t.team.map((x) => h('li', null, x)), h('li', null, 'Dan: prva žičara ' + t.day.first_lift + ', pauza ' + t.day.break + ', zatvaranje oko ' + t.day.last_lift + '.'));
   const news = S.d.areas.filter((a) => a.new_for_team).map((a) => a.area).join(', ') || 'nijedno';
   $('#formula').textContent = 'Teren = pola procenta otvorenih staza + pola otvorenih kilometara (najviše 100). Vreme: sunce ' + W.weather_points.sun + ', malo oblaka ' + W.weather_points.partly + ', oblačno ' + W.weather_points.cloud + ', sneg ' + W.weather_points.snow +
-    '. Ocena = ' + W.terrain_weight + ' × teren + ' + W.weather_weight + ' × vreme + ' + W.new_area_bonus + ' za novo skijalište − vetar (' + W.wind_penalty.map((p) => p.min_kmh + ' km/h: ' + p.points).join(', ') + ') − vožnja (1 poen na ' + W.drive_minutes_per_point + ' min, najviše ' + W.drive_penalty_max + '). Sveži sneg nema bonus jer volite tvrdu utabanu podlogu. Nova skijališta: ' + news + '.';
+    '. Ocena = ' + W.terrain_weight + ' × teren + ' + W.weather_weight + ' × vreme + ' + W.new_area_bonus + ' za novo skijalište − vetar (' + W.wind_penalty.map((p) => p.min_kmh + ' km/h: ' + p.points).join(', ') + ') − vožnja (1 poen na ' + W.drive_minutes_per_point + ' min, najviše ' + W.drive_penalty_max + '). Sveži sneg nema bonus jer ekipa voli tvrdu utabanu podlogu. Novo znači da organizator tu nije skijao po Strava zapisima od sezone 2019/20: ' + news + '.';
 }
 
 function renderTrips() {
@@ -523,7 +524,7 @@ async function loadData() {
   S.scores = computeScores();
   S.checked = Date.now();
 }
-function renderAll() { renderHeader(); renderDays(); renderHero(); renderCards(); renderMatrix(); renderTrend(); renderInfo(); renderProfile(); renderTrips(); renderSources(); renderNotify(); }
+function renderAll() { renderHeader(); renderDays(); renderHero(); renderCards(); renderMatrix(); renderTrend(); renderInfo(); renderProfile(); renderTrips(); renderSources(); renderNotify(); renderJournal(); }
 
 /* Ručno osvežavanje: proveri brief.json; ako je stigao noviji izveštaj, učitaj sve ponovo. */
 async function refresh(manual) {
@@ -553,13 +554,15 @@ async function load() {
     const t = S.trips.find((x) => x.id === want) || S.trips.find((x) => x.active) || S.trips[0];
     S.base = 'trips/' + t.id + '/';
     S.trip = await getJSON(S.base + 'trip.json');
+    await ensureUnlocked();
     await loadData();
+    await loadPrivate();
   } catch (e) {
     $('#trip-title').textContent = 'Podaci nisu učitani';
     $('#headline').textContent = String(e.message || e);
     return;
   }
-  renderAll(); initMap(); tabs(); wirePlanDialog(); wireAdmin(); renderAdmin();
+  wireJournal(); renderAll(); initMap(); tabs(); wirePlanDialog(); wireAdmin(); renderAdmin();
   $('#refresh').hidden = false;
   $('#refresh').addEventListener('click', () => refresh(true));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - (S.checked || 0) > 6e5) refresh(false); });

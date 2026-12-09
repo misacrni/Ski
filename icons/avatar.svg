@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Avatar skijaša u zelenoj jakni">
+  <defs>
+    <clipPath id="c"><circle cx="80" cy="80" r="80"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fb3"/><stop offset="1" stop-color="#9cc8f0"/></linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe3ff"/><stop offset=".45" stop-color="#2b9be0"/><stop offset="1" stop-color="#1b3f9e"/></linearGradient>
+    <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fbf1f"/><stop offset=".55" stop-color="#8bd334"/><stop offset="1" stop-color="#5aa318"/></linearGradient>
+    <linearGradient id="helmet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d45"/><stop offset=".5" stop-color="#1c1e23"/><stop offset="1" stop-color="#0f1013"/></linearGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="160" height="160" fill="url(#sky)"/>
+    <path d="M0 104 L26 70 L40 84 L62 52 L84 86 L98 72 L120 96 L138 66 L160 90 L160 160 L0 160 Z" fill="#eef3f9"/>
+    <path d="M62 52 L70 64 L64 62 L58 70 L54 64 Z M138 66 L146 78 L140 76 L134 82 L131 76 Z" fill="#c9d6e6"/>
+    <!-- jakna -->
+    <path d="M18 160 C20 128 38 116 62 110 L98 110 C122 116 140 128 142 160 Z" fill="url(#jacket)"/>
+    <path d="M60 104 C62 120 98 120 100 104 L104 124 C92 132 68 132 56 124 Z" fill="#5aa318"/>
+    <path d="M80 118 L80 160" stroke="#3f7a10" stroke-width="2"/>
+    <path d="M66 112 C72 118 88 118 94 112" fill="none" stroke="#3f7a10" stroke-width="1.5" opacity=".6"/>
+    <!-- vrat i lice -->
+    <path d="M66 96 L94 96 L96 112 C88 118 72 118 64 112 Z" fill="#d9a07f"/>
+    <ellipse cx="80" cy="82" rx="27" ry="30" fill="#e9b48f"/>
+    <!-- brada -->
+    <path d="M54 82 C55 104 66 114 80 114 C94 114 105 104 106 82 C102 92 98 96 92 98 C86 94 74 94 68 98 C62 96 58 92 54 82 Z" fill="#8a6a52" opacity=".55"/>
+    <path d="M70 100 C75 104 85 104 90 100" fill="none" stroke="#7a3f2c" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M72 100.5 C76 102.5 84 102.5 88 100.5" fill="#fff" opacity=".9"/>
+    <!-- kaciga -->
+    <path d="M46 76 C45 44 61 28 80 28 C99 28 115 44 114 76 L108 78 C107 68 97 63 80 63 C63 63 53 68 52 78 Z" fill="url(#helmet)"/>
+    <path d="M60 40 C68 34 78 33 86 34" fill="none" stroke="#5b606b" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <path d="M47 76 L52 78 L52 92 C49 90 47 86 47 82 Z M113 76 L108 78 L108 92 C111 90 113 86 113 82 Z" fill="#15161a"/>
+    <!-- naočare -->
+    <rect x="49" y="62" width="62" height="25" rx="11" fill="#0f1013"/>
+    <rect x="52" y="64.5" width="56" height="20" rx="9" fill="url(#lens)"/>
+    <path d="M56 79 C66 70 76 68 92 66" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    <path d="M62 82 L70 74 L76 80 L84 72 L96 82" fill="none" stroke="#e9f6ff" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/>
+    <path d="M77 84.5 C79 81.5 81 81.5 83 84.5" fill="#0f1013"/>
+  </g>
+  <circle cx="80" cy="80" r="78.5" fill="none" stroke="#ffffff" stroke-width="3" opacity=".9"/>
+</svg>

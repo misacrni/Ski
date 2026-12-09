@@ -18,13 +18,25 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<div class="login" id="login" hidden>
+  <form class="login-card" id="login-form">
+    <img src="icons/icon.svg" alt="" width="64" height="64">
+    <h1>Ski</h1>
+    <p class="note">Aplikacija je zaključana. Upiši lozinku koju si dobio od organizatora.</p>
+    <label class="fld" for="login-pw">Lozinka</label>
+    <input class="txt" id="login-pw" type="password" autocomplete="current-password" required>
+    <label class="check"><input type="checkbox" id="login-remember" checked> Zapamti na ovom uređaju</label>
+    <button class="btn" id="login-go" type="submit">Otključaj</button>
+    <p class="err" id="login-err" role="alert"></p>
+  </form>
+</div>
 <header class="hero-top" id="vrh">
   <svg class="peaks" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L48 70 L78 92 L130 30 L170 80 L196 58 L250 112 L282 82 L330 40 L362 74 L400 52 L400 120 Z"/></svg>
   <div class="wrap">
     <div class="trip-row">
       <span class="kicker" id="trip-kicker">Ski izveštaj</span>
       <nav class="topnav" aria-label="Delovi stranice">
-        <a href="#danas">Danas</a><a href="#skijalista">Skijališta</a><a href="#prognoza">Prognoza</a><a href="#istorija">3 dana</a><a href="#info">Info</a><a href="#obavestenja">Obaveštenja</a><a href="#izvori">Izvori</a>
+        <a href="#danas">Danas</a><a href="#skijalista">Skijališta</a><a href="#prognoza">Prognoza</a><a href="#istorija">3 dana</a><a href="#info">Info</a><a href="#dnevnik">Dnevnik</a><a href="#obavestenja">Obaveštenja</a><a href="#izvori">Izvori</a>
       </nav>
       <select id="trip-select" class="trip-select" aria-label="Putovanje" hidden></select>
     </div>
@@ -75,6 +87,20 @@
     </div>
   </section>
 
+  <section id="dnevnik" class="sec" hidden>
+    <div class="j-head"><img class="avatar sm" src="icons/avatar.svg" alt=""><div><h2>Dnevnik</h2><p class="note">Staze po danu, prepoznate iz Slopes GPX-a. Nove su one koje ranije nisam vozio.</p></div></div>
+    <div class="j-tools"><button type="button" class="btn small" id="log-add" hidden>Dodaj dan (GPX iz Slopesa)</button><input type="file" id="log-file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden><span class="small na" id="log-status" role="status"></span></div>
+    <div id="log-body" class="log-list"></div>
+  </section>
+
+  <section id="moja-istorija" class="sec" hidden>
+    <div class="card hist">
+      <div class="j-head"><img class="avatar" src="icons/avatar.svg" alt=""><div><h2>Istorija skijanja</h2><p class="note" id="hist-sub"></p></div></div>
+      <div class="j-tools"><button type="button" class="btn ghost small" id="hist-import" hidden>Uvezi istoriju</button><input type="file" id="hist-file" accept=".json,application/json" hidden><span class="small na" id="hist-status" role="status"></span></div>
+      <div id="hist-body"></div>
+    </div>
+  </section>
+
   <section id="obavestenja" class="sec" hidden>
     <div class="card notify">
       <h2>🔔 Obaveštenja za ekipu</h2>
@@ -100,7 +126,6 @@
     <div class="card">
       <h2>Putovanja i istorija skijanja</h2>
       <ul class="list" id="trips"></ul>
-      <p class="note" id="history-note">Kad uvezemo tvoje Slopes/Strava zapise, ovde će biti skijališta i staze koje si već vozio, a nova će se sama označavati.</p>
     </div>
   </section>
 
@@ -115,10 +140,16 @@
   </section>
   <section id="organizator" class="sec">
     <div class="card">
-      <h3>Plan dana</h3>
+      <h3>Organizator</h3>
       <p class="note" id="admin-state"></p>
       <button type="button" class="btn ghost small" id="admin-open">Prijavi se kao organizator</button>
       <button type="button" class="btn ghost small" id="admin-out" hidden>Obriši token sa ovog uređaja</button>
+      <div id="lock-box" class="lock-box" hidden>
+        <h4>Lozinka za aplikaciju</h4>
+        <p class="note" id="lock-state"></p>
+        <div class="row"><input class="txt" id="lock-pw" type="text" autocomplete="off" spellcheck="false" placeholder="bar 8 znakova"><button type="button" class="btn small" id="lock-set">Postavi lozinku</button></div>
+      </div>
+      <p><button type="button" class="btn ghost small" id="lock-out" hidden>Zaključaj na ovom uređaju</button></p>
     </div>
   </section>
 </main>
@@ -173,9 +204,24 @@
     </div>
   </form>
 </dialog>
+<dialog class="sheet" id="day-dialog" aria-labelledby="day-title">
+  <form id="day-form" method="dialog">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="day-title">Dan</h2>
+    <div id="day-body"></div>
+    <label class="check"><input type="checkbox" id="day-notify"> Pošalji kratko obaveštenje ekipi (ntfy)</label>
+    <div class="sheet-actions">
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="day-cancel">Otkaži</button>
+      <button type="submit" class="btn" id="day-save">Sačuvaj u dnevnik</button>
+    </div>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="crypto.js"></script>
+<script src="journal.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

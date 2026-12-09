@@ -279,3 +279,48 @@ h3{font-size:19px;font-weight:600;margin-bottom:6px}
 .steps code{display:inline-block;white-space:nowrap;font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:2px 8px;border-radius:6px}
 .steps .btn{margin-left:6px;vertical-align:middle}
 a.refresh{text-decoration:none}
+
+/* polja */
+.txt{width:100%;font:16px/1.4 var(--text);padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--snow);color:var(--ink)}
+.check{display:flex;align-items:center;gap:10px;margin:12px 0;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--rose);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .txt{flex:1 1 200px;width:auto}
+.small{font-size:14px}
+h4{font:600 17px/1.2 var(--display);margin:14px 0 6px;letter-spacing:.01em}
+.lock-box{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+
+/* prijava */
+body.locked{overflow:hidden}
+.login{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px;background:#14213d;background-image:linear-gradient(180deg,#14213d 55%,#3b3555 85%,#6b4a62)}
+.login-card{width:min(100%,380px);background:var(--panel);color:var(--ink);border-radius:var(--r-lg);padding:28px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.login-card img{display:block;border-radius:16px;margin-bottom:10px}
+.login-card h1{font:700 40px/1 var(--display);margin:0 0 6px}
+.login-card .btn{width:100%}
+.login-card .err{min-height:1.4em;margin:10px 0 0}
+
+/* dnevnik i istorija */
+.j-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.j-head .note{margin:0}
+.avatar{width:84px;height:84px;border-radius:50%;flex:0 0 auto;box-shadow:0 4px 14px rgba(20,33,61,.18)}
+.avatar.sm{width:56px;height:56px}
+.j-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 12px}
+.log-list{display:grid;gap:12px}
+.logday .log-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.logday .stats{margin-top:10px}
+.pistes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.piste{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;background:var(--soft);font-size:14px}
+.piste i{width:10px;height:10px;border-radius:50%;background:var(--poor);flex:0 0 auto}
+.piste.blue i{background:#2f6fb3}.piste.red i{background:var(--piste-red)}.piste.black i{background:var(--piste-black);box-shadow:0 0 0 1px #888}
+.piste b{font-weight:700;color:var(--good)}
+.bigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 6px}
+.big{background:var(--soft);border-radius:var(--r-md);padding:10px 12px}
+.big strong{display:block;font:700 30px/1.05 var(--display);font-variant-numeric:tabular-nums}
+.big small{color:var(--muted);font-size:13px}
+.seasons{display:grid;gap:10px}
+.season-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.season-head b{font:600 18px var(--display)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip-s{font-size:13.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.chip-s b{color:var(--glacier)}
+@media (min-width:640px){.bigs{grid-template-columns:repeat(4,minmax(0,1fr))}}
