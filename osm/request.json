@@ -1,6 +1,6 @@
 {
  "note": "Skijališta za koja GitHub Action pravi fajl sa stazama iz OpenStreetMap-a (osm/pistes-<id>.json i osm/index.json). Okviri su iz GPS tragova istorije skijanja. Promena ovog fajla pokreće preuzimanje.",
- "requested": "2026-12-09T22:00:00+01:00",
+ "requested": "2026-12-09T22:15:00+01:00",
  "sources": {
   "it-ne": "https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf",
   "at": "https://download.geofabrik.de/europe/austria-latest.osm.pbf",

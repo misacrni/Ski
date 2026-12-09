@@ -30,13 +30,15 @@ jobs:
       - name: Preuzmi izvode i zadrži samo staze
         run: |
           set -euo pipefail
+          pids=()
           for sid in $(jq -r '.sources | keys[]' osm/request.json); do
             url=$(jq -r --arg s "$sid" '.sources[$s]' osm/request.json)
-            echo "== $sid: $url"
-            curl -sSfL --retry 3 -o /tmp/src.osm.pbf "$url"
-            osmium tags-filter /tmp/src.osm.pbf w/piste:type=downhill r/piste:type=downhill -o "/tmp/f-$sid.osm.pbf" --overwrite
-            rm -f /tmp/src.osm.pbf
+            ( curl -sSfL --retry 3 -o "/tmp/src-$sid.osm.pbf" "$url" \
+              && osmium tags-filter "/tmp/src-$sid.osm.pbf" w/piste:type=downhill r/piste:type=downhill -o "/tmp/f-$sid.osm.pbf" --overwrite \
+              && rm -f "/tmp/src-$sid.osm.pbf" && echo "gotovo: $sid" ) &
+            pids+=($!)
           done
+          for p in "${pids[@]}"; do wait "$p"; done
       - name: Izdvoji skijališta
         run: |
           set -euo pipefail

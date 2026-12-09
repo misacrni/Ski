@@ -31,26 +31,41 @@ class H(osmium.SimpleHandler):
         if tags.get('piste:type') == 'downhill':
             self.rels.append((r.id, tags, [m.ref for m in r.members if m.type == 'w']))
 
+def wname(tags):
+    return tags.get('piste:name') or tags.get('name') or tags.get('ref') or ''
+
+def length(pts):
+    return sum(meters(pts[i - 1], pts[i]) for i in range(1, len(pts)))
+
 def main(src, rid, bbox, name=''):
     h = H()
     h.apply_file(src, locations=True)
-    pistes, in_rel = [], set()
+    pistes, in_rel, tours = [], set(), 0
     for r_id, tags, refs in h.rels:
-        lines = []
-        for ref in refs:
-            if ref in h.ways:
-                lines.append(simplify(h.ways[ref][1]))
+        rname = tags.get('name') or tags.get('piste:name') or tags.get('ref') or ''
+        mem = [ref for ref in refs if ref in h.ways]
+        if not mem:
+            continue
+        # Ture (Sellaronda, Grande Guerra, Giro delle Cime…) idu preko mnogo staza sa svojim imenima: nisu staza, preskaču se,
+        # a njihovi delovi ostaju svoje staze.
+        other = {wname(h.ways[ref][0]).strip().lower() for ref in mem} - {'', rname.strip().lower()}
+        if sum(length(h.ways[ref][1]) for ref in mem) > 12000 or len(other) >= 3:
+            tours += 1
+            continue
+        pistes.append({'k': f'r{r_id}', 'n': rname, 'd': tags.get('piste:difficulty', ''), 'l': [simplify(h.ways[ref][1]) for ref in mem]})
+        # Deo relacije bez svog imena (ili sa istim imenom) pripada relaciji; deo sa drugim imenom je i svoja staza.
+        for ref in mem:
+            wn = wname(h.ways[ref][0]).strip().lower()
+            if not wn or wn == rname.strip().lower():
                 in_rel.add(ref)
-        if lines:
-            pistes.append({'k': f'r{r_id}', 'n': tags.get('name') or tags.get('piste:name') or tags.get('ref') or '', 'd': tags.get('piste:difficulty', ''), 'l': lines})
     for w_id, (tags, pts) in h.ways.items():
         if w_id in in_rel or tags.get('piste:type') != 'downhill' or tags.get('area') == 'yes':
             continue
-        pistes.append({'k': f'w{w_id}', 'n': tags.get('piste:name') or tags.get('name') or tags.get('ref') or '', 'd': tags.get('piste:difficulty', ''), 'l': [simplify(pts)]})
+        pistes.append({'k': f'w{w_id}', 'n': wname(tags), 'd': tags.get('piste:difficulty', ''), 'l': [simplify(pts)]})
     out = {'v': 1, 'region': rid, 'name': name, 'bbox': bbox, 'generated': datetime.datetime.utcnow().isoformat() + 'Z',
            'license': '© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)', 'pistes': pistes}
     json.dump(out, open(f'osm/pistes-{rid}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-    print(f'{rid}: {len(pistes)} staza ({len(h.rels)} relacija, {len(h.ways)} linija)')
+    print(f'{rid}: {len(pistes)} staza ({len(h.rels)} relacija, od toga {tours} tura preskočeno, {len(h.ways)} linija)')
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2], json.loads(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else '')
