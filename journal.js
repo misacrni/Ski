@@ -576,10 +576,10 @@ async function showPiste(p, ctx, btn) {
   const box = $('#map-piste');
   const back = h('button', {type: 'button', class: 'btn ghost small'}, 'Nazad na listu');
   back.addEventListener('click', () => { btn.scrollIntoView({block: 'center'}); btn.focus({preventScroll: true}); });
-  const clear = h('button', {type: 'button', class: 'btn ghost small'}, 'Ukloni sa mape');
-  clear.addEventListener('click', () => { if (S.pisteLayer) S.map.removeLayer(S.pisteLayer); S.pisteLayer = null; box.hidden = true; });
+  const home = h('button', {type: 'button', class: 'btn ghost small'}, 'Nazad na skijališta');
+  home.addEventListener('click', () => { if (S.pisteLayer) S.map.removeLayer(S.pisteLayer); S.pisteLayer = null; box.hidden = true; mapHome(); });
   box.replaceChildren(h('span', {class: 'piste ' + diffCls(p.diff)}, h('i', {'aria-hidden': 'true'}), pisteName(p.name)),
-    h('span', {class: 'na'}, diffName(p.diff) + ', ' + (ctx.resort || f.region.name) + ', ' + pl(p.passes || 1, 'prolaz', 'prolaza', 'prolaza')), back, clear);
+    h('span', {class: 'na'}, diffName(p.diff) + ', ' + (ctx.resort || f.region.name) + ', ' + pl(p.passes || 1, 'prolaz', 'prolaza', 'prolaza')), back, home);
   box.hidden = false;
   $('#mapa').scrollIntoView({block: 'start'});
   S.map.invalidateSize();

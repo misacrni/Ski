@@ -405,6 +405,12 @@ function renderCards() {
 
 function parsePath(s) { return String(s || '').split(';').map((q) => q.split(',').map(Number)).filter((q) => q.length === 2 && !isNaN(q[0]) && !isNaN(q[1])); }
 
+/* Početni prikaz mape: sva skijališta putovanja i smeštaj. */
+function mapHome() {
+  if (!S.map) return;
+  const b = S.trip.base;
+  S.map.fitBounds(S.d.areas.map((a) => [num(a.lift_lat), num(a.lift_lon)]).concat(b ? [[b.lat, b.lon]] : []), {padding: [30, 30]});
+}
 function initMap() {
   const el = $('#map');
   if (!window.L) { el.replaceChildren(h('p', {class: 'err', style: 'padding:16px'}, 'Mapa se nije učitala (proveri internet).')); return; }
@@ -421,7 +427,7 @@ function initMap() {
   S.map = m; S.layer = L.layerGroup().addTo(m);
   const zoomCls = () => el.classList.toggle('z-near', m.getZoom() >= 10);
   m.on('zoomend', zoomCls);
-  m.fitBounds(S.d.areas.map((a) => [num(a.lift_lat), num(a.lift_lon)]).concat(b ? [[b.lat, b.lon]] : []), {padding: [30, 30]});
+  mapHome();
   zoomCls();
   updateMap();
 }
