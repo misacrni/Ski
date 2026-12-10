@@ -265,10 +265,10 @@
   "snow_top_cm": 30,
   "snow_base_cm": 20,
   "icon": "partly",
-  "sky": "Malo oblaka, popodne oblačno; noću pljuskovi",
+  "sky": "Malo oblaka; noću snežni pljuskovi",
   "tmax": 3,
   "tmin": -3,
-  "snow_cm": 0,
+  "snow_cm": 1,
   "wind_kmh": 5
  },
  {
@@ -282,10 +282,10 @@
   "snow_top_cm": 50,
   "snow_base_cm": 45,
   "icon": "partly",
-  "sky": "Vedro, pa malo oblaka; noću pljuskovi",
+  "sky": "Vedro, popodne malo oblaka; noću slab sneg",
   "tmax": 0,
   "tmin": -4,
-  "snow_cm": 0,
+  "snow_cm": 1,
   "wind_kmh": 10
  },
  {
@@ -299,7 +299,7 @@
   "snow_top_cm": 50,
   "snow_base_cm": 20,
   "icon": "partly",
-  "sky": "Vedro, pa malo oblaka; noću pljuskovi",
+  "sky": "Vedro, popodne malo oblaka; noću pljuskovi",
   "tmax": 0,
   "tmin": -4,
   "snow_cm": 0,
@@ -316,7 +316,7 @@
   "snow_top_cm": 40,
   "snow_base_cm": 40,
   "icon": "partly",
-  "sky": "Malo oblaka; noću snežni pljuskovi",
+  "sky": "Malo oblaka, popodne oblačno; noću snežni pljuskovi",
   "tmax": 1,
   "tmin": -4,
   "snow_cm": 2,
