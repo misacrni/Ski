@@ -1,6 +1,6 @@
 {
  "note": "Skijališta za koja GitHub Action pravi fajl sa stazama iz OpenStreetMap-a (osm/pistes-<id>.json i osm/index.json). Okviri su iz GPS tragova istorije skijanja. Promena ovog fajla pokreće preuzimanje.",
- "requested": "2026-12-09T22:15:00+01:00",
+ "requested": "2026-12-10T11:10:00+01:00",
  "sources": {
   "it-ne": "https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf",
   "at": "https://download.geofabrik.de/europe/austria-latest.osm.pbf",
@@ -15,6 +15,7 @@
   {"id": "tignes", "name": "Tignes", "bbox": [45.37, 6.82, 45.55, 7.11], "src": ["fr-ra"]},
   {"id": "3vallees", "name": "Les 3 Vallées", "bbox": [45.20, 6.46, 45.46, 6.71], "src": ["fr-ra"]},
   {"id": "2alpes", "name": "Les 2 Alpes", "bbox": [44.94, 6.08, 45.06, 6.27], "src": ["fr-ra"]},
+  {"id": "alpedhuez", "name": "Alpe d'Huez", "bbox": [45.03, 5.99, 45.19, 6.17], "src": ["fr-ra"]},
   {"id": "soelden", "name": "Sölden", "bbox": [46.87, 10.87, 47.02, 11.05], "src": ["at"]},
   {"id": "ischgl", "name": "Ischgl / Samnaun", "bbox": [46.88, 10.24, 47.05, 10.43], "src": ["at", "ch"]},
   {"id": "saalbach", "name": "Skicircus Saalbach", "bbox": [47.31, 12.49, 47.48, 12.78], "src": ["at"]},
