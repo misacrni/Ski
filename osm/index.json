@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-12-09T21:17:35.662215Z",
+ "generated": "2026-12-10T10:14:30.956074Z",
  "license": "© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
  "regions": [
   {
@@ -13,7 +13,7 @@
     12.45
    ],
    "file": "osm/pistes-dolomiti.json",
-   "pistes": 1918
+   "pistes": 1919
   },
   {
    "id": "campiglio",
@@ -74,6 +74,18 @@
    ],
    "file": "osm/pistes-2alpes.json",
    "pistes": 413
+  },
+  {
+   "id": "alpedhuez",
+   "name": "Alpe d'Huez",
+   "bbox": [
+    45.03,
+    5.99,
+    45.19,
+    6.17
+   ],
+   "file": "osm/pistes-alpedhuez.json",
+   "pistes": 405
   },
   {
    "id": "soelden",
