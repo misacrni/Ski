@@ -1,10 +1,10 @@
 {
- "id": "2026-12-10T10:49:00+01:00",
- "title": "Pred put: ned 13.12. Val Gardena (97)",
- "message": "Ned 13.12. najbolja je Val Gardena (97): 161 od 181 km otvoreno, duge staze, suv dan sa slabim vetrom.\nSlede Alta Badia (82, 78 km, Gran Risa otvorena) i Val di Fassa (69, 40 km).\nPlan: Val Gardena (97), Seceda – Col Raiser 17 od 18 staza, La Longia i Fermeda rade. Nema razloga za zamenu.\nFIS: Saslong, Gran Risa i Erta otvorene; na Olympia delle Tofane radi crvena varijanta. La VolatA nije potvrđena.\nArabba 13.12.: malo oblaka, popodne oblačnije, −4 do −6 °C, vetar 5 km/h, bez novog snega.\nSellaronda: oba smera otvorena. Marmolada (Punta Rocca), Padon i Antercrëp zatvoreni; najavu otvaranja nismo našli.\nPut sub 12.: vedro i vrlo hladno (oko −8 °C na 2.350 m); u petak snežni pljuskovi.\nDalje: za pon 14. Cortina ima samo 22 od 120 km (41), pa je Alta Badia (82) za sada jača opcija.",
+ "id": "2026-12-10T19:15:00+01:00",
+ "title": "Promena: La VolatA potvrđeno otvorena",
+ "message": "La VolatA (Passo San Pellegrino) je po Dolomiti Superski live info otvorena; do sada status nije bio potvrđen. Val di Fassa za ned 13.12. sada ima 74.\nSve FIS staze sa liste želja rade: Saslong, Gran Risa, Erta, La VolatA i Olympia delle Tofane (crvena varijanta).\nPlan za 13.12. ostaje: Val Gardena (97), Seceda – Col Raiser 17 od 18 staza; na Alpe di Siusi otvorena je i Puflatsch Race.\nArabba 13.12.: vedro jutro, popodne malo oblaka, −3 do −5 °C, slab vetar, bez novog snega. Sellaronda: oba smera otvorena.",
  "tags": [
   "skier"
  ],
- "priority": 3,
+ "priority": 4,
  "click": "https://misacrni.github.io/Ski/"
 }

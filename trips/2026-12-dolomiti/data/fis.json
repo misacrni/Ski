@@ -3,7 +3,7 @@
   "id": "altabadia",
   "piste": "Gran Risa",
   "open": true,
-  "note": "Otvorena po Dolomiti Superski live info (10.12.). Svetski kup na Gran Risi je 20. i 21.12; pred trku se staza zatvara za javnost.",
+  "note": "Otvorena po Dolomiti Superski live info (10.12. uveče). Svetski kup na Gran Risi je 20. i 21.12; pred trku se staza zatvara za javnost.",
   "updated": "2026-12-10",
   "src": "https://www.dolomitisuperski.com/it/live-info/piste/alta-badia"
  },
@@ -19,24 +19,24 @@
   "id": "cortina",
   "piste": "Olympia delle Tofane",
   "open": true,
-  "note": "Po Dolomiti Superski (10.12.) otvorena je Olympia (br. 35, crvena varijanta); crni deo Schuss je zatvoren.",
+  "note": "Po Dolomiti Superski (10.12. uveče) otvorena je Olympia – Stratofana Olimpica (br. 35, crvena varijanta); crni deo Schuss je zatvoren.",
   "updated": "2026-12-10",
-  "src": "https://www.dolomitisuperski.com/it/Scopri/Zone-sciistiche/Cortina-d-Ampezzo/Piste"
+  "src": "https://www.dolomitisuperski.com/it/live-info/piste/cortina-d-ampezzo"
  },
  {
   "id": "kronplatz",
   "piste": "Erta",
   "open": true,
-  "note": "Otvorena po Dolomiti Superski live info (10.12.).",
+  "note": "Otvorena po Dolomiti Superski live info (10.12. uveče).",
   "updated": "2026-12-10",
   "src": "https://www.dolomitisuperski.com/it/live-info/piste/plan-de-corones"
  },
  {
   "id": "valdifassa",
   "piste": "La VolatA",
-  "open": null,
-  "note": "Fassa.com navodi „Aperto“, ali bez vremena ažuriranja, pa status za danas nije potvrđen. Staza je na Passo San Pellegrino (Col Margherita); Svetski kup 9. i 10.1.2027.",
+  "open": true,
+  "note": "Otvorena po Dolomiti Superski live info (10.12. uveče; br. 41, San Pellegrino / Falcade). Svetski kup 9. i 10.1.2027.",
   "updated": "2026-12-10",
-  "src": "https://www.fassa.com/it/piste-e-impianti/piste-cult/la-volata"
+  "src": "https://www.dolomitisuperski.com/it/live-info/piste/alpe-lusia-san-pellegrino"
  }
 ]
