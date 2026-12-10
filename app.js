@@ -595,6 +595,7 @@ async function load() {
     return;
   }
   wireJournal(); renderAll(); initMap(); tabs(); wirePlanDialog(); wireAdmin(); renderAdmin();
+  if (typeof autoRepair === 'function') autoRepair();
   $('#refresh').hidden = false;
   $('#refresh').addEventListener('click', () => refresh(true));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - (S.checked || 0) > 6e5) refresh(false); });
