@@ -187,5 +187,148 @@
     "info": "spust i super-G ženskog Svetskog kupa na Passo San Pellegrino, ove sezone 9. i 10.1.2027; 2,4 km i 630 m visinske razlike."
    }
   ]
- }
+ },
+ "routes": {
+  "arabba": {
+   "there": "Iz smeštaja pešice do žičare Burz.",
+   "back": "Spust do Arabbe.",
+   "leave_by": null,
+   "leave_from": null,
+   "maps": [
+    {
+     "label": "Arabba / Marmolada",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf"
+    },
+    {
+     "label": "Sellaronda",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf"
+    }
+   ]
+  },
+  "valdifassa": {
+   "there": "Na skijama narandžastim smerom Sellaronde preko Passo Pordoi do Canazeija.",
+   "back": "Iz Canazeija gondolom na Belvedere, preko Pordoija nazad u Arabbu (zeleni smer).",
+   "leave_by": "15:15",
+   "leave_from": "Canazeija",
+   "maps": [
+    {
+     "label": "Val di Fassa / Carezza",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:ec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf"
+    },
+    {
+     "label": "Sellaronda",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf"
+    }
+   ]
+  },
+  "altabadia": {
+   "there": "Na skijama: Burz → Le Pale → Passo Campolongo → Corvara (zeleni smer).",
+   "back": "Iz Corvare preko Campolonga nazad u Arabbu.",
+   "leave_by": "15:30",
+   "leave_from": "Corvare",
+   "maps": [
+    {
+     "label": "Alta Badia",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
+    },
+    {
+     "label": "Sellaronda",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf"
+    }
+   ]
+  },
+  "valgardena": {
+   "there": "Na skijama, zeleni smer: Burz → Campolongo → Corvara → Colfosco → Passo Gardena → Dantercepies → Selva, oko 2 h.",
+   "back": "Krug preko Ciampinoija / Plan de Gralbe → Passo Sella → Canazei → Belvedere → Pordoi → Arabba, ili istim putem nazad.",
+   "leave_by": "13:30",
+   "leave_from": "Selve",
+   "maps": [
+    {
+     "label": "Val Gardena / Seiser Alm",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+    },
+    {
+     "label": "Sellaronda",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf"
+    }
+   ]
+  },
+  "cortina": {
+   "there": "Autom preko Passo Falzarego, oko 40 km i 50 min; ulaz kod žičare Tofana.",
+   "back": "Istim putem preko Falzarega; posle mraka prevoj može biti zaleđen.",
+   "leave_by": null,
+   "leave_from": null,
+   "maps": [
+    {
+     "label": "Cortina",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:b588ab66-e995-4fc6-8c8f-541aad80eb23/01_Cortina_DSS_Karte_fuer_web_2025-2026.pdf"
+    },
+    {
+     "label": "Giro della Grande Guerra",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:8403015d-28b8-404e-a5c3-121fdbb06983/DSS_GrandeGuerra_2026-2027_web.pdf"
+    }
+   ]
+  },
+  "civetta": {
+   "there": "Autom Arabba → Caprile → Alleghe, oko 25 km i 35 min; ulaz gondola Piani di Pezzè.",
+   "back": "Isti put nazad, ili poslednjeg dana pravo ka kući preko Agorda i Bellune.",
+   "leave_by": null,
+   "leave_from": null,
+   "maps": [
+    {
+     "label": "Civetta",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:de11b316-91a8-445e-ab41-37cea80b8158/12_Civetta_DSS_Karte_fuer_web_2025-2026.pdf"
+    }
+   ]
+  },
+  "carezza": {
+   "there": "Autom Pordoi → Canazei → Vigo di Fassa → Passo Costalunga, 1h15–1h30.",
+   "back": "Isti put preko Pordoija; sa noćnim skijanjem u Obereggenu povratak oko ponoći.",
+   "leave_by": null,
+   "leave_from": null,
+   "maps": [
+    {
+     "label": "Val di Fassa / Carezza",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:ec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf"
+    }
+   ]
+  },
+  "obereggen": {
+   "there": "Autom preko Pordoija i Costalunge do Obereggena (gondola Ochsenweide); od Carezze kratka vožnja.",
+   "back": "Preko Costalunge i Pordoija, oko 1h45; noćno skijanje utorkom i petkom 19–22h.",
+   "leave_by": null,
+   "leave_from": null,
+   "maps": [
+    {
+     "label": "Val di Fiemme / Obereggen",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:e210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf"
+    }
+   ]
+  },
+  "plose": {
+   "there": "Autom Campolongo → Val Badia → Bressanone → Sant'Andrea (gondola Plose), 1h15–1h30.",
+   "back": "Isti put nazad preko Campolonga.",
+   "leave_by": null,
+   "leave_from": null,
+   "maps": [
+    {
+     "label": "Gitschberg Jochtal / Brixen (Plose)",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:c7cda9cb-8d46-4a75-8206-d19bbe5a4529/10_Gitschberg_Jochtal_Brixen_DSS_Karte_fuer_web_2025-2026.pdf"
+    }
+   ]
+  },
+  "kronplatz": {
+   "there": "Autom Campolongo → Val Badia → San Vigilio di Marebbe, okvirno 1 h.",
+   "back": "Isti put nazad preko Campolonga.",
+   "leave_by": null,
+   "leave_from": null,
+   "maps": [
+    {
+     "label": "Kronplatz",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:3275f823-a50c-4517-92c7-001c56d4abb6/02_Kronplatz_DSS_Karte_fuer_web_2025-2026.pdf"
+    }
+   ]
+  }
+ },
+ "routes_note": "Vremena „krenuti nazad najkasnije“ su okvirna: žičare se zatvaraju oko 16:30, uz rezervu za put nazad. Rute su iz plana putovanja."
 }

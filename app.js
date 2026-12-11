@@ -368,6 +368,57 @@ function wireAdmin() {
 let toastTimer = null;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200); }
 
+/* ---------- put i povratak, deljenje ---------- */
+/* Stalni deo je u trip.json (routes), a dnevnu napomenu za svako skijalište upisuje osvežavanje u brief.json (transit). */
+const routeOf = (a) => (S.trip.routes || {})[a.id] || null;
+const transitNote = (a) => { const b = brief(); return (b && b.transit && b.transit[a.id]) || ''; };
+const leaveText = (r) => (r && r.leave_by ? 'Krenuti nazad najkasnije u ' + r.leave_by + (r.leave_from ? ' iz ' + r.leave_from : '') + '.' : '');
+function shareText(a, d) {
+  const r = routeOf(a), v = view(d).find((x) => x.a.id === a.id) || {}, st = v.st, f = v.f, sc = v.sc, L = [a.area + ', ' + day(d)];
+  if (sc) L.push('Ocena ' + sc.score + (st ? ': ' + st.pct_open + '% otvoreno, ' + st.km_open + ' od ' + st.km_total + ' km' : ''));
+  if (f) L.push('Vreme: ' + f.sky + ', ' + f.tmax + '° / ' + f.tmin + '°, vetar ' + f.wind_kmh + ' km/h');
+  L.push('Prva žičara: ' + a.lift + ' u ' + a.first_lift + (a.depart ? ', polazak iz smeštaja oko ' + a.depart : ''));
+  if (r) { L.push('Tamo: ' + r.there); L.push('Nazad: ' + r.back + (r.leave_by ? ' ' + leaveText(r) : '')); }
+  const n = transitNote(a); if (n) L.push('Aktuelno: ' + n);
+  const fis = wishRows(a.id).filter((x) => x.open === true).map((x) => x.piste); if (fis.length) L.push('FIS: ' + fis.join(', ') + ' otvorena');
+  if (r && r.maps && r.maps[0]) L.push('Mapa (PDF): ' + r.maps[0].url);
+  L.push('https://misacrni.github.io/Ski/');
+  return L.join('\n');
+}
+async function shareArea(a) {
+  const text = shareText(a, sel());
+  if (navigator.share) { try { await navigator.share({title: a.area, text: text}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); toast('Tekst je kopiran, nalepi ga u WhatsApp.'); } catch (e) { toast('Deljenje nije uspelo na ovom uređaju.'); }
+}
+/* Notifikacija ekipi preko ntfy (samo organizator): prvi dodir pita, drugi šalje. */
+function notifyBtn(a) {
+  const label = '🔔 Notifikacija', b = h('button', {type: 'button', class: 'btn ghost small'}, label);
+  let armed = null;
+  b.addEventListener('click', async () => {
+    if (!armed) { b.textContent = 'Pošalji ekipi?'; armed = setTimeout(() => { armed = null; b.textContent = label; }, 4000); return; }
+    clearTimeout(armed); armed = null; b.disabled = true; b.textContent = 'Šaljem…';
+    try {
+      const d = sel();
+      await ghPut(S.base + 'data/notify.json', JSON.stringify({id: new Date().toISOString(), title: (a.area + ', ' + day(d)).slice(0, 60), message: shareText(a, d).slice(0, 900), tags: ['skier'], priority: 3, click: 'https://misacrni.github.io/Ski/#skijaliste-' + a.id}, null, 1) + '\n', 'Objava: ' + a.area);
+      toast('Notifikacija je poslata ekipi.');
+    } catch (e) { toast('Nije poslato: ' + (e.message || e)); }
+    finally { b.disabled = false; b.textContent = label; }
+  });
+  return b;
+}
+function routeBlock(a) {
+  const r = routeOf(a), n = transitNote(a);
+  if (!r) return null;
+  const share = h('button', {type: 'button', class: 'btn ghost small'}, 'Podeli');
+  share.addEventListener('click', () => shareArea(a));
+  const pdf = (r.maps || []).map((m, i) => h('a', {class: 'btn ghost small', href: safeUrl(m.url), target: '_blank', rel: 'noopener', title: 'Mapa staza: ' + m.label}, i ? 'PDF ' + m.label : 'PDF'));
+  return h('div', {class: 'route'},
+    h('div', null, h('b', null, 'Tamo: '), r.there),
+    h('div', null, h('b', null, 'Nazad: '), r.back, r.leave_by ? h('span', {class: 'leave'}, ' ' + leaveText(r)) : null),
+    n ? h('div', {class: 'tnote'}, h('b', null, 'Aktuelno: '), n) : null,
+    h('div', {class: 'route-acts'}, share, isAdmin() ? notifyBtn(a) : null, ...pdf));
+}
+
 function renderCards() {
   const d = sel(), b = brief(), p = planFor(d);
   $('#cards-day').textContent = dayLabel(d);
@@ -376,9 +427,9 @@ function renderCards() {
     const tags = h('div', {class: 'tags'}, inPlan && h('span', {class: 'tag plan'}, '📌 plan ekipe'), a.new_for_team && h('span', {class: 'tag new'}, 'Novo'), ...wishRows(a.id).map((f) => h('span', {class: 'tag fis' + (f.open === true ? ' on' : f.open === false ? ' off' : ''), title: f.note || ''}, '🏁 ' + f.piste + (f.open === true ? ' otvorena' : f.open === false ? ' zatvorena' : ': status?'))), h('span', {class: 'tag'}, (MODE[a.transfer_mode] || '') + ' ' + a.transfer_mode));
     const head = h('div', {class: 'area-top'}, h('span', {class: 'rank'}, String(i + 1)), h('div', {class: 'area-name'}, a.area, tags),
       v.sc ? h('span', {class: 'score ' + scoreCls(v.sc.score)}, String(v.sc.score)) : h('span', {class: 'score'}, '—'));
-    const tr = h('div', {class: 'transfer'}, (MODE[a.transfer_mode] || '') + ' Prva žičara: ' + a.lift + ' · ' + transferText(a) + (a.depart ? ' · polazak ~' + a.depart + ' za ' + a.first_lift : ''), h('small', null, a.transfer_note || ''));
+    const tr = h('div', {class: 'transfer'}, (MODE[a.transfer_mode] || '') + ' Prva žičara: ' + a.lift + ' · ' + transferText(a) + (a.depart ? ' · polazak ~' + a.depart + ' za ' + a.first_lift : ''), routeOf(a) ? null : h('small', null, a.transfer_note || ''));
     const fi = (S.trip.fis_info || {})[a.id] || [];
-    const parts = [head, tr];
+    const parts = [head, tr, routeBlock(a)];
     if (fi.length) parts.push(h('div', {class: 'fisline'}, h('span', {class: 'fis-badge'}, 'FIS'), h('div', null, ...fi.map((x, i) => h('span', null, i ? '; ' : '', h('b', null, x.piste), ' – ' + x.info)))));
     if (st) {
       const lab = v.past ? 'stanje tog dana u podne' : (b && d === b.today ? 'stanje danas' : 'iz izveštaja ' + day(a.report_date) + ' (ne prognozira se)');

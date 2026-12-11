@@ -125,6 +125,12 @@ h3{font-size:19px;font-weight:600;margin-bottom:6px}
 .area-top .score{font-size:20px;padding:2px 10px}
 .transfer{font-size:14px}
 .transfer small{display:block;color:var(--muted);font-size:13px}
+/* Put i povratak na kartici skijališta. */
+.route{display:grid;gap:4px;margin:8px 0 4px;padding:10px 12px;border-radius:var(--r-md);background:var(--soft);font-size:14px}
+.route .leave{font-weight:600}
+.route .tnote b{color:var(--fair)}
+.route-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.route-acts .btn{font-size:14px;text-decoration:none}
 .bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
 .bar>div{height:100%;border-radius:999px;background:var(--glacier)}
 .barl{font-size:13px;color:var(--muted);margin-top:-4px;font-variant-numeric:tabular-nums}
