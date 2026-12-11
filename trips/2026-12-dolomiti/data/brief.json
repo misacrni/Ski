@@ -1,14 +1,14 @@
 [
  {
-  "updated_at": "2026-12-11T12:29:00+01:00",
+  "updated_at": "2026-12-11T19:23:15+01:00",
   "today": "2026-12-11",
   "tomorrow": "2026-12-12",
-  "headline": "Za ned 13.12. najbolja je Val Gardena (97): 161 od 181 km otvoreno (skiresort, izveštaj od 10.12; noviji još nije objavljen), Saslong, La Longia i Fermeda rade po valgardena.it, a vetar je slab; to je i dan iz plana (Seceda – Col Raiser 17 od 18 staza). Slede Alta Badia (82, Gran Risa otvorena) i Val di Fassa (74, La VolatA otvorena); zeleni smer Sellaronde iz plana danas je zatvoren od 10:49, pa status treba proveriti u nedelju pre polaska.",
-  "outlook": "Danas (pet 11.) snežni pljuskovi bez merljive količine, u Arabbi vetar do 30 km/h, noću vedro i do −13 °C. Sub 12. (put): vedro i vrlo hladno, u Arabbi −6 do −9 °C na 2.358 m, nulta izoterma danju 700–900 m, pa je na prevojima ka Arabbi mraz ceo dan. Ned 13.: pre podne oblačno, popodne malo oblaka, vetar do 10 km/h, u Arabbi −3 do −7 °C, bez novog snega. Pon 14.: snežni pljuskovi (oko 1 cm u Cortini, na Plose i Kronplatzu), u Arabbi vetar do 25 km/h. Uto 15.: vedro i toplije; sre 16.: toplo, nulta izoterma 2.300–2.650 m.",
-  "snow_trend": "Bez merljivog snega do nedelje; u ponedeljak 14.12. pljuskovi, oko 1 cm u Cortini, na Plose i Kronplatzu, zatim suvo i toplije do 16.12. PeakVisor (podaci od 10.12. uveče) za dve nedelje do 24.12: Prags 21 cm, Sexten 20, Ampezzo i Lüsner 19, Gröden, Fassa i Agordo-Zoldo 16, Latemar 12 cm; u poslednja 3 dana 0–1 cm (Ampezzo, Prags, Sexten i Lüsner 1 cm).",
+  "headline": "Za ned 13.12. najbolja je i dalje Val Gardena (84, ranije 97): nova prognoza (snow-forecast, 11.12. u 12h) daje oblačno ceo dan u Selvi i Arabbi, ali 161 od 181 km je otvoreno (skiresort, izveštaj od 10.12; noviji još nije objavljen), Saslong, La Longia i Fermeda rade, a vetar je slab; plan ostaje (Seceda – Col Raiser 17 od 18 staza). Slede Alta Badia (69, Gran Risa otvorena) i Kronplatz (67, Erta otvorena); zeleni smer Sellaronde iz plana danas je zatvoren od 10:49, pa status treba proveriti u nedelju pre polaska.",
+  "outlook": "Danas (pet 11.) snežni pljuskovi bez merljive količine, u Arabbi vetar do 25 km/h, noću vedro i do −12 °C. Sub 12. (put): vedro i vrlo hladno, u Arabbi −6 do −9 °C na 2.358 m, nulta izoterma danju 700–950 m, pa je na prevojima ka Arabbi mraz ceo dan. Ned 13.: oblačno ceo dan u Arabbi, Selvi, Alta Badiji, Val di Fassi i Cortini (na Carezzi, Obereggenu, Plose i Kronplatzu popodne malo oblaka), vetar do 10 km/h, u Arabbi −3 do −6 °C, bez novog snega. Pon 14.: ujutru snežni pljuskovi (oko 1 cm u Alta Badiji, Cortini, na Plose i Kronplatzu), popodne vedro, u Arabbi vetar do 20 km/h. Uto 15.: vedro i toplije (na Kronplatzu ujutru pljuskovi); sre 16.: malo oblaka, popodne oblačno, toplo, nulta izoterma 2.400–2.750 m.",
+  "snow_trend": "Bez merljivog snega do nedelje; u ponedeljak 14.12. ujutru pljuskovi, oko 1 cm u Alta Badiji, Cortini, na Plose i Kronplatzu, zatim suvo i toplije do 16.12. (snow-forecast, 11.12. u 12h). PeakVisor (podaci od 10.12. uveče) za dve nedelje do 24.12: Prags 21 cm, Sexten 20, Ampezzo, Lüsner i Comelico 19, Gröden, Fassa i Agordo-Zoldo 16, Latemar 12 cm; u poslednja 3 dana 0–1 cm (Ampezzo, Prags, Sexten i Lüsner 1 cm).",
   "avalanche": "Stepen 2 – umeren (Fassa, Agordo i Zoldo, Ampezzo, Latemar, Comelico, Primiero), 1 – nizak (Gröden, Prags, Sexten, Lüsner, severni Fiemme), po PeakVisoru za 11.12. Bitno samo van uređenih staza.",
   "sellaronda_cw": "Otvoren",
   "sellaronda_ccw": "Zatvoren",
-  "sellaronda_note": "Po valgardena.it: smer kazaljke (narandžasti) otvoren, ažurirano 11.12. u 12:00; suprotni smer (zeleni, iz plana za 13.12.) zatvoren, ažurirano 11.12. u 10:49. Status važi za danas."
+  "sellaronda_note": "Po valgardena.it: smer kazaljke (narandžasti) otvoren, ažurirano 11.12. u 19:00; suprotni smer (zeleni, iz plana za 13.12.) zatvoren, ažurirano 11.12. u 10:49. Status važi za danas."
  }
 ]
