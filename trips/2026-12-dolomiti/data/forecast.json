@@ -225,55 +225,67 @@
   "snow_cm": 0,
   "wind_kmh": 15,
   "fl_m": 1650,
-  "issued": "2026-12-11T00:00:00+01:00"
+  "issued": "2026-12-11T06:00:00+01:00"
  },
  {
   "id": "valgardena",
   "date": "2026-12-12",
   "icon": "sun",
   "sky": "Vedro i vrlo hladno",
-  "tmax": -5,
+  "tmax": -4,
   "tmin": -8,
   "snow_cm": 0,
   "wind_kmh": 5,
-  "fl_m": 750,
-  "issued": "2026-12-11T00:00:00+01:00"
+  "fl_m": 800,
+  "issued": "2026-12-11T06:00:00+01:00"
  },
  {
   "id": "valgardena",
   "date": "2026-12-13",
   "icon": "partly",
   "sky": "Pre podne oblačno, popodne malo oblaka",
-  "tmax": -2,
+  "tmax": -1,
   "tmin": -5,
   "snow_cm": 0,
   "wind_kmh": 5,
-  "fl_m": 1000,
-  "issued": "2026-12-11T00:00:00+01:00"
+  "fl_m": 1100,
+  "issued": "2026-12-11T06:00:00+01:00"
  },
  {
   "id": "valgardena",
   "date": "2026-12-14",
   "icon": "snow",
-  "sky": "Ujutru snežni pljuskovi, popodne vedro",
-  "tmax": -2,
-  "tmin": -5,
+  "sky": "Snežni pljuskovi, noću vedro",
+  "tmax": -3,
+  "tmin": -6,
   "snow_cm": 0,
   "wind_kmh": 10,
   "fl_m": 1400,
-  "issued": "2026-12-11T00:00:00+01:00"
+  "issued": "2026-12-11T06:00:00+01:00"
  },
  {
   "id": "valgardena",
   "date": "2026-12-15",
   "icon": "sun",
   "sky": "Vedro; toplije",
-  "tmax": 2,
-  "tmin": -1,
+  "tmax": 1,
+  "tmin": -2,
   "snow_cm": 0,
   "wind_kmh": 10,
-  "fl_m": 1850,
-  "issued": "2026-12-11T00:00:00+01:00"
+  "fl_m": 1450,
+  "issued": "2026-12-11T06:00:00+01:00"
+ },
+ {
+  "id": "valgardena",
+  "date": "2026-12-16",
+  "icon": "partly",
+  "sky": "Malo oblaka, noću oblačno; toplo",
+  "tmax": 3,
+  "tmin": 0,
+  "snow_cm": 0,
+  "wind_kmh": 5,
+  "fl_m": 2550,
+  "issued": "2026-12-11T06:00:00+01:00"
  },
  {
   "id": "civetta",
@@ -423,13 +435,13 @@
   "id": "kronplatz",
   "date": "2026-12-11",
   "icon": "snow",
-  "sky": "Slab sneg i snežni pljuskovi",
-  "tmax": 0,
+  "sky": "Snežni pljuskovi",
+  "tmax": 1,
   "tmin": -9,
   "snow_cm": 0,
-  "wind_kmh": 10,
+  "wind_kmh": 5,
   "fl_m": 1400,
-  "issued": "2026-12-11T00:00:00+01:00"
+  "issued": "2026-12-11T06:00:00+01:00"
  },
  {
   "id": "kronplatz",
@@ -440,44 +452,56 @@
   "tmin": -9,
   "snow_cm": 0,
   "wind_kmh": 5,
-  "fl_m": 650,
-  "issued": "2026-12-11T00:00:00+01:00"
+  "fl_m": 700,
+  "issued": "2026-12-11T06:00:00+01:00"
  },
  {
   "id": "kronplatz",
   "date": "2026-12-13",
-  "icon": "snow",
-  "sky": "Pre podne oblačno, popodne snežni pljuskovi",
+  "icon": "partly",
+  "sky": "Pre podne oblačno, popodne malo oblaka",
   "tmax": -2,
-  "tmin": -6,
+  "tmin": -5,
   "snow_cm": 0,
   "wind_kmh": 0,
-  "fl_m": 750,
-  "issued": "2026-12-11T00:00:00+01:00"
+  "fl_m": 800,
+  "issued": "2026-12-11T06:00:00+01:00"
  },
  {
   "id": "kronplatz",
   "date": "2026-12-14",
   "icon": "snow",
-  "sky": "Snežni pljuskovi",
+  "sky": "Slab sneg i snežni pljuskovi (oko 1 cm)",
   "tmax": -1,
-  "tmin": -6,
+  "tmin": -7,
   "snow_cm": 1,
   "wind_kmh": 5,
   "fl_m": 1200,
-  "issued": "2026-12-11T00:00:00+01:00"
+  "issued": "2026-12-11T06:00:00+01:00"
  },
  {
   "id": "kronplatz",
   "date": "2026-12-15",
-  "icon": "snow",
-  "sky": "Ujutru snežni pljuskovi, popodne vedro; toplije",
-  "tmax": 3,
+  "icon": "partly",
+  "sky": "Malo oblaka, popodne vedro; toplije",
+  "tmax": 1,
   "tmin": -2,
   "snow_cm": 0,
-  "wind_kmh": 5,
-  "fl_m": 1600,
-  "issued": "2026-12-11T00:00:00+01:00"
+  "wind_kmh": 0,
+  "fl_m": 1250,
+  "issued": "2026-12-11T06:00:00+01:00"
+ },
+ {
+  "id": "kronplatz",
+  "date": "2026-12-16",
+  "icon": "partly",
+  "sky": "Malo oblaka, noću oblačno; toplo",
+  "tmax": 3,
+  "tmin": 0,
+  "snow_cm": 0,
+  "wind_kmh": 0,
+  "fl_m": 2300,
+  "issued": "2026-12-11T06:00:00+01:00"
  },
  {
   "id": "carezza",

@@ -3,15 +3,15 @@
   "id": "altabadia",
   "piste": "Gran Risa",
   "open": true,
-  "note": "Otvorena po Dolomiti Superski live info (11.12. ujutru). Svetski kup na Gran Risi je 20. i 21.12; pred trku se staza zatvara za javnost.",
+  "note": "Otvorena po Dolomiti Superski live info (11.12. oko podne). Svetski kup na Gran Risi je 20. i 21.12; pred trku se staza zatvara za javnost.",
   "updated": "2026-12-11",
-  "src": "https://www.dolomitisuperski.com/it/live-info/piste/alta-badia"
+  "src": "https://www.dolomitisuperski.com/en/live-info/open-slopes/alta-badia"
  },
  {
   "id": "valgardena",
   "piste": "Saslong",
   "open": true,
-  "note": "Otvorena po valgardena.it 11.12. ujutru. Svetski kup na Saslongu je 18. i 19.12; pred trku i treninge spusta staza se zatvara za javnost.",
+  "note": "Otvorena po valgardena.it 11.12. oko podne. Svetski kup na Saslongu je 18. i 19.12; pred trku i treninge spusta staza se zatvara za javnost.",
   "updated": "2026-12-11",
   "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/"
  },
@@ -35,8 +35,8 @@
   "id": "valdifassa",
   "piste": "La VolatA",
   "open": true,
-  "note": "Otvorena po Dolomiti Superski live info (11.12. ujutru; br. 41, San Pellegrino / Falcade). Svetski kup 9. i 10.1.2027.",
+  "note": "Otvorena po Dolomiti Superski live info (11.12. oko podne; br. 41, San Pellegrino / Falcade). Svetski kup 9. i 10.1.2027.",
   "updated": "2026-12-11",
-  "src": "https://www.dolomitisuperski.com/it/live-info/piste/alpe-lusia-san-pellegrino"
+  "src": "https://www.dolomitisuperski.com/en/live-info/open-slopes/alpe-lusia-san-pellegrino"
  }
 ]
