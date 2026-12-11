@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T22:58:14.606Z",
+ "updated_at": "2026-12-11T23:00:07.712Z",
  "days": {
   "2026-12-13": {
    "ids": [
@@ -12,9 +12,12 @@
   },
   "2026-12-14": {
    "ids": [
-    "cortina"
+    "altabadia"
    ],
-   "sectors": [],
+   "sectors": [
+    "Gran Risa (La Villa)",
+    "Armentarola (spust sa Lagazuoija)"
+   ],
    "note": ""
   },
   "2026-12-15": {
