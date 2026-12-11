@@ -372,13 +372,16 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = fal
 /* Stalni deo je u trip.json (routes), a dnevnu napomenu za svako skijalište upisuje osvežavanje u brief.json (transit). */
 const routeOf = (a) => (S.trip.routes || {})[a.id] || null;
 const transitNote = (a) => { const b = brief(); return (b && b.transit && b.transit[a.id]) || ''; };
+const CIRC = {green: 'Zeleni krug', orange: 'Narandžasti krug'};
+const circBadge = (c) => (CIRC[c] ? h('span', {class: 'circ ' + c}, CIRC[c]) : null);
+const circTxt = (c) => (CIRC[c] ? CIRC[c] + ': ' : '');
 const leaveText = (r) => (r && r.leave_by ? 'Krenuti nazad najkasnije u ' + r.leave_by + (r.leave_from ? ' iz ' + r.leave_from : '') + '.' : '');
 function shareText(a, d) {
   const r = routeOf(a), v = view(d).find((x) => x.a.id === a.id) || {}, st = v.st, f = v.f, sc = v.sc, L = [a.area + ', ' + day(d)];
   if (sc) L.push('Ocena ' + sc.score + (st ? ': ' + st.pct_open + '% otvoreno, ' + st.km_open + ' od ' + st.km_total + ' km' : ''));
   if (f) L.push('Vreme: ' + f.sky + ', ' + f.tmax + '° / ' + f.tmin + '°, vetar ' + f.wind_kmh + ' km/h');
   L.push('Prva žičara: ' + a.lift + ' u ' + a.first_lift + (a.depart ? ', polazak iz smeštaja oko ' + a.depart : ''));
-  if (r) { L.push('Tamo: ' + r.there); L.push('Nazad: ' + r.back + (r.leave_by ? ' ' + leaveText(r) : '')); }
+  if (r) { L.push('Tamo: ' + circTxt(r.there_circ) + r.there); L.push('Nazad: ' + circTxt(r.back_circ) + r.back); if (r.back_alt) L.push('Ili: ' + circTxt(r.back_alt_circ) + r.back_alt); if (r.leave_by) L.push(leaveText(r)); }
   const n = transitNote(a); if (n) L.push('Aktuelno: ' + n);
   const fis = wishRows(a.id).filter((x) => x.open === true).map((x) => x.piste); if (fis.length) L.push('FIS: ' + fis.join(', ') + ' otvorena');
   if (r && r.maps && r.maps[0]) L.push('Mapa (PDF): ' + r.maps[0].url);
@@ -413,8 +416,10 @@ function routeBlock(a) {
   share.addEventListener('click', () => shareArea(a));
   const pdf = (r.maps || []).map((m, i) => h('a', {class: 'btn ghost small', href: safeUrl(m.url), target: '_blank', rel: 'noopener', title: 'Mapa staza: ' + m.label}, i ? 'PDF ' + m.label : 'PDF'));
   return h('div', {class: 'route'},
-    h('div', null, h('b', null, 'Tamo: '), r.there),
-    h('div', null, h('b', null, 'Nazad: '), r.back, r.leave_by ? h('span', {class: 'leave'}, ' ' + leaveText(r)) : null),
+    h('div', null, h('b', null, 'Tamo: '), circBadge(r.there_circ), ' ', r.there),
+    h('div', null, h('b', null, 'Nazad: '), circBadge(r.back_circ), ' ', r.back),
+    r.back_alt ? h('div', null, h('b', null, 'Ili: '), circBadge(r.back_alt_circ), ' ', r.back_alt) : null,
+    r.leave_by ? h('div', {class: 'leave'}, leaveText(r)) : null,
     n ? h('div', {class: 'tnote'}, h('b', null, 'Aktuelno: '), n) : null,
     h('div', {class: 'route-acts'}, share, isAdmin() ? notifyBtn(a) : null, ...pdf));
 }

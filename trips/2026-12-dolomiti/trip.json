@@ -202,20 +202,22 @@
    ]
   },
   "valdifassa": {
-   "there": "Na skijama narandžastim smerom Sellaronde preko Passo Pordoi do Canazeija.",
-   "back": "Iz Canazeija gondolom na Belvedere, preko Pordoija nazad u Arabbu (zeleni smer).",
+   "there": "Arabba Fly → Portados → Carpazza → Fodom (Passo Pordoi) → spust Pordoi – Lezuo → Lezuo → Sass Becè → spust do Pian Frataces (Belvedere, iznad Canazeija).",
+   "back": "Pian Frataces – Gherdecia → Sass Becè (Pordoi) → Alpenrose → spust u Arabbu.",
    "leave_by": "15:15",
-   "leave_from": "Canazeija",
+   "leave_from": "Pian Frataces",
    "maps": [
     {
      "label": "Val di Fassa / Carezza",
      "url": "https://www.dolomitisuperski.com/dam/jcr:ec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf"
     }
-   ]
+   ],
+   "there_circ": "orange",
+   "back_circ": "green"
   },
   "altabadia": {
-   "there": "Na skijama: Burz → Le Pale → Passo Campolongo → Corvara (zeleni smer).",
-   "back": "Iz Corvare preko Campolonga nazad u Arabbu.",
+   "there": "Burz → Le Pale → spust Bec de Roces – Campolongo → Costoratta → spust u Corvaru.",
+   "back": "Boè (gondola iz Corvare) → spust do Campolonga → Campolongo → spust Bec de Roces – Arabba.",
    "leave_by": "15:30",
    "leave_from": "Corvare",
    "maps": [
@@ -223,11 +225,13 @@
      "label": "Alta Badia",
      "url": "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
     }
-   ]
+   ],
+   "there_circ": "green",
+   "back_circ": "orange"
   },
   "valgardena": {
-   "there": "Na skijama, zeleni smer: Burz → Campolongo → Corvara → Colfosco → Passo Gardena → Dantercepies → Selva, oko 2 h.",
-   "back": "Krug preko Ciampinoija / Plan de Gralbe → Passo Sella → Canazei → Belvedere → Pordoi → Arabba, ili istim putem nazad.",
+   "there": "Burz → Le Pale → Costoratta (Campolongo – Corvara) → Borest → Sodlisia → Plans → Frara → Val Setus → Cir (Dantercepies) → spust u Selvu. Oko 2 h.",
+   "back": "Ciampinoi → Piz Setëur 1 i 2 → Città dei Sassi (Passo Sella) → Sasso Levante → Pian Frataces – Gherdecia → Sass Becè (Pordoi) → Alpenrose → Arabba; ovako se krug zatvara.",
    "leave_by": "13:30",
    "leave_from": "Selve",
    "maps": [
@@ -235,7 +239,11 @@
      "label": "Val Gardena / Seiser Alm",
      "url": "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
     }
-   ]
+   ],
+   "there_circ": "green",
+   "back_circ": "green",
+   "back_alt_circ": "orange",
+   "back_alt": "Costabella → Dantercepies I+II → spust u Colfosco i Corvaru → Boè → Campolongo → spust u Arabbu; istim putem kao ujutru."
   },
   "cortina": {
    "there": "Autom preko Passo Falzarego, oko 40 km i 50 min; ulaz kod žičare Tofana.",
@@ -310,5 +318,5 @@
    ]
   }
  },
- "routes_note": "Vremena „krenuti nazad najkasnije“ su okvirna: žičare se zatvaraju oko 16:30, uz rezervu za put nazad. Rute su iz plana putovanja."
+ "routes_note": "Žičare i redosled na Sellarondi su po zvaničnoj mapi Sellaronda 2026/27 (Dolomiti Superski). Vremena „krenuti nazad najkasnije“ su okvirna: žičare se zatvaraju oko 16:30, uz rezervu za put nazad."
 }
