@@ -32,7 +32,7 @@
   "total": null,
   "unit": "slopes",
   "status": "nepoznato",
-  "highlights": "Veza Arabba – Malga Ciapela (sedežnice Padon i Antercrëp) i žičare Malga Ciapela – Serauta – Punta Rocca su zatvorene (PeakVisor, 11.12. 06:18). Za ovu sezonu nismo našli najavljen datum otvaranja Marmolade.",
+  "highlights": "Veza Arabba – Malga Ciapela (sedežnice Padon i Antercrëp) i žičare Malga Ciapela – Serauta – Punta Rocca su zatvorene (PeakVisor, 11.12. 08:31). Za ovu sezonu nismo našli najavljen datum otvaranja Marmolade.",
   "fit": "Duga staza ako radi; skiresort vodi Passo Fedaia – Pian dei Fiacconi kao zatvoren.",
   "src": "https://www.dolomitisuperski.com/it/live-info/piste/arabba-marmolada",
   "updated": "2026-12-11",
@@ -178,7 +178,7 @@
   "highlights": "Glavni deo Val di Fasse na Sellarondi (Canazei, Campitello); 26 od 33 km otvoreno.",
   "fit": "Belvedere direktno sa Passo Pordoija.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "novo": false
  },
  {
@@ -191,7 +191,7 @@
   "highlights": "Pozza i Alba di Canazei; 14 od 23 km otvoreno.",
   "fit": "Manje gužve od Sellaronde.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "novo": false
  },
  {
@@ -204,7 +204,7 @@
   "highlights": "5 od 14 km otvoreno.",
   "fit": "Usput ka Carezzi.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "novo": true
  },
  {
@@ -217,20 +217,20 @@
   "highlights": "17 od 25 km; posebno područje, autom.",
   "fit": "Opcija za novo skijalište.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "novo": true
  },
  {
   "id": "valdifassa",
   "sector": "San Pellegrino – Falcade – u blizini",
-  "open": 20,
+  "open": 18,
   "total": 43,
   "unit": "slopes",
   "status": "delimično",
-  "highlights": "23 od 60 km; posebno područje, autom.",
+  "highlights": "19 od 60 km; posebno područje, autom.",
   "fit": "Opcija za novo skijalište.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "novo": true
  },
  {
@@ -243,7 +243,7 @@
   "highlights": "36 od 40 km otvoreno; staze ispod Rosengartena i Latemara, radi 8:30–16:30.",
   "fit": "Novo skijalište za ekipu i skoro sve otvoreno.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "novo": true
  },
  {
