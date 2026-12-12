@@ -3,25 +3,25 @@
   "id": "altabadia",
   "piste": "Gran Risa",
   "open": true,
-  "note": "Otvorena po Dolomiti Superski live info (11.12. uveče). Svetski kup na Gran Risi je 20. i 21.12; pred trku se staza zatvara za javnost.",
-  "updated": "2026-12-11",
+  "note": "Otvorena po Dolomiti Superski live info (12.12. ujutru). Svetski kup na Gran Risi je 20. i 21.12; pred trku se staza zatvara za javnost.",
+  "updated": "2026-12-12",
   "src": "https://www.dolomitisuperski.com/en/live-info/open-slopes/alta-badia"
  },
  {
   "id": "valgardena",
   "piste": "Saslong",
   "open": true,
-  "note": "Otvorena po valgardena.it 11.12. uveče. Svetski kup na Saslongu je 18. i 19.12; pred trku i treninge spusta staza se zatvara za javnost.",
-  "updated": "2026-12-11",
+  "note": "Otvorena po valgardena.it 12.12. ujutru. Svetski kup na Saslongu je 18. i 19.12; pred trku i treninge spusta staza se zatvara za javnost.",
+  "updated": "2026-12-12",
   "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/"
  },
  {
   "id": "cortina",
   "piste": "Olympia delle Tofane",
   "open": true,
-  "note": "Po Dolomiti Superski (11.12. uveče) otvorena je Olympia – Stratofana Olimpica (br. 35, crvena varijanta); crni deo Schuss je zatvoren.",
-  "updated": "2026-12-11",
-  "src": "https://www.dolomitisuperski.com/it/live-info/piste/cortina-d-ampezzo"
+  "note": "Po Dolomiti Superski (12.12. ujutru) otvorena je Stratofana Olimpica (br. 35, crvena varijanta); crni deo Olympia – Stratofana (Schuss) je zatvoren.",
+  "updated": "2026-12-12",
+  "src": "https://www.dolomitisuperski.com/en/live-info/open-slopes/cortina-d-ampezzo"
  },
  {
   "id": "kronplatz",

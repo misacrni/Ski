@@ -1,14 +1,26 @@
 [
  {
-  "updated_at": "2026-12-11T19:23:15+01:00",
-  "today": "2026-12-11",
-  "tomorrow": "2026-12-12",
-  "headline": "Za ned 13.12. najbolja je i dalje Val Gardena (84, ranije 97): nova prognoza (snow-forecast, 11.12. u 12h) daje oblačno ceo dan u Selvi i Arabbi, ali 161 od 181 km je otvoreno (skiresort, izveštaj od 10.12; noviji još nije objavljen), Saslong, La Longia i Fermeda rade, a vetar je slab; plan ostaje (Seceda – Col Raiser 17 od 18 staza). Slede Alta Badia (69, Gran Risa otvorena) i Kronplatz (67, Erta otvorena); zeleni smer Sellaronde iz plana danas je zatvoren od 10:49, pa status treba proveriti u nedelju pre polaska.",
-  "outlook": "Danas (pet 11.) snežni pljuskovi bez merljive količine, u Arabbi vetar do 25 km/h, noću vedro i do −12 °C. Sub 12. (put): vedro i vrlo hladno, u Arabbi −6 do −9 °C na 2.358 m, nulta izoterma danju 700–950 m, pa je na prevojima ka Arabbi mraz ceo dan. Ned 13.: oblačno ceo dan u Arabbi, Selvi, Alta Badiji, Val di Fassi i Cortini (na Carezzi, Obereggenu, Plose i Kronplatzu popodne malo oblaka), vetar do 10 km/h, u Arabbi −3 do −6 °C, bez novog snega. Pon 14.: ujutru snežni pljuskovi (oko 1 cm u Alta Badiji, Cortini, na Plose i Kronplatzu), popodne vedro, u Arabbi vetar do 20 km/h. Uto 15.: vedro i toplije (na Kronplatzu ujutru pljuskovi); sre 16.: malo oblaka, popodne oblačno, toplo, nulta izoterma 2.400–2.750 m.",
-  "snow_trend": "Bez merljivog snega do nedelje; u ponedeljak 14.12. ujutru pljuskovi, oko 1 cm u Alta Badiji, Cortini, na Plose i Kronplatzu, zatim suvo i toplije do 16.12. (snow-forecast, 11.12. u 12h). PeakVisor (podaci od 10.12. uveče) za dve nedelje do 24.12: Prags 21 cm, Sexten 20, Ampezzo, Lüsner i Comelico 19, Gröden, Fassa i Agordo-Zoldo 16, Latemar 12 cm; u poslednja 3 dana 0–1 cm (Ampezzo, Prags, Sexten i Lüsner 1 cm).",
-  "avalanche": "Stepen 2 – umeren (Fassa, Agordo i Zoldo, Ampezzo, Latemar, Comelico, Primiero), 1 – nizak (Gröden, Prags, Sexten, Lüsner, severni Fiemme), po PeakVisoru za 11.12. Bitno samo van uređenih staza.",
+  "updated_at": "2026-12-12T06:27:13+01:00",
+  "today": "2026-12-12",
+  "tomorrow": "2026-12-13",
+  "headline": "Za ned 13.12. najbolja je Val Gardena (97, ranije 84): nova prognoza (snow-forecast, 12.12. u 0h) daje malo oblaka umesto oblačno, slab vetar i −1 do −4 °C u Selvi, 161 od 181 km je otvoreno, a Saslong, La Longia i Fermeda rade, pa plan ostaje (Seceda – Col Raiser 17 od 18 staza). Slede Alta Badia (83, Gran Risa otvorena) i Val di Fassa (74); zeleni smer Sellaronde iz plana i dalje je zatvoren (poslednje ažuriranje 11.12. u 10:49), narandžasti radi, pa status treba proveriti ujutru.",
+  "outlook": "Danas (sub 12., put): u Dolomitima vedro i vrlo hladno ceo dan, bez padavina i sa slabim vetrom; u Arabbi −7 do −9 °C na 2.358 m, nulta izoterma 550–750 m, pa su prevoji ka Arabbi suvi, ali u mrazu. Ned 13.: malo oblaka u Arabbi, Selvi, Alta Badiji, Val di Fassi, Cortini, Civetti i na Carezzi (na Kronplatzu i u Obereggenu pre podne oblačno), vetar do 10 km/h, u Arabbi −2 do −6 °C, bez novog snega. Pon 14.: vedro, noću slab sneg; uto 15.: malo oblaka i toplije (na Kronplatzu i Plose ujutru slab sneg); sre 16.: oblačno i toplo, nulta izoterma oko 3.100 m.",
+  "snow_trend": "Bez novog snega do ponedeljka uveče; u noći 14/15.12. oko 2 cm na Kronplatzu i 1 cm u Alta Badiji, Cortini i na Plose (u Arabbi, Selvi i Canazeiju pljuskovi bez merljive količine), zatim suvo i toplije do 16.12. (snow-forecast, 12.12. u 0h; Obereggen 11.12. u 12h). PeakVisor (podaci od 10.12. uveče) za dve nedelje do 24.12: Prags 21 cm, Sexten 20, Ampezzo, Lüsner i Comelico 19, Gröden, Fassa i Agordo-Zoldo 16, Latemar 12 cm; u poslednja 3 dana (PeakVisor, 11.12. uveče) 1 cm u Fassi, Grödenu, Agordu-Zoldu i Lüsneru, 0 u Primieru.",
+  "avalanche": "Stepen 2 – umeren (Fassa, Agordo i Zoldo, Primiero), 1 – nizak (Gröden, Lüsner), po PeakVisoru za 12.12. Bitno samo van uređenih staza.",
   "sellaronda_cw": "Otvoren",
   "sellaronda_ccw": "Zatvoren",
-  "sellaronda_note": "Po valgardena.it: smer kazaljke (narandžasti) otvoren, ažurirano 11.12. u 19:00; suprotni smer (zeleni, iz plana za 13.12.) zatvoren, ažurirano 11.12. u 10:49. Status važi za danas."
+  "sellaronda_note": "Po valgardena.it: smer kazaljke (narandžasti) otvoren, ažurirano 12.12. u 6:00; suprotni smer (zeleni, iz plana za 13.12.) zatvoren, poslednje ažuriranje 11.12. u 10:49. Status važi za danas.",
+  "transit": {
+   "arabba": "",
+   "valdifassa": "Povratak (Sass Becè – Arabba) ide zelenim smerom Sellaronde, koji je zatvoren po valgardena.it; narandžasti, ka Fassi, radi.",
+   "altabadia": "Ruta tamo (Burz – Campolongo – Corvara) je zeleni smer Sellaronde, zatvoren po valgardena.it; povratak narandžastim radi.",
+   "valgardena": "Zeleni smer Sellaronde (ruta tamo i nazad) zatvoren po valgardena.it; narandžasti radi, njime ide i rezervni povratak.",
+   "cortina": "",
+   "civetta": "",
+   "carezza": "",
+   "obereggen": "",
+   "plose": "",
+   "kronplatz": ""
+  }
  }
 ]
