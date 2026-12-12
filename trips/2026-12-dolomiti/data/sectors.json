@@ -171,14 +171,14 @@
  {
   "id": "valdifassa",
   "sector": "Belvedere – Col Rodella",
-  "open": 20,
+  "open": 21,
   "total": 33,
   "unit": "slopes",
   "status": "delimično",
-  "highlights": "Glavni deo Val di Fasse na Sellarondi (Canazei, Campitello); 26 od 33 km otvoreno.",
+  "highlights": "Glavni deo Val di Fasse na Sellarondi (Canazei, Campitello); 27 od 33 km otvoreno.",
   "fit": "Belvedere direktno sa Passo Pordoija.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "novo": false
  },
  {
@@ -191,7 +191,7 @@
   "highlights": "Pozza i Alba di Canazei; 14 od 23 km otvoreno.",
   "fit": "Manje gužve od Sellaronde.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "novo": false
  },
  {
@@ -204,33 +204,33 @@
   "highlights": "5 od 14 km otvoreno.",
   "fit": "Usput ka Carezzi.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "novo": true
  },
  {
   "id": "valdifassa",
   "sector": "Alpe Lusia (Moena) – u blizini",
-  "open": 13,
+  "open": 14,
   "total": 24,
   "unit": "slopes",
   "status": "delimično",
   "highlights": "17 od 25 km; posebno područje, autom.",
   "fit": "Opcija za novo skijalište.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "novo": true
  },
  {
   "id": "valdifassa",
   "sector": "San Pellegrino – Falcade – u blizini",
-  "open": 20,
+  "open": 21,
   "total": 43,
   "unit": "slopes",
   "status": "delimično",
-  "highlights": "23 od 60 km; posebno područje, autom.",
+  "highlights": "25 od 60 km; posebno područje, autom.",
   "fit": "Opcija za novo skijalište.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "novo": true
  },
  {
@@ -243,7 +243,7 @@
   "highlights": "36 od 40 km otvoreno; staze ispod Rosengartena i Latemara, radi 8:30–16:30.",
   "fit": "Novo skijalište za ekipu i skoro sve otvoreno.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "novo": true
  },
  {
