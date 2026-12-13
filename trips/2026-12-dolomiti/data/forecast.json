@@ -3,25 +3,25 @@
   "id": "arabba",
   "date": "2026-12-13",
   "icon": "partly",
-  "sky": "Pre podne oblačno, popodne malo oblaka",
+  "sky": "Malo oblaka, noću snežni pljuskovi",
   "tmax": -2,
-  "tmin": -7,
+  "tmin": -8,
   "snow_cm": 0,
-  "wind_kmh": 10,
-  "fl_m": 1250,
-  "issued": "2026-12-13T00:00:00+01:00"
+  "wind_kmh": 15,
+  "fl_m": 1300,
+  "issued": "2026-12-13T06:00:00+01:00"
  },
  {
   "id": "arabba",
   "date": "2026-12-14",
   "icon": "partly",
-  "sky": "Vedro, popodne malo oblaka",
-  "tmax": -3,
+  "sky": "Malo oblaka, popodne vedro",
+  "tmax": -2,
   "tmin": -6,
   "snow_cm": 0,
   "wind_kmh": 15,
-  "fl_m": 1400,
-  "issued": "2026-12-13T00:00:00+01:00"
+  "fl_m": 1350,
+  "issued": "2026-12-13T06:00:00+01:00"
  },
  {
   "id": "arabba",
@@ -32,8 +32,8 @@
   "tmin": 0,
   "snow_cm": 0,
   "wind_kmh": 15,
-  "fl_m": 2250,
-  "issued": "2026-12-13T00:00:00+01:00"
+  "fl_m": 2400,
+  "issued": "2026-12-13T06:00:00+01:00"
  },
  {
   "id": "arabba",
@@ -44,20 +44,32 @@
   "tmin": -1,
   "snow_cm": 0,
   "wind_kmh": 10,
-  "fl_m": 3250,
-  "issued": "2026-12-13T00:00:00+01:00"
+  "fl_m": 3300,
+  "issued": "2026-12-13T06:00:00+01:00"
  },
  {
   "id": "arabba",
   "date": "2026-12-17",
-  "icon": "cloud",
-  "sky": "Oblačno, noću slab sneg",
-  "tmax": -1,
+  "icon": "snow",
+  "sky": "Oblačno, popodne i noću slab sneg",
+  "tmax": -2,
   "tmin": -5,
-  "snow_cm": 0,
-  "wind_kmh": 10,
-  "fl_m": 2000,
-  "issued": "2026-12-13T00:00:00+01:00"
+  "snow_cm": 1,
+  "wind_kmh": 15,
+  "fl_m": 1800,
+  "issued": "2026-12-13T06:00:00+01:00"
+ },
+ {
+  "id": "arabba",
+  "date": "2026-12-18",
+  "icon": "snow",
+  "sky": "Malo oblaka, popodne i noću slab sneg",
+  "tmax": -4,
+  "tmin": -5,
+  "snow_cm": 1,
+  "wind_kmh": 15,
+  "fl_m": 1650,
+  "issued": "2026-12-13T06:00:00+01:00"
  },
  {
   "id": "valdifassa",
