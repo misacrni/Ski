@@ -718,5 +718,77 @@
   "wind_kmh": 10,
   "fl_m": 1500,
   "issued": "2026-12-13T12:00:00+01:00"
+ },
+ {
+  "id": "sanpellegrino",
+  "date": "2026-12-13",
+  "icon": "partly",
+  "sky": "Oblačno, pa malo oblaka",
+  "tmax": -3,
+  "tmin": -6,
+  "snow_cm": 0,
+  "wind_kmh": 15,
+  "fl_m": 1350,
+  "issued": "2026-12-13T18:00:00+01:00"
+ },
+ {
+  "id": "sanpellegrino",
+  "date": "2026-12-14",
+  "icon": "partly",
+  "sky": "Malo oblaka",
+  "tmax": -2,
+  "tmin": -5,
+  "snow_cm": 0,
+  "wind_kmh": 15,
+  "fl_m": 1400,
+  "issued": "2026-12-13T18:00:00+01:00"
+ },
+ {
+  "id": "sanpellegrino",
+  "date": "2026-12-15",
+  "icon": "partly",
+  "sky": "Malo oblaka, noću vedro",
+  "tmax": 2,
+  "tmin": 1,
+  "snow_cm": 0,
+  "wind_kmh": 10,
+  "fl_m": 2550,
+  "issued": "2026-12-13T18:00:00+01:00"
+ },
+ {
+  "id": "sanpellegrino",
+  "date": "2026-12-16",
+  "icon": "partly",
+  "sky": "Ujutru vedro, popodne malo oblaka",
+  "tmax": 4,
+  "tmin": -1,
+  "snow_cm": 0,
+  "wind_kmh": 10,
+  "fl_m": 3200,
+  "issued": "2026-12-13T18:00:00+01:00"
+ },
+ {
+  "id": "sanpellegrino",
+  "date": "2026-12-17",
+  "icon": "cloud",
+  "sky": "Oblačno",
+  "tmax": -1,
+  "tmin": -4,
+  "snow_cm": 0,
+  "wind_kmh": 10,
+  "fl_m": 1750,
+  "issued": "2026-12-13T18:00:00+01:00"
+ },
+ {
+  "id": "sanpellegrino",
+  "date": "2026-12-18",
+  "icon": "snow",
+  "sky": "Slab sneg, najviše noću",
+  "tmax": -2,
+  "tmin": -3,
+  "snow_cm": 3,
+  "wind_kmh": 15,
+  "fl_m": 1650,
+  "issued": "2026-12-13T18:00:00+01:00"
  }
 ]

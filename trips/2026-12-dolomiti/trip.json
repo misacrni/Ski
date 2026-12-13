@@ -96,7 +96,7 @@
     "piste": "Erta"
    },
    {
-    "id": "valdifassa",
+    "id": "sanpellegrino",
     "piste": "La VolatA"
    }
   ],
@@ -123,7 +123,7 @@
    "url": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/"
   },
   {
-   "what": "Delovi Val di Fasse i Carezze",
+   "what": "Delovi Val di Fasse, Carezze i San Pellegrina",
    "label": "fassa.com",
    "url": "https://fassa.com/en/ski-lifts-slopes/lifts"
   },
@@ -181,7 +181,7 @@
     "info": "veleslalom ženskog Svetskog kupa od 2017, krajem januara; nagib do 61 %."
    }
   ],
-  "valdifassa": [
+  "sanpellegrino": [
    {
     "piste": "La VolatA",
     "info": "spust i super-G ženskog Svetskog kupa na Passo San Pellegrino, ove sezone 9. i 10.1.2027; 2,4 km i 630 m visinske razlike."
@@ -314,6 +314,18 @@
     {
      "label": "Kronplatz",
      "url": "https://www.dolomitisuperski.com/dam/jcr:3275f823-a50c-4517-92c7-001c56d4abb6/02_Kronplatz_DSS_Karte_fuer_web_2025-2026.pdf"
+    }
+   ]
+  },
+  "sanpellegrino": {
+   "there": "Autom Arabba → Caprile → Alleghe → Cencenighe → Falcade: oko 37 km i 50 min do gondole u Falcadeu, oko 46 km i 1 h do Passo San Pellegrina.",
+   "back": "Isti put nazad. Preko Moene, Canazeija i Pordoija je slično daleko, ali preko prevoja koji posle mraka može biti zaleđen.",
+   "leave_by": null,
+   "leave_from": null,
+   "maps": [
+    {
+     "label": "Alpe Lusia / San Pellegrino",
+     "url": "https://www.dolomitisuperski.com/dam/jcr:77000754-7ee0-495f-b94a-eb15c5370a04/11_Alpe_Lusia_San_Pellegrino_DSS_Karte_fuer_web_2025-2026.pdf"
     }
    ]
   }
