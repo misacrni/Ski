@@ -1,15 +1,15 @@
 [
  {
-  "updated_at": "2026-12-12T19:15:23+01:00",
-  "today": "2026-12-12",
-  "tomorrow": "2026-12-13",
-  "headline": "Za ned 13.12. najbolja je Val Gardena (97): 161 od 181 km i 70 od 79 žičara radi, Saslong, La Longia i Fermeda su otvorene, a prognoza (snow-forecast, 12.12. u 12h) daje malo oblaka ceo dan, slab vetar i −1 do −4 °C u Selvi. Oba smera Sellaronde su otvorena (valgardena.it, 12.12. u 19h), pa plan stoji (Seceda – Col Raiser 17 od 18 staza); slede Alta Badia (83, Gran Risa otvorena) i Val di Fassa (74).",
-  "outlook": "Danas (sub 12., put): u Dolomitima vedro i vrlo hladno, bez padavina i tokom noći, vetar do 15 km/h; u Arabbi −6 do −9 °C na 2.358 m, nulta izoterma oko 750 m, pa su prevoji ka Arabbi suvi, ali u mrazu (za deo puta van Dolomita izvori nemaju prognozu). Ned 13.: malo oblaka u svim skijalištima (u Civetti pre podne oblačno), vetar do 10 km/h, u Arabbi −2 do −6 °C, bez novog snega. Pon 14.: pre podne vedro, popodne malo oblaka; snežni pljuskovi bez količine samo na Kronplatzu (pre podne i noću) i noću na Plose. Uto 15. i sre 16. toplije, u sredu nulta izoterma oko 3.150 m; čet 17.: malo oblaka, u Arabbi 2 do −1 °C.",
-  "snow_trend": "Bez merljivog novog snega do 17.12. po snow-forecastu (12.12. u 12h; Civetta, Carezza i Obereggen u 6h): u pon 14. snežni pljuskovi bez količine samo na Kronplatzu i noću na Plose; prvi slab sneg najavljen je za sub 19.12. (Cortina i Plose 2 cm, Arabba 1,2 cm, Selva, Corvara i Canazei 0,8 cm). PeakVisor (11.12. u 20h): za 48 h 0 cm svuda; za dve nedelje do 25.12. Sexten 22 cm, Prags 21, Ampezzo 20, Comelico 19, Agordo-Zoldo i Primiero 18, Fassa 17, Lüsner 16, Gröden 15, Latemar 14, Fiemme sever 10 cm; u poslednja 3 dana Prags 3 cm, Ampezzo, Comelico i Sexten 2, Fassa, Gröden, Agordo-Zoldo, Latemar i Lüsner 1 cm.",
-  "avalanche": "Stepen 2 – umeren (Ampezzo, Comelico, Fassa, Agordo i Zoldo, Latemar, Primiero), 1 – nizak (Gröden, Prags, Sexten, Lüsner, Fiemme sever), po PeakVisoru za 12.12. Bitno samo van uređenih staza.",
+  "updated_at": "2026-12-13T06:27:28+01:00",
+  "today": "2026-12-13",
+  "tomorrow": "2026-12-14",
+  "headline": "Za danas (ned 13.12.) najbolja je Val Gardena (97): 161 od 181 km i 70 od 79 žičara, Saslong, La Longia i Fermeda su otvorene, a prognoza (snow-forecast, 13.12. u 0h) daje pre podne oblačno, popodne malo oblaka, vetar do 5 km/h i −1 do −5 °C u Selvi. Plan stoji: oba smera Sellaronde rade, Seceda – Col Raiser 17 od 18 staza; slede Alta Badia (83) i Val di Fassa (74). Skiresort jutros nije bio dostupan, pa su km iz prethodnog izveštaja.",
+  "outlook": "Danas (ned 13.): u Arabbi pre podne oblačno, popodne malo oblaka, −2 do −7 °C na 2.358 m, vetar do 10 km/h, bez novog snega; u Selvi −1 do −5 °C i vetar do 5 km/h. Sutra (pon 14., plan Alta Badia): vedro, popodne malo oblaka u većini skijališta (Corvara po izdanju od 12.12. u 12h), u Arabbi −3 do −6 °C, vetar do 15 km/h; na Kronplatzu snežni pljuskovi bez merljive količine. Uto 15. i sre 16. toplije, nulta izoterma do oko 3.300 m; čet 17. oblačno.",
+  "snow_trend": "Bez merljivog novog snega do čet 17.12. po snow-forecastu (13.12. u 0h; Corvara 12.12. u 12h): u pon 14. pljuskovi bez količine samo na Kronplatzu, a u noći 17/18.12. slab sneg (Obereggen 2 cm, Carezza i Plose 1 cm); sledeći sneg najavljen je za pet 18.12. (Selva i Canazei 1,2 cm, Arabba, Alleghe i Cortina 0,8 cm). PeakVisor (pregled Alpa, 12.12. u 22h): od pet 18.12. moguć širi talas snega u većem delu Alpa. PeakVisor za Dolomite (11.12. u 20h, novije nije dostupno): za dve nedelje do 25.12. Sexten 22 cm, Prags 21, Ampezzo 20, Comelico 19, Agordo-Zoldo i Primiero 18, Fassa 17, Lüsner 16, Gröden 15, Latemar 14, Fiemme sever 10 cm; u poslednja 3 dana Prags 3 cm, Ampezzo, Comelico i Sexten 2, Fassa, Gröden, Agordo-Zoldo, Latemar i Lüsner 1 cm.",
+  "avalanche": "Za 13.12. PeakVisor (pregled od 12.12. u 22h) navodi stepen 2 – umeren za Agordo i Zoldo; stranica za Dolomite nije osvežena (za 12.12.: 2 – umeren Ampezzo, Comelico, Fassa, Agordo i Zoldo, Latemar, Primiero; 1 – nizak Gröden, Prags, Sexten, Lüsner, Fiemme sever). Bitno samo van uređenih staza.",
   "sellaronda_cw": "Otvoren",
   "sellaronda_ccw": "Otvoren",
-  "sellaronda_note": "Po valgardena.it: smer kazaljke (narandžasti) otvoren, ažurirano 12.12. u 19:00; suprotni smer (zeleni, iz plana za 13.12.) otvoren, ažurirano 12.12. u 8:14. Status važi za danas.",
+  "sellaronda_note": "Po valgardena.it: smer kazaljke (narandžasti) otvoren, ažurirano 13.12. u 6:00; suprotni smer (zeleni, iz plana za danas) otvoren, ažurirano 12.12. u 8:14.",
   "transit": {
    "arabba": "",
    "valdifassa": "",
