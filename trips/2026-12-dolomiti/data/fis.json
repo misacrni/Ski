@@ -3,7 +3,7 @@
   "id": "altabadia",
   "piste": "Gran Risa",
   "open": true,
-  "note": "Otvorena po Dolomiti Superski live info (provereno 13.12. ujutru, br. 17; vreme ažuriranja nije navedeno). Svetski kup na Gran Risi je 20. i 21.12; pred trku se staza zatvara za javnost.",
+  "note": "Otvorena po Dolomiti Superski live info (provereno 13.12. oko podne; br. 17). Svetski kup na Gran Risi je 20. i 21.12; pred trku se staza zatvara za javnost.",
   "updated": "2026-12-13",
   "src": "https://www.dolomitisuperski.com/en/live-info/open-slopes/alta-badia"
  },
@@ -11,7 +11,7 @@
   "id": "valgardena",
   "piste": "Saslong",
   "open": true,
-  "note": "Otvorena po valgardena.it (provereno 13.12. oko 9:10), kao i Saslong B. Svetski kup na Saslongu je 18. i 19.12; pred trku i treninge spusta staza se zatvara za javnost.",
+  "note": "Otvorena po valgardena.it (provereno 13.12. oko podne), kao i Saslong B. Svetski kup na Saslongu je 18. i 19.12; pred trku i treninge spusta staza se zatvara za javnost.",
   "updated": "2026-12-13",
   "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/"
  },
@@ -27,15 +27,15 @@
   "id": "kronplatz",
   "piste": "Erta",
   "open": true,
-  "note": "Otvorena po Dolomiti Superski (provereno 13.12. ujutru; br. 40), kao i svih pet staza Black Five.",
+  "note": "Otvorena po Dolomiti Superski (provereno 13.12. oko podne; br. 40), kao i svih pet staza Black Five.",
   "updated": "2026-12-13",
-  "src": "https://www.dolomitisuperski.com/en/live-info/open-slopes/kronplatz"
+  "src": "https://www.dolomitisuperski.com/en/widgets/Plan-de-Corones/slopes"
  },
  {
   "id": "valdifassa",
   "piste": "La VolatA",
   "open": true,
-  "note": "Otvorena po Dolomiti Superski live info (provereno 13.12. ujutru; br. 41, San Pellegrino / Falcade). Svetski kup 9. i 10.1.2027.",
+  "note": "Otvorena po Dolomiti Superski live info (provereno 13.12. oko podne; br. 41, San Pellegrino / Falcade). Svetski kup 9. i 10.1.2027.",
   "updated": "2026-12-13",
   "src": "https://www.dolomitisuperski.com/en/live-info/open-slopes/alpe-lusia-san-pellegrino"
  }
