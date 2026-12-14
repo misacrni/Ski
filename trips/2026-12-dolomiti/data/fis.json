@@ -2,18 +2,18 @@
  {
   "id": "altabadia",
   "piste": "Gran Risa",
-  "open": true,
-  "note": "Otvorena po Dolomiti Superski live info (provereno 14.12. ujutru; br. 17, La Villa). Svetski kup na Gran Risi je 20. i 21.12; pred trku se staza zatvara za javnost.",
+  "open": false,
+  "note": "Zatvorena po Dolomiti Superski live info (provereno 14.12. oko 9:20; br. 17, La Villa, zatvorena je i veza Pre Dai Corf – Gran Risa); u ranijoj proveri jutros bila je otvorena. Razlog nije naveden; Svetski kup na Gran Risi je 20. i 21.12, a pred trku se staza zatvara za javnost.",
   "updated": "2026-12-14",
   "src": "https://www.dolomitisuperski.com/en/live-info/open-slopes/alta-badia"
  },
  {
   "id": "valgardena",
   "piste": "Saslong",
-  "open": true,
-  "note": "Otvorena po valgardena.it (provereno 14.12. ujutru), kao i Saslong B. Svetski kup na Saslongu je 18. i 19.12; pred trku i treninge spusta staza se zatvara za javnost.",
+  "open": false,
+  "note": "Zatvorena po valgardena.it (provereno 14.12. oko 9h); Saslong B je otvorena. Razlog nije naveden; Svetski kup na Saslongu je 18. i 19.12, a pred trku i treninge spusta staza se zatvara za javnost.",
   "updated": "2026-12-14",
-  "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/"
+  "src": "https://www.valgardena.it/it/sci-snowboard/piste-e-impianti/piste-aperte-in-val-gardena/"
  },
  {
   "id": "cortina",

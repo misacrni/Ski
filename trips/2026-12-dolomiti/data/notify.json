@@ -1,10 +1,11 @@
 {
- "id": "2026-12-14T06:30:21+01:00",
- "title": "Danas pon 14.12.: Val Gardena (97)",
- "message": "Najbolje danas: Val Gardena 97 – 161 od 181 km, 71 od 79 žičara, Saslong otvoren, malo oblaka, −1 do −4 °C u Selvi. Zatim Alta Badia 83 i Val di Fassa 70.\nPlan: Alta Badia 83 – 80 od 130 km, Gran Risa otvorena, spust Armentarola zatvoren; u Corvari malo oblaka, −2 do −5 °C, vetar do 10 km/h. Plan ima smisla: Val Gardena je bila juče, a Gran Risa radi.\nFIS (14.12. ujutru): Saslong, Gran Risa, Erta i La VolatA otvorene; na Olympiji delle Tofane po stanju od 13.12. radi samo crvena varijanta Stratofana Olimpica.\nArabba: malo oblaka, −2 do −6 °C, vetar do 15 km/h, bez novog snega.\nSellaronda: oba smera otvorena.\nMarmolada: Punta Rocca zatvorena; Padon i Antercrëp rade.\nSutra Carezza 69 i Obereggen 65; toplije, nulta izoterma oko 2.500 m.",
+ "id": "2026-12-14T09:24:05+01:00",
+ "title": "Promena: Gran Risa i Saslong zatvorene",
+ "message": "Gran Risa je sada zatvorena po Dolomiti Superski (jutros je bila otvorena), a Saslong po valgardena.it (Saslong B radi). Razlog nije naveden; Svetski kup je na Saslongu 18–19.12, na Gran Risi 20–21.12.\nPlan Alta Badia: ocena 78 (bilo 83), 80 od 130 km, malo oblaka, −2 do −5 °C; zatvoreni su i spust Armentarola i više staza na Pralongiji. Plan i dalje ima smisla zbog kilometara, ali bez Gran Rise.\nNajbolja ostaje Val Gardena (92), zatim Carezza (76, vedro), koja je u planu za sutra.\nSellaronda otvorena u oba smera; Punta Rocca na Marmoladi i dalje zatvorena.",
  "tags": [
-  "skier"
+  "skier",
+  "warning"
  ],
- "priority": 3,
+ "priority": 4,
  "click": "https://misacrni.github.io/Ski/"
 }
