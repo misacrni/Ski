@@ -62,14 +62,32 @@ function descent(pts) {
   }
   return out;
 }
-function dayStats(desc) {
-  let km = 0, vert = 0, vmax = 0, runs = 0;
+/* Spust traje od žičare do žičare, kao u Slopesu: pauza ili ravan deo duži od minuta deli spust samo ako je između
+   bilo uspona od bar RUN_CLIMB_M metara (žičara). Tako ni kratki „spustovi” na žičari ne postaju posebni spustovi. */
+const RUN_CLIMB_M = 25;
+function runIds(desc, pts) {
+  const ids = []; let run = -1, k = 0;
   for (let i = 0; i < desc.length; i++) {
     const p = desc[i], q = desc[i - 1];
-    if (!q || p.t - q.t > 60000) { runs++; } else { km += meters([q.lat, q.lon], [p.lat, p.lon]) / 1000; if (p.ele < q.ele) vert += q.ele - p.ele; }
+    if (!q) run++;
+    else if (p.t - q.t > 60000) {
+      let lo = Infinity, climb = 0;
+      while (k < pts.length && pts[k].t < q.t) k++;
+      for (let m = k; m < pts.length && pts[m].t <= p.t; m++) { lo = Math.min(lo, pts[m].ele); climb = Math.max(climb, pts[m].ele - lo); }
+      if (climb >= RUN_CLIMB_M) run++;
+    }
+    ids.push(run);
+  }
+  return ids;
+}
+function dayStats(desc, ids) {
+  let km = 0, vert = 0, vmax = 0;
+  for (let i = 0; i < desc.length; i++) {
+    const p = desc[i], q = desc[i - 1];
+    if (q && p.t - q.t <= 60000) { km += meters([q.lat, q.lon], [p.lat, p.lon]) / 1000; if (p.ele < q.ele) vert += q.ele - p.ele; }
     if (p.v > vmax) vmax = p.v;
   }
-  return {km: Math.round(km * 10) / 10, vert: Math.round(vert), vmax: Math.round(vmax), runs: runs};
+  return {km: Math.round(km * 10) / 10, vert: Math.round(vert), vmax: Math.round(vmax), runs: ids.length ? ids[ids.length - 1] + 1 : 0};
 }
 function areasOf(pts) {
   const c = {}; let n = 0;
@@ -214,7 +232,8 @@ function matchPistes(pistes, pts) {
   const tagged = []; let run = 0;
   for (let i = 0; i < pts.length; i++) {
     const p = pts[i], q = pts[i - 1];
-    if (q && (meters(p, q) > 250 || (p[2] && q[2] && p[2] - q[2] > 60000))) run++;
+    if (p[3] != null) run = p[3];
+    else if (q && (meters(p, q) > 250 || (p[2] && q[2] && p[2] - q[2] > 60000))) run++;
     tagged.push([p[0], p[1], run]);
   }
   const g = gridIndex(tagged), res = [];
@@ -405,7 +424,8 @@ async function readGpx(file) {
   if (desc.length < 30) throw new Error('u ovom GPX-u nema spustova');
   let kmAll = 0;
   for (let i = 1; i < g.pts.length; i++) { const a = g.pts[i - 1], c = g.pts[i]; if (c.t - a.t < 120000) kmAll += meters([a.lat, a.lon], [c.lat, c.lon]) / 1000; }
-  return {file: file.name, g: g, desc: desc, dp: desc.map((p) => [p.lat, p.lon, p.t]), kmAll: kmAll, hours: (g.pts[g.pts.length - 1].t - g.pts[0].t) / 3.6e6,
+  const rid = runIds(desc, g.pts);
+  return {file: file.name, g: g, desc: desc, rid: rid, dp: desc.map((p, i) => [p.lat, p.lon, p.t, rid[i]]), kmAll: kmAll, hours: (g.pts[g.pts.length - 1].t - g.pts[0].t) / 3.6e6,
     date: new Date(g.pts[0].t).toLocaleDateString('en-CA', {timeZone: 'Europe/Rome'})};
 }
 /* Čita sve fajlove, sortira po datumu, izbacuje duple datume i prepoznaje staze; dan u nizu vidi staze prethodnih dana. */
@@ -436,7 +456,7 @@ async function analyzeDays(files, status, keep) {
     const m = /(?:skiing|riding|day) at (.+)$/i.exec(it.g.name || '');
     const reg = await regionOf(it.dp).catch(() => null);
     const resort = reg ? reg.name : m ? m[1].trim() : await osmPlaceName(it.dp).catch(() => '');
-    out.push(Object.assign({date: it.date, slopes: it.g.name, resort: resort, areas: areasOf(it.dp), pistes: ps, pisteErr: pisteErr, kmAll: Math.round(it.kmAll * 10) / 10, hours: Math.round(it.hours * 10) / 10}, dayStats(it.desc)));
+    out.push(Object.assign({date: it.date, slopes: it.g.name, resort: resort, areas: areasOf(it.dp), pistes: ps, pisteErr: pisteErr, kmAll: Math.round(it.kmAll * 10) / 10, hours: Math.round(it.hours * 10) / 10}, dayStats(it.desc, it.rid)));
   }
   return {days: out, skipped: skipped};
 }
