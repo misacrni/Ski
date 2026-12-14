@@ -1,15 +1,15 @@
 [
  {
-  "updated_at": "2026-12-13T19:18:48+01:00",
-  "today": "2026-12-13",
-  "tomorrow": "2026-12-14",
-  "headline": "Za sutra (pon 14.12.) najbolja je Val Gardena (97): 161 od 181 km, 71 od 79 žičara, Saslong otvoren i malo oblaka; odmah iza je plan Alta Badia (83) sa 80 od 130 km, otvorenom Gran Risom i −2 do −5 °C u Corvari, pa plan ima smisla, a spust Armentarola je zatvoren. Treća je Val di Fassa (75); stanje staza i žičara po skiresortu se od podneva nije menjalo.",
-  "outlook": "Sutra (pon 14., plan Alta Badia): u Corvari malo oblaka, noću vedro, −2 do −5 °C, vetar do 10 km/h, bez novog snega; u Arabbi malo oblaka, −2 do −6 °C na 2.358 m, vetar do 15 km/h (izdanja 13.12. u 12h). Uto 15. (plan Carezza i noćno Obereggen): na Carezzi malo oblaka, popodne vedro, 0 do 3 °C, vetar do 10 km/h; u Obereggenu 1 do 3 °C, vetar do 15 km/h, noću vedro (izdanja 13.12. u 6h, novija nisu dostupna); nulta izoterma oko 2.500 m. Sre 16. toplo, nulta izoterma do oko 3.300 m; čet 17. i pet 18. slab sneg.",
-  "snow_trend": "Bez merljivog novog snega do sre 16.12. Čet 17. i pet 18.12. slab sneg po snow-forecastu (izdanja 13.12. u 12h, raspored po danima okviran): Arabba 1 i 6 cm, Corvara 1 i 6, Selva 2 i 5, Canazei 1 i 5, Cortina 0 i 7, Alleghe 0 i 5, Plose 3 i 7, Kronplatz 2 i 4 cm; Carezza 1 i 1, Obereggen 5 i 2 cm (13.12. u 6h). PeakVisor za Dolomite (12.12. u 21:50): narednih 48 h 0–1 cm; za dve nedelje do 26.12. Primiero 32 cm, Agordo-Zoldo 30, Ampezzo 28, Sexten 27, Comelico 26, Fassa i Prags 25, Latemar 23, Gröden 20, Lüsner 16, Fiemme sever 14 cm; u poslednja 3 dana Ampezzo, Prags i Sexten 2 cm, Agordo-Zoldo, Comelico, Fassa, Latemar, Gröden i Lüsner 1 cm.",
-  "avalanche": "Za 13.12. PeakVisor (12.12. u 21:50, novije nije dostupno): 2 – umeren Ampezzo, Agordo i Zoldo, Comelico, Fassa, Latemar, Primiero; 1 – nizak Gröden, Prags, Sexten, Lüsner, Fiemme sever. Bitno samo van uređenih staza.",
+  "updated_at": "2026-12-14T06:30:21+01:00",
+  "today": "2026-12-14",
+  "tomorrow": "2026-12-15",
+  "headline": "Danas (pon 14.12.) najbolja je Val Gardena (97): 161 od 181 km, 71 od 79 žičara, Saslong otvoren i malo oblaka; plan Alta Badia (83) ima 80 od 130 km, otvorenu Gran Risu i −2 do −5 °C u Corvari, pa plan ima smisla (Val Gardena je bila juče), a spust Armentarola je zatvoren. Treća je Val di Fassa (70).",
+  "outlook": "Danas (pon 14., plan Alta Badia): u Corvari malo oblaka, −2 do −5 °C, vetar do 10 km/h, bez novog snega (izdanje 13.12. u 18h); u Arabbi malo oblaka, −2 do −6 °C na 2.358 m, vetar do 15 km/h (izdanje 14.12. u 0h). Sutra (uto 15., plan Carezza i noćno Obereggen): na Carezzi malo oblaka, popodne vedro, 0 do 3 °C, vetar do 10 km/h; u Obereggenu 1 do 3 °C, vetar do 15 km/h (izdanja 13.12. u 6h, novija nisu dostupna); nulta izoterma oko 2.500 m. Sre 16. toplo, nulta izoterma do oko 3.300 m; čet 17. oblačno, ponegde slab sneg; pet 18. slab sneg.",
+  "snow_trend": "Bez merljivog novog snega do sre 16.12. Čet 17. uglavnom suvo po izdanjima od 14.12. u 0h (starija izdanja: Selva 2, Plose 3, Kronplatz 2, Carezza 1, Obereggen 5 cm). Pet 18.12. slab sneg po snow-forecastu: Arabba 3 cm, Canazei 2, Alleghe 3 (14.12. u 0h), Corvara 2, Cortina 3, San Pellegrino 3 (13.12. u 18h), Selva 5, Plose 7, Kronplatz 4 (13.12. u 12h), Carezza 1, Obereggen 2 cm (13.12. u 6h). PeakVisor za Dolomite (12.12. u 21:50, novije nije dostupno): narednih 48 h 0–1 cm; za dve nedelje do 26.12. Primiero 32 cm, Agordo-Zoldo 30, Ampezzo 28, Sexten 27, Comelico 26, Fassa i Prags 25, Latemar 23, Gröden 20, Lüsner 16, Fiemme sever 14 cm; u poslednja 3 dana Ampezzo, Prags i Sexten 2 cm, Agordo-Zoldo, Comelico, Fassa, Latemar, Gröden i Lüsner 1 cm.",
+  "avalanche": "Poslednje dostupno je za 13.12. (PeakVisor, 12.12. u 21:50; novije nije dostupno): 2 – umeren Ampezzo, Agordo i Zoldo, Comelico, Fassa, Latemar, Primiero; 1 – nizak Gröden, Prags, Sexten, Lüsner, Fiemme sever. Bitno samo van uređenih staza.",
   "sellaronda_cw": "Otvoren",
   "sellaronda_ccw": "Otvoren",
-  "sellaronda_note": "Po valgardena.it: smer kazaljke (narandžasti, povratak iz Alta Badije) otvoren, ažurirano 13.12. u 19:00; suprotni smer (zeleni, polazak ka Corvari) otvoren, ažurirano 12.12. u 8:14.",
+  "sellaronda_note": "Po valgardena.it: smer kazaljke (narandžasti, povratak iz Alta Badije) otvoren, ažurirano 14.12. u 6:00; suprotni smer (zeleni, polazak ka Corvari) otvoren, ažurirano 12.12. u 8:14.",
   "transit": {
    "arabba": "",
    "valdifassa": "",
