@@ -32,7 +32,7 @@
   "total": null,
   "unit": "slopes",
   "status": "nepoznato",
-  "highlights": "Sedežnice Padon i Antercrëp (veza Arabba – Malga Ciapela) rade; žičare Malga Ciapela – Coston d'Antermoja – Serauta – Punta Rocca su zatvorene (PeakVisor, 14.12. u 8:51, 16 od 19 žičara Arabbe radi). Datum otvaranja Punta Rocce za sezonu 2026/27 nije objavljen u izvorima koje smo našli (Dolomiti Superski ne navodi sezonu za Malga – Serauta i Serauta – Punta Rocca).",
+  "highlights": "Sedežnica Padon radi, a Antercrëp (veza Arabba – Malga Ciapela) je u podne zatvoren; zatvorene su i žičare Malga Ciapela – Coston d'Antermoja – Serauta – Punta Rocca (PeakVisor, 14.12. u 11:53: radi 13 od 19 žičara Arabbe, zatvorene su i Mesola i Sass de la Vegla; razlog nije naveden). Datum otvaranja Punta Rocce za sezonu 2026/27 nije objavljen u izvorima koje smo našli.",
   "fit": "Duga staza ako radi; skiresort vodi Passo Fedaia – Pian dei Fiacconi kao zatvoren.",
   "src": "https://www.dolomitisuperski.com/it/live-info/piste/arabba-marmolada",
   "updated": "2026-12-14",
@@ -178,7 +178,7 @@
   "highlights": "Glavni deo Val di Fasse na Sellarondi (Canazei, Campitello); 27 od 33 km otvoreno.",
   "fit": "Belvedere direktno sa Passo Pordoija.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "novo": false
  },
  {
@@ -191,7 +191,7 @@
   "highlights": "Pozza i Alba di Canazei; 19 od 23 km otvoreno.",
   "fit": "Manje gužve od Sellaronde.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "novo": false
  },
  {
@@ -204,7 +204,7 @@
   "highlights": "5 od 14 km otvoreno.",
   "fit": "Usput ka Carezzi.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "novo": true
  },
  {
@@ -217,7 +217,7 @@
   "highlights": "17 od 25 km; posebno područje, od San Pellegrina skibusom ili autom.",
   "fit": "Opcija za novo skijalište.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "novo": true
  },
  {
@@ -230,20 +230,20 @@
   "highlights": "25 od 60 km po fassa.com; ovde je La VolatA (Svetski kup 9. i 10.1.2027).",
   "fit": "Novo skijalište sa mnogo crvenih i FIS stazom La VolatA.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "novo": true
  },
  {
   "id": "carezza",
   "sector": "Carezza",
-  "open": 30,
+  "open": 25,
   "total": 31,
   "unit": "slopes",
   "status": "delimično",
-  "highlights": "40 od 40 km otvoreno; staze ispod Rosengartena i Latemara, radi 8:30–16:30.",
+  "highlights": "Po fassa.com u podne 14.12. 36 od 40 km i 11 od 13 žičara; staze ispod Rosengartena i Latemara, radi 8:30–16:30.",
   "fit": "Novo skijalište za ekipu i skoro sve otvoreno.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "novo": true
  },
  {

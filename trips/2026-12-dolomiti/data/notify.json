@@ -1,11 +1,10 @@
 {
- "id": "2026-12-14T09:24:05+01:00",
- "title": "Promena: Gran Risa i Saslong zatvorene",
- "message": "Gran Risa je sada zatvorena po Dolomiti Superski (jutros je bila otvorena), a Saslong po valgardena.it (Saslong B radi). Razlog nije naveden; Svetski kup je na Saslongu 18–19.12, na Gran Risi 20–21.12.\nPlan Alta Badia: ocena 78 (bilo 83), 80 od 130 km, malo oblaka, −2 do −5 °C; zatvoreni su i spust Armentarola i više staza na Pralongiji. Plan i dalje ima smisla zbog kilometara, ali bez Gran Rise.\nNajbolja ostaje Val Gardena (92), zatim Carezza (76, vedro), koja je u planu za sutra.\nSellaronda otvorena u oba smera; Punta Rocca na Marmoladi i dalje zatvorena.",
+ "id": "2026-12-14T12:25:48+01:00",
+ "title": "Sutra uto 15.12.: Val Gardena (92)",
+ "message": "Sutra najbolja Val Gardena (92): 161 od 181 km, malo oblaka, na skijama oko 2 h do Selve; Saslong i dalje zatvoren (Saslong B radi).\n2. Alta Badia (78): 80 od 130 km, Gran Risa zatvorena. 3. Val di Fassa i Kronplatz (po 70); na Kronplatzu Erta otvorena.\nPlan Carezza (69): 39 od 40 km po skiresortu (fassa.com u podne 36 od 40, 25 od 31 staze); 1 do 4 °C, vetar do 10 km/h, oko 80 min vožnje. Novo skijalište, plan ima smisla. Uveče Obereggen (65), 43 od 49 km, noćno 19–22h.\nFIS: Erta, La VolatA i Stratofana Olimpica (crvena varijanta) otvorene; Saslong i Gran Risa zatvorene, razlog nije naveden (Svetski kup 18–21.12).\nArabba sutra: malo oblaka, 1 do 2 °C, vetar do 10 km/h, bez novog snega. Danas u podne radi 13 od 19 žičara (Antercrëp zatvoren); Punta Rocca zatvorena.\nSellaronda otvorena u oba smera.\nDalje: sre 16. vedro i toplo, čet 17. oblačno, pet–sub sneg (sub uveče do 12 cm).",
  "tags": [
-  "skier",
-  "warning"
+  "skier"
  ],
- "priority": 4,
+ "priority": 3,
  "click": "https://misacrni.github.io/Ski/"
 }
