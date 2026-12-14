@@ -311,14 +311,17 @@ async function ghGet(path) {
   const j = await r.json();
   return {api: api, sha: j.sha, text: b64dec(j.content)};
 }
+/* Više upisa zaredom (dnevnik, istorija, obaveštenje) GitHub ponekad odbije sa 409 dok se prethodni commit ne „slegne”,
+   pa se pokušava do 4 puta, sa kratkom pauzom. */
 async function ghPut(path, text, message) {
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt) await new Promise((ok) => setTimeout(ok, 1000 * attempt));
     const cur = await ghGet(path), c = repoCfg();
     const r = await fetch(cur.api, {method: 'PUT', headers: ghHeaders(), body: JSON.stringify({message: message, branch: c.branch, content: b64enc(text), sha: cur.sha})});
     if (r.ok) return;
     const msg = (await r.json().catch(() => ({}))).message || String(r.status);
     if (r.status === 401 || r.status === 403 || r.status === 404) throw new Error('GitHub token nema pravo upisa u repo ' + c.repo + ' (' + msg + '). Na GitHub-u izmeni token: Repository access samo ' + c.repo + ', a Permissions, Contents: Read and write');
-    if (r.status !== 409 || attempt) throw new Error(msg);
+    if (r.status !== 409 || attempt === 3) throw new Error(msg);
   }
 }
 const sealPut = async (path, obj, msg) => ghPut(path, JSON.stringify(await SkiCrypto.seal(obj, S.dk), null, 0) + '\n', msg);
@@ -478,10 +481,14 @@ async function saveDays(list, notify) {
     S.ist.days.sort((a, b) => (a.date < b.date ? -1 : 1)); rebuildAgg(S.ist); S.ist.updated = new Date().toISOString();
     await sealPut(PATHS.ist, S.ist, 'Istorija: dan iz dnevnika ' + label + ' (šifrovano)');
   }
+  /* Dan je već upisan; ako obaveštenje ne uspe, javlja se posebno (vraća razlog), a dnevnik ostaje sačuvan. */
   if (notify) {
-    const lines = list.map((d) => { const gp = groupPistes(d.pistes), nw = gp.filter((p) => p.novo && p.name); return day(d.date) + ': ' + pl(gp.length, 'staza', 'staze', 'staza') + ', ' + pl(gp.filter((p) => p.novo).length, 'nova', 'nove', 'novih') + (nw.length ? ' (' + nw.slice(0, 8).map((p) => p.name).join(', ') + ')' : '') + '.'; });
-    await ghPut(S.base + 'data/notify.json', JSON.stringify({id: new Date().toISOString(), title: 'Dnevnik ' + (list.length === 1 ? day(list[0].date) : pl(list.length, 'dan', 'dana', 'dana')), message: lines.join('\n').slice(0, 900), tags: ['skier', 'memo'], priority: 3, click: 'https://misacrni.github.io/Ski/#dnevnik'}, null, 1) + '\n', 'Obaveštenje: dnevnik ' + label);
+    try {
+      const lines = list.map((d) => { const gp = groupPistes(d.pistes), nw = gp.filter((p) => p.novo && p.name); return day(d.date) + ': ' + pl(gp.length, 'staza', 'staze', 'staza') + ', ' + pl(gp.filter((p) => p.novo).length, 'nova', 'nove', 'novih') + (nw.length ? ' (' + nw.slice(0, 8).map((p) => p.name).join(', ') + ')' : '') + '.'; });
+      await ghPut(S.base + 'data/notify.json', JSON.stringify({id: new Date().toISOString(), title: 'Dnevnik ' + (list.length === 1 ? day(list[0].date) : pl(list.length, 'dan', 'dana', 'dana')), message: lines.join('\n').slice(0, 900), tags: ['skier', 'memo'], priority: 3, click: 'https://misacrni.github.io/Ski/#dnevnik'}, null, 1) + '\n', 'Obaveštenje: dnevnik ' + label);
+    } catch (e) { return {notifyError: e.message || String(e)}; }
   }
+  return {};
 }
 /* Prošli dani u istoriju (npr. dani koji fale na Stravi). Dan koji već postoji se preskače. */
 async function addHistoryDays(files, status) {
@@ -824,7 +831,13 @@ function wireJournal() {
   $('#day-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = $('#day-save'); btn.disabled = true; btn.textContent = 'Objavljujem…';
-    try { await saveDays(S.draftDays, $('#day-notify').checked); closeDlg('#day-dialog'); renderJournal(); toast(S.draftDays.length === 1 ? 'Dan je upisan u dnevnik.' : 'Upisano u dnevnik: ' + pl(S.draftDays.length, 'dan', 'dana', 'dana') + '.'); }
+    try {
+      const notify = $('#day-notify').checked, res = await saveDays(S.draftDays, notify);
+      closeDlg('#day-dialog'); renderJournal();
+      const saved = S.draftDays.length === 1 ? 'Dan je upisan u dnevnik' : 'Upisano u dnevnik: ' + pl(S.draftDays.length, 'dan', 'dana', 'dana');
+      toast(res.notifyError ? saved + ', ali obaveštenje ekipi nije poslato.' : saved + (notify ? ' i obaveštenje je poslato ekipi.' : '.'));
+      stat('#log-status')(res.notifyError ? 'Obaveštenje ekipi nije poslato (' + res.notifyError + '). Dan je sačuvan; učitaj isti GPX ponovo i označi obaveštenje.' : '');
+    }
     catch (x) { toast('Nije upisano: ' + (x.message || x)); }
     finally { btn.disabled = false; btn.textContent = 'Sačuvaj u dnevnik'; }
   });
