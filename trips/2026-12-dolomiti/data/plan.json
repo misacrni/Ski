@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T23:00:07.712Z",
+ "updated_at": "2026-12-15T07:32:00.400Z",
  "days": {
   "2026-12-13": {
    "ids": [
@@ -22,13 +22,10 @@
   },
   "2026-12-15": {
    "ids": [
-    "carezza",
-    "obereggen"
+    "valdifassa",
+    "carezza"
    ],
-   "sectors": [
-    "Carezza",
-    "Obereggen – Pampeago – Predazzo (Latemar)"
-   ],
+   "sectors": [],
    "note": "Danju Carezza, uveče noćno skijanje u Obereggenu"
   },
   "2026-12-16": {
