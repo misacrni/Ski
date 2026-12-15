@@ -178,7 +178,7 @@
   "highlights": "Glavni deo Val di Fasse na Sellarondi (Canazei, Campitello); 28 od 33 km otvoreno.",
   "fit": "Belvedere direktno sa Passo Pordoija.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "novo": false
  },
  {
@@ -191,20 +191,20 @@
   "highlights": "Pozza i Alba di Canazei; 19 od 23 km otvoreno.",
   "fit": "Manje gužve od Sellaronde.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "novo": false
  },
  {
   "id": "valdifassa",
   "sector": "Catinaccio (Vigo di Fassa)",
-  "open": 4,
+  "open": 5,
   "total": 9,
   "unit": "slopes",
   "status": "delimično",
-  "highlights": "5 od 14 km otvoreno.",
+  "highlights": "9 od 14 km otvoreno.",
   "fit": "Usput ka Carezzi.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "novo": true
  },
  {
@@ -217,7 +217,7 @@
   "highlights": "17 od 25 km; posebno područje, od San Pellegrina skibusom ili autom.",
   "fit": "Opcija za novo skijalište.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "novo": true
  },
  {
@@ -230,7 +230,7 @@
   "highlights": "25 od 60 km po fassa.com; ovde je La VolatA (Svetski kup 9. i 10.1.2027).",
   "fit": "Novo skijalište sa mnogo crvenih i FIS stazom La VolatA.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "novo": true
  },
  {
@@ -240,7 +240,7 @@
   "total": 31,
   "unit": "slopes",
   "status": "delimično",
-  "highlights": "Po fassa.com (15.12. ujutru) 36 od 40 km i 11 od 13 žičara; zatvoreni su Pra di Tori i Le Pope i staza Masarè – Rosengarten; radi 8:30–16:30.",
+  "highlights": "Po fassa.com (15.12.) 36 od 40 km i 11 od 13 žičara; strana Pra di Tori (staze Pra di Tori i Le Pope) zatvorena je 14–17.12. zbog Svetskog kupa u snoubordu, a zatvorena je i staza Masarè – Rosengarten; radi 8:30–16:30.",
   "fit": "Novo skijalište za ekipu i skoro sve otvoreno.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
   "updated": "2026-12-15",
