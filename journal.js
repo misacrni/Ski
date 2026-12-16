@@ -781,9 +781,37 @@ function groupBlock(days) {
   return h('div', {class: 'grps'}, col('Sa društvom', groupStats(days, 'drustvo'), 'fr'), col('Sa porodicom', groupStats(days, 'porodica'), 'fam'));
 }
 
+/* Promena smeštaja posle zaključavanja: upisuje se samo u šifrovan fajl, nikad u javne. */
+function parseLatLon(s) {
+  const m = String(s || '').match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/);
+  if (!m) return null;
+  const lat = Number(m[1]), lon = Number(m[2]);
+  return lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180 ? {lat: lat, lon: lon} : null;
+}
+async function saveBase(name, address, ll) {
+  if (!isAdmin()) throw new Error('prvo se prijavi kao organizator');
+  if (!S.lock || !S.dk) throw new Error('aplikacija mora biti zaključana i otključana na ovom uređaju');
+  const base = {name: name, lat: ll.lat, lon: ll.lon};
+  if (address) base.address = address;
+  const priv = Object.assign({}, S.priv || {}, {base: base});
+  await sealPut(PATHS.priv(), priv, 'Smeštaj promenjen (šifrovano)');
+  S.priv = priv; S.trip.base = base;
+}
+function renderBaseBox(locked, admin) {
+  const show = admin && locked && !!S.dk;
+  $('#base-box').hidden = !show;
+  if (!show) return;
+  const b = S.trip.base || {};
+  if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#base-box')) return;
+  $('#base-name').value = b.name || '';
+  $('#base-addr').value = b.address || '';
+  $('#base-ll').value = b.lat != null && b.lon != null ? b.lat + ', ' + b.lon : '';
+}
+
 function renderLockBox(locked, admin) {
   $('#lock-box').hidden = !admin;
   $('#lock-out').hidden = !S.dk || !locked;
+  renderBaseBox(locked, admin);
   if (!admin) return;
   $('#lock-state').textContent = locked ? 'Aplikacija je zaključana lozinkom. Ovde možeš da je promeniš: stara lozinka posle toga više ne radi.' : 'Aplikacija još nije zaključana i svako sa linkom vidi sve. Kad postaviš lozinku, smeštaj se šifruje, a dnevnik i istorija se čuvaju samo šifrovani.';
   $('#lock-set').textContent = locked ? 'Promeni lozinku' : 'Postavi lozinku';
@@ -800,6 +828,15 @@ function wireJournal() {
     finally { btn.disabled = false; btn.textContent = old; renderLockBox(!!S.lock, isAdmin()); }
   });
   $('#lock-out').addEventListener('click', () => { forgetKey(); location.reload(); });
+  $('#base-set').addEventListener('click', async () => {
+    const name = $('#base-name').value.trim(), address = $('#base-addr').value.trim(), ll = parseLatLon($('#base-ll').value), btn = $('#base-set');
+    if (!name) { toast('Upiši naziv smeštaja.'); return; }
+    if (!ll) { toast('Koordinate nisu prepoznate. Upiši ih kao 46.3760, 11.6600.'); return; }
+    btn.disabled = true; const old = btn.textContent; btn.textContent = 'Čuvam…';
+    try { await saveBase(name, address, ll); renderAll(); toast('Smeštaj je sačuvan (šifrovano). Mapa se osvežava…'); setTimeout(() => location.reload(), 1500); }
+    catch (e) { toast('Nije uspelo: ' + (e.message || e)); }
+    finally { btn.disabled = false; btn.textContent = old; }
+  });
   $('#hist-file').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const st = stat('#hist-status'); $('#hist-import').disabled = true;

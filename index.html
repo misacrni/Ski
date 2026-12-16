@@ -150,6 +150,13 @@
         <p class="note" id="lock-state"></p>
         <div class="row"><input class="txt" id="lock-pw" type="text" autocomplete="off" spellcheck="false" placeholder="bar 8 znakova"><button type="button" class="btn small" id="lock-set">Postavi lozinku</button></div>
       </div>
+      <div id="base-box" class="lock-box" hidden>
+        <h4>Smeštaj</h4>
+        <p class="note" id="base-state">Smeštaj se čuva šifrovan i vidi ga samo ekipa sa lozinkom. Koordinate kopiraj iz Google Maps (dugi pritisak na mesto, pa kopiraj brojeve sa vrha).</p>
+        <input class="txt" id="base-name" type="text" autocomplete="off" placeholder="Naziv smeštaja">
+        <input class="txt" id="base-addr" type="text" autocomplete="off" placeholder="Adresa (nije obavezna)">
+        <div class="row"><input class="txt" id="base-ll" type="text" autocomplete="off" spellcheck="false" placeholder="Koordinate, npr. 46.3760, 11.6600"><button type="button" class="btn small" id="base-set">Sačuvaj smeštaj</button></div>
+      </div>
       <p><button type="button" class="btn ghost small" id="lock-out" hidden>Zaključaj na ovom uređaju</button></p>
     </div>
   </section>
@@ -222,7 +229,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="crypto.js?v=20261212a"></script>
-<script src="journal.js?v=20261214b"></script>
+<script src="journal.js?v=20261216a"></script>
 <script src="app.js?v=20261212a"></script>
 </body>
 </html>
