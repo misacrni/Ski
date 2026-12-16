@@ -32,7 +32,7 @@
   "total": null,
   "unit": "slopes",
   "status": "nepoznato",
-  "highlights": "Po tabeli žičara Arabbe na Dolomiti Superski (bez vremena ažuriranja, provereno 16.12. oko 12h) rade Malga Ciapela – Serauta (8:40–15:30) i Serauta – Punta Rocca (8:50–15:40), kao i Padon (8:45–16:00) i Antercrëp (9:00–16:30); jutros je bila otvorena i staza Bellunese (br. 60). PeakVisor (15.12. u 23:32) još vodi tri sekcije Marmolade kao zatvorene, a Padon i Antercrëp kao otvorene. Po operateru sezona Marmolade traje od 16.12.2026. do 4.4.2027; novih najava otvaranja u izvorima ove sezone nema.",
+  "highlights": "Po tabeli žičara Arabbe na Dolomiti Superski (bez vremena ažuriranja, provereno 16.12. uveče) rade Malga Ciapela – Serauta (8:40–15:30) i Serauta – Punta Rocca (8:50–15:40), kao i Padon (8:45–16:00) i Antercrëp (9:00–16:30). PeakVisor (15.12. u 23:32) još vodi tri sekcije Marmolade kao zatvorene, a Padon i Antercrëp kao otvorene. Skiresort.com uveče za Arabbu daje 48 od 63 km i 21 od 24 žičare (ranije 35 km i 18). Po operateru sezona Marmolade traje od 16.12.2026. do 4.4.2027.",
   "fit": "Duga staza ako radi; skiresort vodi Passo Fedaia – Pian dei Fiacconi kao zatvoren.",
   "src": "https://www.dolomitisuperski.com/it/live-info/piste/arabba-marmolada",
   "updated": "2026-12-16",
@@ -178,7 +178,7 @@
   "highlights": "Glavni deo Val di Fasse na Sellarondi (Canazei, Campitello); 28 od 33 km otvoreno.",
   "fit": "Belvedere direktno sa Passo Pordoija.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "novo": false
  },
  {
@@ -191,7 +191,7 @@
   "highlights": "Pozza i Alba di Canazei; 19 od 23 km otvoreno.",
   "fit": "Manje gužve od Sellaronde.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "novo": false
  },
  {
@@ -204,7 +204,7 @@
   "highlights": "9 od 14 km otvoreno.",
   "fit": "Usput ka Carezzi.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "novo": true
  },
  {
@@ -217,20 +217,20 @@
   "highlights": "17 od 25 km; posebno područje, od San Pellegrina skibusom ili autom.",
   "fit": "Opcija za novo skijalište.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "novo": true
  },
  {
   "id": "sanpellegrino",
   "sector": "San Pellegrino – Falcade",
-  "open": 22,
+  "open": 25,
   "total": 43,
   "unit": "slopes",
   "status": "delimično",
-  "highlights": "25 od 60 km po fassa.com; ovde je La VolatA (Svetski kup 9. i 10.1.2027).",
+  "highlights": "32 od 60 km po fassa.com; ovde je La VolatA (Svetski kup 9. i 10.1.2027).",
   "fit": "Novo skijalište sa mnogo crvenih i FIS stazom La VolatA.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "novo": true
  },
  {
@@ -240,10 +240,10 @@
   "total": 31,
   "unit": "slopes",
   "status": "delimično",
-  "highlights": "Po fassa.com (15.12.) 36 od 40 km i 11 od 13 žičara; strana Pra di Tori (staze Pra di Tori i Le Pope) zatvorena je 14–17.12. zbog Svetskog kupa u snoubordu, a zatvorena je i staza Masarè – Rosengarten; radi 8:30–16:30.",
+  "highlights": "Po fassa.com (16.12.) 36 od 40 km i 11 od 13 žičara; strana Pra di Tori (staze Pra di Tori i Le Pope) zatvorena je 14–17.12. zbog Svetskog kupa u snoubordu, a zatvorena je i staza Masarè – Rosengarten; radi 8:30–16:30.",
   "fit": "Novo skijalište za ekipu i skoro sve otvoreno.",
   "src": "https://fassa.com/en/ski-lifts-slopes/lifts",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "novo": true
  },
  {
