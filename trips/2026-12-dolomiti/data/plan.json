@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T06:03:16.060Z",
+ "updated_at": "2026-12-16T06:07:24.590Z",
  "days": {
   "2026-12-13": {
    "ids": [
@@ -40,10 +40,10 @@
   },
   "2026-12-17": {
    "ids": [
-    "civetta"
+    "obereggen"
    ],
    "sectors": [],
-   "note": "Civetta, pa kući"
+   "note": ", pa kući"
   }
  }
 }
