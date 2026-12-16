@@ -141,7 +141,7 @@
   "snow_cm": 0,
   "wind_kmh": 5,
   "fl_m": 3350,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "altabadia",
@@ -152,56 +152,68 @@
   "tmin": -2,
   "snow_cm": 0,
   "wind_kmh": 10,
-  "fl_m": 2300,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "fl_m": 2400,
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "altabadia",
   "date": "2026-12-18",
   "icon": "snow",
-  "sky": "Umeren sneg ceo dan",
+  "sky": "Slab sneg, noću umeren",
   "tmax": -1,
   "tmin": -2,
-  "snow_cm": 17,
+  "snow_cm": 15,
   "wind_kmh": 10,
   "fl_m": 1750,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "altabadia",
   "date": "2026-12-19",
   "icon": "snow",
   "sky": "Slab sneg ceo dan",
-  "tmax": 0,
+  "tmax": -1,
   "tmin": -2,
-  "snow_cm": 5,
+  "snow_cm": 2,
   "wind_kmh": 10,
-  "fl_m": 1650,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "fl_m": 1700,
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "altabadia",
   "date": "2026-12-20",
   "icon": "snow",
-  "sky": "Jak sneg ceo dan",
-  "tmax": 0,
-  "tmin": -2,
-  "snow_cm": 36,
+  "sky": "Jak sneg, noću slab",
+  "tmax": -1,
+  "tmin": -4,
+  "snow_cm": 29,
   "wind_kmh": 15,
-  "fl_m": 1900,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "fl_m": 1750,
+  "issued": "2026-12-16T06:00:00+01:00"
+ },
+ {
+  "id": "altabadia",
+  "date": "2026-12-21",
+  "icon": "partly",
+  "sky": "Malo oblaka",
+  "tmax": -2,
+  "tmin": -7,
+  "snow_cm": 0,
+  "wind_kmh": 5,
+  "fl_m": 1350,
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "valgardena",
   "date": "2026-12-16",
   "icon": "partly",
   "sky": "Malo oblaka",
-  "tmax": 4,
+  "tmax": 5,
   "tmin": -1,
   "snow_cm": 0,
   "wind_kmh": 5,
   "fl_m": 3350,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "valgardena",
@@ -211,57 +223,69 @@
   "tmax": 1,
   "tmin": -1,
   "snow_cm": 0,
-  "wind_kmh": 10,
-  "fl_m": 1850,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "wind_kmh": 5,
+  "fl_m": 1900,
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "valgardena",
   "date": "2026-12-18",
   "icon": "snow",
-  "sky": "Slab sneg ceo dan",
+  "sky": "Slab sneg, noću umeren",
   "tmax": 0,
   "tmin": -2,
-  "snow_cm": 12,
+  "snow_cm": 11,
   "wind_kmh": 10,
   "fl_m": 1750,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "valgardena",
   "date": "2026-12-19",
   "icon": "snow",
   "sky": "Slab sneg ceo dan",
-  "tmax": 0,
+  "tmax": -1,
   "tmin": -2,
-  "snow_cm": 5,
+  "snow_cm": 1,
   "wind_kmh": 10,
   "fl_m": 1650,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "valgardena",
   "date": "2026-12-20",
   "icon": "snow",
-  "sky": "Umeren sneg, noću jak",
+  "sky": "Umeren sneg, popodne jak, noću slab",
   "tmax": 0,
-  "tmin": -1,
-  "snow_cm": 25,
+  "tmin": -5,
+  "snow_cm": 22,
   "wind_kmh": 10,
-  "fl_m": 1950,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "fl_m": 1750,
+  "issued": "2026-12-16T06:00:00+01:00"
+ },
+ {
+  "id": "valgardena",
+  "date": "2026-12-21",
+  "icon": "partly",
+  "sky": "Malo oblaka",
+  "tmax": -1,
+  "tmin": -7,
+  "snow_cm": 0,
+  "wind_kmh": 5,
+  "fl_m": 1300,
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "cortina",
   "date": "2026-12-16",
-  "icon": "partly",
-  "sky": "Malo oblaka",
+  "icon": "sun",
+  "sky": "Vedro, noću malo oblaka",
   "tmax": 4,
   "tmin": -1,
   "snow_cm": 0,
   "wind_kmh": 5,
   "fl_m": 3400,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "cortina",
@@ -272,8 +296,8 @@
   "tmin": -2,
   "snow_cm": 1,
   "wind_kmh": 10,
-  "fl_m": 2550,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "fl_m": 2700,
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "cortina",
@@ -281,35 +305,47 @@
   "icon": "snow",
   "sky": "Umeren sneg ceo dan",
   "tmax": -2,
-  "tmin": -3,
-  "snow_cm": 24,
+  "tmin": -2,
+  "snow_cm": 22,
   "wind_kmh": 15,
   "fl_m": 1700,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "cortina",
   "date": "2026-12-19",
   "icon": "snow",
-  "sky": "Slab sneg, noću umeren",
-  "tmax": -1,
+  "sky": "Slab sneg ceo dan",
+  "tmax": -2,
   "tmin": -3,
-  "snow_cm": 8,
-  "wind_kmh": 10,
+  "snow_cm": 5,
+  "wind_kmh": 15,
   "fl_m": 1650,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "cortina",
   "date": "2026-12-20",
   "icon": "snow",
-  "sky": "Jak sneg ceo dan",
+  "sky": "Jak sneg, noću slab",
   "tmax": -1,
-  "tmin": -2,
-  "snow_cm": 50,
+  "tmin": -4,
+  "snow_cm": 37,
   "wind_kmh": 15,
-  "fl_m": 1850,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "fl_m": 1700,
+  "issued": "2026-12-16T06:00:00+01:00"
+ },
+ {
+  "id": "cortina",
+  "date": "2026-12-21",
+  "icon": "partly",
+  "sky": "Vedro, popodne i noću malo oblaka",
+  "tmax": -2,
+  "tmin": -7,
+  "snow_cm": 0,
+  "wind_kmh": 10,
+  "fl_m": 1400,
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "civetta",
@@ -453,7 +489,7 @@
   "snow_cm": 0,
   "wind_kmh": 10,
   "fl_m": 3350,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "obereggen",
@@ -463,9 +499,9 @@
   "tmax": 0,
   "tmin": -2,
   "snow_cm": 1,
-  "wind_kmh": 15,
+  "wind_kmh": 10,
   "fl_m": 1450,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "obereggen",
@@ -474,34 +510,46 @@
   "sky": "Umeren sneg, popodne slab",
   "tmax": -2,
   "tmin": -3,
-  "snow_cm": 18,
+  "snow_cm": 19,
   "wind_kmh": 15,
   "fl_m": 1450,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "obereggen",
   "date": "2026-12-19",
   "icon": "snow",
-  "sky": "Slab sneg, noću umeren",
+  "sky": "Slab sneg ceo dan",
   "tmax": -2,
   "tmin": -3,
-  "snow_cm": 10,
-  "wind_kmh": 15,
-  "fl_m": 1450,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "snow_cm": 4,
+  "wind_kmh": 20,
+  "fl_m": 1500,
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "obereggen",
   "date": "2026-12-20",
   "icon": "snow",
-  "sky": "Umeren sneg, noću jak",
+  "sky": "Jak sneg, noću slab",
   "tmax": -1,
-  "tmin": -3,
-  "snow_cm": 27,
-  "wind_kmh": 30,
-  "fl_m": 1650,
-  "issued": "2026-12-16T00:00:00+01:00"
+  "tmin": -4,
+  "snow_cm": 25,
+  "wind_kmh": 20,
+  "fl_m": 1500,
+  "issued": "2026-12-16T06:00:00+01:00"
+ },
+ {
+  "id": "obereggen",
+  "date": "2026-12-21",
+  "icon": "partly",
+  "sky": "Malo oblaka, popodne vedro",
+  "tmax": -3,
+  "tmin": -5,
+  "snow_cm": 0,
+  "wind_kmh": 10,
+  "fl_m": 1350,
+  "issued": "2026-12-16T06:00:00+01:00"
  },
  {
   "id": "plose",
