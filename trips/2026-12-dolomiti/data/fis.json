@@ -3,7 +3,7 @@
   "id": "altabadia",
   "piste": "Gran Risa",
   "open": false,
-  "note": "Zatvorena po Dolomiti Superski (provereno 17.12. ujutru; br. 17, La Villa; zatvorena je i veza Pre Dai Corf – Gran Risa). Razlog nije naveden; Svetski kup na Gran Risi je 20. i 21.12, a pred trku se staza zatvara za javnost.",
+  "note": "Zatvorena po Dolomiti Superski (provereno 17.12. u podne; br. 17, La Villa; zatvorena je i veza Pre Dai Corf – Gran Risa). Razlog nije naveden; Svetski kup na Gran Risi je 20. i 21.12, a pred trku se staza zatvara za javnost.",
   "updated": "2026-12-17",
   "src": "https://www.dolomitisuperski.com/en/live-info/open-slopes/alta-badia"
  },
@@ -11,7 +11,7 @@
   "id": "valgardena",
   "piste": "Saslong",
   "open": false,
-  "note": "Zatvorena po valgardena.it (provereno 17.12. ujutru); Saslong B je otvorena. Razlog nije naveden; trke Svetskog kupa na Saslongu su 17.12. (spust umesto otkazanog u Beaver Creeku), 18.12. (super-G) i 19.12. (spust), sa startom oko 12h, a pred trke i treninge staza se zatvara za javnost.",
+  "note": "Zatvorena po valgardena.it (provereno 17.12. u podne); Saslong B je otvorena. Razlog nije naveden; trke Svetskog kupa na Saslongu su 17.12. (spust umesto otkazanog u Beaver Creeku), 18.12. (super-G) i 19.12. (spust), sa startom oko 12h, a pred trke i treninge staza se zatvara za javnost.",
   "updated": "2026-12-17",
   "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/"
  },
@@ -19,24 +19,24 @@
   "id": "cortina",
   "piste": "Olympia delle Tofane",
   "open": true,
-  "note": "Po Dolomiti Superski (provereno 17.12. ujutru) otvorena je br. 35 Olympia – Stratofana Olimpica; deo pista Schuss i Olimpia Pocol su zatvoreni.",
+  "note": "Po Dolomiti Superski (provereno 17.12. u podne) otvorena je br. 35 Stratofana Olimpica; zatvoreni su Olympia – Stratofana (pista Schuss) i Olympia Pocol.",
   "updated": "2026-12-17",
-  "src": "https://www.dolomitisuperski.com/it/live-info/piste/cortina-d-ampezzo"
+  "src": "https://www.dolomitisuperski.com/en/live-info/open-slopes/cortina-d-ampezzo"
  },
  {
   "id": "kronplatz",
   "piste": "Erta",
   "open": true,
-  "note": "Otvorena po Dolomiti Superski (provereno 17.12. ujutru; br. 40), kao i crne Sylvester, Herrnegg, Pre da Peres i Piculin; na Kronplatzu otvoreno 48 od 51 staze.",
+  "note": "Otvorena po Dolomiti Superski (provereno 17.12. u podne; br. 40), kao i crne Sylvester, Herrnegg, Pre da Peres i Piculin; na Kronplatzu otvoreno 48 od 51 staze.",
   "updated": "2026-12-17",
-  "src": "https://www.dolomitisuperski.com/it/live-info/piste/plan-de-corones"
+  "src": "https://www.dolomitisuperski.com/it/Scopri/Zone-sciistiche/Plan-de-Corones/Piste"
  },
  {
   "id": "sanpellegrino",
   "piste": "La VolatA",
   "open": true,
-  "note": "Otvorena po fassa.com (provereno 16.12. uveče; San Pellegrino – Falcade). Po fassa.com staza se za javnost zatvara od 27.12. zbog Svetskog kupa (9. i 10.1.2027).",
-  "updated": "2026-12-16",
-  "src": "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/san-pellegrino-falcade"
+  "note": "Otvorena po fassa.com (provereno 17.12. u podne, bez vremena ažuriranja; San Pellegrino – Falcade, Col Margherita). Po fassa.com staza se za javnost zatvara od 27.12. zbog Svetskog kupa (9. i 10.1.2027).",
+  "updated": "2026-12-17",
+  "src": "https://www.fassa.com/it/piste-e-impianti/skiarea/san-pellegrino-falcade"
  }
 ]
