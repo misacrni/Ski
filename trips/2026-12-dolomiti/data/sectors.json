@@ -32,10 +32,10 @@
   "total": null,
   "unit": "slopes",
   "status": "nepoznato",
-  "highlights": "Po tabeli žičara Arabbe na Dolomiti Superski (bez vremena ažuriranja, provereno 16.12. uveče) rade Malga Ciapela – Serauta (8:40–15:30) i Serauta – Punta Rocca (8:50–15:40), kao i Padon (8:45–16:00) i Antercrëp (9:00–16:30). PeakVisor (15.12. u 23:32) još vodi tri sekcije Marmolade kao zatvorene, a Padon i Antercrëp kao otvorene. Skiresort.com uveče za Arabbu daje 48 od 63 km i 21 od 24 žičare (ranije 35 km i 18). Po operateru sezona Marmolade traje od 16.12.2026. do 4.4.2027.",
+  "highlights": "Po tabeli žičara Arabbe na Dolomiti Superski (bez vremena ažuriranja, provereno 17.12. ujutru) rade Malga Ciapela – Serauta (8:40–15:30) i Serauta – Punta Rocca (8:50–15:40), kao i Padon (8:45–16:00) i Antercrëp (9:00–16:30). PeakVisor (podaci od 15.12. u 23:32, novije nije dostupno) još vodi tri sekcije Marmolade kao zatvorene, a Padon i Antercrëp kao otvorene. Skiresort.com za Arabbu daje 48 od 63 km i 21 od 24 žičare. Po operateru sezona Marmolade traje od 16.12.2026. do 4.4.2027.",
   "fit": "Duga staza ako radi; skiresort vodi Passo Fedaia – Pian dei Fiacconi kao zatvoren.",
   "src": "https://www.dolomitisuperski.com/it/live-info/piste/arabba-marmolada",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "novo": false
  },
  {
@@ -113,7 +113,7 @@
   "highlights": "Otvorene su La Longia (crvena) i sve Fermeda staze; zatvorena je samo Resciesa – Furnes.",
   "fit": "Panorama Odle i duga crvena La Longia.",
   "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "novo": false
  },
  {
@@ -126,7 +126,7 @@
   "highlights": "Saslong (crna, staza spusta Svetskog kupa) je zatvorena, a Saslong B radi; zatvoreni su i Ciampinoi 3, Sochers, Sochers 2 i veze Saslong – Sochers i Freina – Costabella.",
   "fit": "Saslong za brzinu, najbolje rano dok je tvrda.",
   "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "novo": false
  },
  {
@@ -139,7 +139,7 @@
   "highlights": "Veliki plato sa mnogo crvenih i plavih; crne Puflatsch Race i Puflatsch Freccia su otvorene, a zatvorena je crna Speedtrap Punta d'oro.",
   "fit": "Puno kilometara carvinga, ali daleko od Selve (preko Ortiseija).",
   "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "novo": false
  },
  {
@@ -152,7 +152,7 @@
   "highlights": "Spust sa Passo Gardena u Selvu, deo zelenog smera.",
   "fit": "Usput ka Seceda – brza crvena.",
   "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "novo": false
  },
  {
@@ -165,7 +165,7 @@
   "highlights": "Široke staze ispod Sassolunga, deo narandžastog smera i povratka po planu.",
   "fit": "Povratak ka Arabbi preko Sella i Pordoija.",
   "src": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "novo": false
  },
  {
