@@ -445,17 +445,16 @@ async function analyzeDays(files, status, keep) {
     else if (keep && !keep(it.date)) skipped.push(day(it.date) + ' nije sa ovog putovanja, dodaj ga u Istoriji skijanja (Dodaj dane)');
     else uniq.push(it);
   }
-  const ridden = (S.ist && S.ist.ridden) || {}, batch = new Set(), batchNames = new Set(), out = [];
+  const ridden = (S.ist && S.ist.ridden) || {}, batch = [], out = [];
   for (const it of uniq) {
     status('Prepoznajem staze: ' + day(it.date) + '…');
     let got = [], pisteErr = null;
     try { got = matchPistes(await pistesNear(it.dp), it.dp); } catch (e) { pisteErr = e.message || String(e); }
     const prior = ((S.log && S.log.days) || []).filter((d) => d.date < it.date).flatMap((d) => d.pistes);
-    const seen = new Set([...Object.entries(ridden).filter(([, r]) => r.first < it.date).map(([k]) => k), ...prior.map((p) => p.key), ...batch]);
-    const seenNames = new Set([...Object.values(ridden).filter((r) => r.first < it.date && r.name).map((r) => gkey(r)), ...prior.filter((p) => p.name).map(gkey), ...[...batchNames]]);
-    const ps = got.map((p) => ({key: p.key, name: p.name, diff: p.diff, runs: p.runs, passes: p.runs.length, novo: !(seen.has(p.key) || (p.name && seenNames.has(gkey(p))))}))
+    const isNew = await noveltyFor(it.dp, it.date, ridden, prior, batch);
+    const ps = got.map((p) => ({key: p.key, name: p.name, diff: p.diff, runs: p.runs, passes: p.runs.length, novo: isNew(p)}))
       .sort((a, b) => (b.novo - a.novo) || (a.name ? 0 : 1) - (b.name ? 0 : 1) || a.name.localeCompare(b.name));
-    got.forEach((p) => { batch.add(p.key); if (p.name) batchNames.add(gkey(p)); });
+    got.forEach((p) => batch.push({key: p.key, name: p.name, diff: p.diff}));
     const m = /(?:skiing|riding|day) at (.+)$/i.exec(it.g.name || '');
     const reg = await regionOf(it.dp).catch(() => null);
     const resort = reg ? reg.name : m ? m[1].trim() : await osmPlaceName(it.dp).catch(() => '');
@@ -609,6 +608,55 @@ function groupStats(days, g) {
   return {days: ds.length, v25: q(v, 0.25), v50: q(v, 0.5), v75: q(v, 0.75), h50: q(h, 0.5), m25: q(m, 0.25), m75: q(m, 0.75), mmax: m.length ? m[m.length - 1] : null};
 }
 const round100 = (x) => Math.round(x / 100) * 100;
+
+/* ---------- nove staze ---------- */
+/* Centar svakog dela staze u skijalištu dana (fajl iz osm/), za proveru po imenu. */
+const CENT = new Map();
+async function keyCenters(pts) {
+  const reg = await regionOf(pts).catch(() => null), o = reg && await osmRegion(reg);
+  if (!o) return new Map();
+  if (!CENT.has(reg.id)) {
+    const m = new Map();
+    for (const p of o.pistes) { const q = p.l.flat(); let la = 0, lo = 0; q.forEach((x) => { la += x[0]; lo += x[1]; }); m.set(p.k, [la / q.length, lo / q.length]); }
+    CENT.set(reg.id, m);
+  }
+  return CENT.get(reg.id);
+}
+/* Staza je nova ako nijedan njen deo nije ranije vožen. Ista imena se poklapaju samo na istom mestu (do 3 km), jer npr. „Panoramica“
+   postoji i u Campigliu i u Obereggenu, a staze sa brojem postoje u mnogo skijališta. */
+async function noveltyFor(pts, date, ridden, prior, batch) {
+  const cent = await keyCenters(pts);
+  const seen = new Set([...Object.entries(ridden).filter(([, r]) => r.first < date).map(([k]) => k), ...prior.map((p) => p.key), ...batch.map((p) => p.key)]);
+  const byName = new Map();
+  const addName = (k, p) => { if (!p.name || !cent.has(k)) return; const g = gkey(p); (byName.get(g) || byName.set(g, []).get(g)).push(cent.get(k)); };
+  Object.entries(ridden).forEach(([k, r]) => { if (r.first < date) addName(k, r); });
+  prior.forEach((p) => addName(p.key, p)); batch.forEach((p) => addName(p.key, p));
+  return (p) => {
+    if (seen.has(p.key)) return false;
+    const c = cent.get(p.key), same = p.name && byName.get(gkey(p));
+    return !(c && same && same.some((x) => meters(x, c) <= 3000));
+  };
+}
+/* Dani u dnevniku sačuvani ranijim pravilom: nove staze se preračunaju kad organizator otvori aplikaciju. */
+async function autoRenovo() {
+  if (!S.log || !S.dk || !isAdmin() || !(S.log.days || []).length || S.log.novo_v === 2) return;
+  try {
+    const ridden = (S.ist && S.ist.ridden) || {}, days = S.log.days.slice().sort((a, b) => (a.date < b.date ? -1 : 1));
+    let changed = 0;
+    for (const d of days) {
+      const keys = d.pistes.map((p) => p.key), reg = await regionByKeys(keys).catch(() => null), o = reg && await osmRegion(reg);
+      const pts = o ? o.pistes.filter((p) => keys.includes(p.k)).map((p) => p.l[0][0]) : [];
+      if (!pts.length) continue;
+      const isNew = await noveltyFor(pts, d.date, ridden, days.filter((x) => x.date < d.date).flatMap((x) => x.pistes), []);
+      d.pistes.forEach((p) => { const n = isNew(p); if (n !== p.novo) { p.novo = n; changed++; } });
+    }
+    S.log.novo_v = 2;
+    if (!changed) return;
+    S.log.updated = new Date().toISOString();
+    await sealPut(PATHS.log(), S.log, 'Dnevnik: nove staze preračunate (šifrovano)');
+    renderJournal(); toast('Nove staze u dnevniku su preračunate.');
+  } catch (e) { /* pokušaće ponovo sledeći put */ }
+}
 
 /* ---------- staza na mapi ---------- */
 /* OSM ključevi staze iz istorije: delovi koje si zaista vozio na tom skijalištu (iz staza po danu). */
