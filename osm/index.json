@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-12-10T10:14:30.956074Z",
+ "generated": "2026-12-18T21:11:01.084195Z",
  "license": "© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
  "regions": [
   {
@@ -13,7 +13,7 @@
     12.45
    ],
    "file": "osm/pistes-dolomiti.json",
-   "pistes": 1919
+   "pistes": 1912
   },
   {
    "id": "campiglio",
@@ -25,7 +25,7 @@
     10.95
    ],
    "file": "osm/pistes-campiglio.json",
-   "pistes": 222
+   "pistes": 252
   },
   {
    "id": "kopaonik",
@@ -61,7 +61,7 @@
     6.71
    ],
    "file": "osm/pistes-3vallees.json",
-   "pistes": 1148
+   "pistes": 1156
   },
   {
    "id": "2alpes",
@@ -97,7 +97,7 @@
     11.05
    ],
    "file": "osm/pistes-soelden.json",
-   "pistes": 247
+   "pistes": 256
   },
   {
    "id": "ischgl",
@@ -121,7 +121,7 @@
     12.78
    ],
    "file": "osm/pistes-saalbach.json",
-   "pistes": 598
+   "pistes": 599
   },
   {
    "id": "bkk",
@@ -181,7 +181,7 @@
     13.35
    ],
    "file": "osm/pistes-nassfeld.json",
-   "pistes": 174
+   "pistes": 185
   },
   {
    "id": "moelltal",
@@ -193,7 +193,7 @@
     13.06
    ],
    "file": "osm/pistes-moelltal.json",
-   "pistes": 61
+   "pistes": 64
   },
   {
    "id": "heiligenblut",
