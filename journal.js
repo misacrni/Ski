@@ -42,13 +42,38 @@ function nearAny(g, p, r) {
 function parseGpx(text) {
   const doc = new DOMParser().parseFromString(text, 'application/xml');
   if (doc.querySelector('parsererror')) throw new Error('Fajl nije ispravan GPX.');
-  const pts = [...doc.getElementsByTagName('trkpt')].map((n) => {
-    const e = n.getElementsByTagName('ele')[0], t = n.getElementsByTagName('time')[0];
-    return {lat: +n.getAttribute('lat'), lon: +n.getAttribute('lon'), ele: e ? +e.textContent : null, t: t ? Date.parse(t.textContent) : null};
-  }).filter((p) => isFinite(p.lat) && isFinite(p.lon) && p.t && p.ele != null).sort((a, b) => a.t - b.t);
+  const segs = [], tp = (n, seg) => {
+    const e = n.getElementsByTagName('ele')[0], t = n.getElementsByTagName('time')[0], sp = n.getElementsByTagNameNS('*', 'speed')[0];
+    return {lat: +n.getAttribute('lat'), lon: +n.getAttribute('lon'), ele: e ? +e.textContent : null, t: t ? Date.parse(t.textContent) : null, v: sp ? +sp.textContent * 3.6 : null, seg: seg};
+  };
+  const ok = (p) => isFinite(p.lat) && isFinite(p.lon) && p.t && p.ele != null;
+  [...doc.getElementsByTagName('trkseg')].forEach((sg, i) => segs.push([...sg.getElementsByTagName('trkpt')].map((n) => tp(n, i)).filter(ok)));
+  const pts = segs.flat().sort((a, b) => a.t - b.t);
   if (pts.length < 50) throw new Error('U GPX-u nema dovoljno tačaka sa vremenom i visinom. Izvezi iz Slopesa „Active Time” ili „All Day” GPX.');
   const nm = doc.querySelector('trk > name') || doc.querySelector('metadata > name');
-  return {name: nm ? nm.textContent.trim() : '', pts: pts};
+  return {name: nm ? nm.textContent.trim() : '', pts: pts, segs: segs.filter((x) => x.length > 1)};
+}
+/* Slopes u GPX-u svaki spust i svaku vožnju žičarom piše kao poseban trkseg. Ako je tako, statistika dana je ista kao u Slopesu:
+   spust je deo koji se završava niže nego što je počeo, kilometri su dužina spustova, visina je razlika najviše i najniže tačke
+   svakog spusta, a najveća brzina je brzina sa uređaja (bez skokova preko 110 km/h). */
+function slopesRuns(g) {
+  const runs = (g.segs || []).filter((sg) => sg[sg.length - 1].ele < sg[0].ele - 5);
+  if (runs.length < 2 || runs.length === (g.segs || []).length) return null;
+  let km = 0, vert = 0, vmax = 0, longest = 0, tallest = 0;
+  const spans = runs.map((sg, i) => {
+    let d = 0, lo = Infinity, hi = -Infinity;
+    sg.forEach((p, k) => { if (k) d += meters([sg[k - 1].lat, sg[k - 1].lon], [p.lat, p.lon]); lo = Math.min(lo, p.ele); hi = Math.max(hi, p.ele); if (p.v != null && p.v <= 110 && p.v > vmax) vmax = p.v; });
+    km += d; vert += hi - lo; longest = Math.max(longest, d); tallest = Math.max(tallest, hi - lo);
+    return [sg[0].t, sg[sg.length - 1].t, i];
+  });
+  return {spans: spans, stats: {runs: runs.length, km: Math.round(km / 100) / 10, vert: Math.round(vert), vmax: Math.round(vmax * 10) / 10, longest: Math.round(longest), tallest: Math.round(tallest), src: 'slopes'}};
+}
+/* Ime skijališta iz naziva Slopes GPX-a: „17 December 2026 - Val di Fiemme - Obereggen“ ili „A day skiing at X“. */
+function slopesResort(name) {
+  const m = /(?:skiing|riding|day) at (.+)$/i.exec(name || '');
+  if (m) return m[1].trim();
+  const parts = String(name || '').split(' - ').map((x) => x.trim()).filter(Boolean);
+  return parts.length >= 2 && /\d{4}/.test(parts[0]) ? parts[parts.length - 1] : '';
 }
 /* Spust: u prozoru od ~10 s visina pada, brzina realna. Žičare (uspon) i auto (bez pada visine) ispadaju. */
 function descent(pts) {
@@ -427,8 +452,10 @@ async function readGpx(file) {
   if (desc.length < 30) throw new Error('u ovom GPX-u nema spustova');
   let kmAll = 0;
   for (let i = 1; i < g.pts.length; i++) { const a = g.pts[i - 1], c = g.pts[i]; if (c.t - a.t < 120000) kmAll += meters([a.lat, a.lon], [c.lat, c.lon]) / 1000; }
-  const rid = runIds(desc, g.pts);
-  return {file: file.name, g: g, desc: desc, rid: rid, dp: desc.map((p, i) => [p.lat, p.lon, p.t, rid[i]]), kmAll: kmAll, hours: (g.pts[g.pts.length - 1].t - g.pts[0].t) / 3.6e6,
+  const sr = slopesRuns(g);
+  const rid = sr ? desc.map((p) => { const r = sr.spans.find((x) => p.t >= x[0] && p.t <= x[1]); return r ? r[2] : -1; }) : runIds(desc, g.pts);
+  if (sr) for (let i = 0; i < rid.length; i++) if (rid[i] < 0) rid[i] = i ? rid[i - 1] : 0;
+  return {file: file.name, g: g, sr: sr, desc: desc, rid: rid, dp: desc.map((p, i) => [p.lat, p.lon, p.t, rid[i]]), kmAll: kmAll, hours: (g.pts[g.pts.length - 1].t - g.pts[0].t) / 3.6e6,
     date: new Date(g.pts[0].t).toLocaleDateString('en-CA', {timeZone: 'Europe/Rome'})};
 }
 /* Čita sve fajlove, sortira po datumu, izbacuje duple datume i prepoznaje staze; dan u nizu vidi staze prethodnih dana. */
@@ -455,13 +482,13 @@ async function analyzeDays(files, status, keep) {
     const ps = got.map((p) => ({key: p.key, name: p.name, diff: p.diff, runs: p.runs, passes: p.runs.length, novo: isNew(p)}))
       .sort((a, b) => (b.novo - a.novo) || (a.name ? 0 : 1) - (b.name ? 0 : 1) || a.name.localeCompare(b.name));
     got.forEach((p) => batch.push({key: p.key, name: p.name, diff: p.diff}));
-    const m = /(?:skiing|riding|day) at (.+)$/i.exec(it.g.name || '');
     const reg = await regionOf(it.dp).catch(() => null);
-    const resort = reg ? reg.name : m ? m[1].trim() : await osmPlaceName(it.dp).catch(() => '');
-    out.push(Object.assign({date: it.date, slopes: it.g.name, resort: resort, areas: areasOf(it.dp), pistes: ps, pisteErr: pisteErr, kmAll: Math.round(it.kmAll * 10) / 10, hours: Math.round(it.hours * 10) / 10}, dayStats(it.desc, it.rid)));
+    const resort = reg ? reg.name : slopesResort(it.g.name) || await osmPlaceName(it.dp).catch(() => '');
+    out.push(Object.assign({date: it.date, slopes: it.g.name, resort: resort, areas: areasOf(it.dp), pistes: ps, pisteErr: pisteErr, kmAll: Math.round(it.kmAll * 10) / 10, hours: Math.round(it.hours * 10) / 10}, dayStats(it.desc, it.rid), it.sr ? it.sr.stats : {}, it.sr ? {kmAll: it.sr.stats.km} : {}));
   }
   return {days: out, skipped: skipped};
 }
+const speedTxt = (d) => (d.src === 'slopes' ? 'najveća brzina ' + String(d.vmax).replace('.', ',') + ' km/h' : 'najveća brzina oko ' + d.vmax + ' km/h');
 const stripDay = (d) => { const x = Object.assign({}, d); delete x.kmAll; delete x.hours; delete x.pisteErr; delete x.resort; return x; };
 async function saveDays(list, notify) {
   const log = S.log || {v: 1, trip: S.trip.id, days: []}, dates = new Set(list.map((d) => d.date));
@@ -473,7 +500,7 @@ async function saveDays(list, notify) {
   if (S.ist) {
     const res = S.trip.region || 'Dolomiti Superski';
     for (const d of list) {
-      const x = {date: d.date, season: seasonOf(d.date), resort: res, km: d.kmAll, vmax: d.vmax <= 110 ? d.vmax : null, vert: d.vert, hours: d.hours, group: 'drustvo', src: 'dnevnik', ps: packPs(d.pistes)};
+      const x = {date: d.date, season: seasonOf(d.date), resort: res, km: d.kmAll, vmax: d.vmax <= 110 ? Math.round(d.vmax) : null, vert: d.vert, hours: d.hours, group: 'drustvo', src: 'dnevnik', ps: packPs(d.pistes)};
       const i = S.ist.days.findIndex((y) => y.date === d.date);
       if (i < 0) S.ist.days.push(x); else if (S.ist.days[i].src) S.ist.days[i] = Object.assign(x, {group: S.ist.days[i].group, groupManual: S.ist.days[i].groupManual}); else S.ist.days[i].ps = x.ps;
     }
@@ -496,7 +523,7 @@ async function addHistoryDays(files, status) {
   for (const d of r.days) {
     const i = S.ist.days.findIndex((x) => x.date === d.date), old = i >= 0 ? S.ist.days[i] : null;
     if (old && !old.src) { r.skipped.push(day(d.date) + ' već postoji u istoriji (iz Strave)'); continue; }
-    const x = {date: d.date, season: seasonOf(d.date), resort: d.resort || 'Nepoznato skijalište', km: d.kmAll, vmax: d.vmax <= 110 ? d.vmax : null, vert: d.vert, hours: d.hours,
+    const x = {date: d.date, season: seasonOf(d.date), resort: d.resort || 'Nepoznato skijalište', km: d.kmAll, vmax: d.vmax <= 110 ? Math.round(d.vmax) : null, vert: d.vert, hours: d.hours,
       group: old ? old.group : groupNear(S.ist.days, d.date), src: old ? old.src : 'gpx', ps: packPs(d.pistes)};
     if (old && old.groupManual) x.groupManual = true;
     if (old) { S.ist.days[i] = x; replaced.push(d); } else { S.ist.days.push(x); added.push(d); }
@@ -560,8 +587,8 @@ async function moveToHistory() {
   const out = outsideTrip(S.log && S.log.days), have = new Set((S.ist.days || []).map((d) => d.date));
   for (const d of out) {
     if (!have.has(d.date)) {
-      const m = /(?:skiing|riding|day) at (.+)$/i.exec(d.slopes || ''), resort = m ? m[1].trim() : (d.areas && d.areas.length ? 'Dolomiti Superski' : 'Nepoznato skijalište');
-      S.ist.days.push({date: d.date, season: seasonOf(d.date), resort: resort, km: d.km, vmax: d.vmax <= 110 ? d.vmax : null, vert: d.vert, hours: null, group: groupNear(S.ist.days, d.date), src: 'gpx', ps: packPs(d.pistes)});
+      const resort = slopesResort(d.slopes) || (d.areas && d.areas.length ? 'Dolomiti Superski' : 'Nepoznato skijalište');
+      S.ist.days.push({date: d.date, season: seasonOf(d.date), resort: resort, km: d.km, vmax: d.vmax <= 110 ? Math.round(d.vmax) : null, vert: d.vert, hours: null, group: groupNear(S.ist.days, d.date), src: 'gpx', ps: packPs(d.pistes)});
     }
   }
   S.ist.days.sort((a, b) => (a.date < b.date ? -1 : 1)); rebuildAgg(S.ist);
@@ -731,7 +758,7 @@ function renderLog(open, admin) {
     return h('article', {class: 'card logday'},
       h('div', {class: 'log-head'}, h('h3', null, dayLabel(d.date)), h('span', {class: 'na'}, d.areas.map(areaLabel).join(', '))),
       h('div', {class: 'stats'}, stat('Staze', String(gn.length)), stat('Nove', String(nw.length)), stat('Spust', nf(d.km) + ' km'), stat('Visinska razlika', nf(d.vert) + ' m')),
-      h('p', {class: 'small na'}, pl(d.runs, 'spust', 'spusta', 'spustova') + ', najveća brzina oko ' + d.vmax + ' km/h'),
+      h('p', {class: 'small na'}, pl(d.runs, 'spust', 'spusta', 'spustova') + ', ' + speedTxt(d) + (d.longest ? ', najduži spust ' + nf(Math.round(d.longest / 100) / 10) + ' km' : '')),
       nw.length ? h('div', null, h('h4', null, 'Nove staze'), pisteList(nw, true, {resort: S.trip.region})) : h('p', {class: 'note'}, 'Tog dana nijedna nova staza.'),
       h('details', {class: 'sec-det'}, h('summary', null, 'Sve staze tog dana (' + gp.length + ')'), pisteList(gp, true, {resort: S.trip.region})),
       admin ? h('div', {class: 'j-tools'}, h('button', {type: 'button', class: 'btn ghost small', onclick: () => removeDay(d.date)}, 'Obriši iz dnevnika')) : null);
@@ -949,7 +976,7 @@ function openDayPreview(list) {
     const gp = groupPistes(d.pistes), nw = gp.filter((p) => p.novo && p.name), gn = gp.filter((p) => p.name);
     return h('div', {class: one ? '' : 'prev-day'}, ...kids([
       one ? null : h('h4', null, dayLabel(d.date)),
-      h('p', null, (d.areas.map(areaLabel).join(', ') || d.resort || 'Skijalište nije prepoznato') + '. ' + pl(gn.length, 'staza', 'staze', 'staza') + ' sa imenom, od toga ' + pl(nw.length, 'nova', 'nove', 'novih') + '. ' + nf(d.km) + ' km spusta, ' + nf(d.vert) + ' m visinske razlike, ' + pl(d.runs, 'spust', 'spusta', 'spustova') + ', najveća brzina oko ' + d.vmax + ' km/h.'),
+      h('p', null, (d.areas.map(areaLabel).join(', ') || d.resort || 'Skijalište nije prepoznato') + '. ' + pl(gn.length, 'staza', 'staze', 'staza') + ' sa imenom, od toga ' + pl(nw.length, 'nova', 'nove', 'novih') + '. ' + nf(d.km) + ' km spusta, ' + nf(d.vert) + ' m visinske razlike, ' + pl(d.runs, 'spust', 'spusta', 'spustova') + ', ' + speedTxt(d) + '.'),
       replaced.has(d.date) ? h('p', {class: 'small na'}, 'Ovaj dan već postoji u dnevniku i biće zamenjen.') : null,
       d.pisteErr ? h('p', {class: 'small na'}, 'Staze nisu prepoznate: ' + d.pisteErr + '.') : null,
       nw.length ? pisteList(nw, true) : null,
