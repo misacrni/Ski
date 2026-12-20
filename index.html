@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="app.css?v=20261220e">
+<link rel="stylesheet" href="app.css?v=20261220f">
 </head>
 <body>
 <div class="login" id="login" hidden>
@@ -44,34 +44,25 @@
 </header>
 
 <main class="wrap" id="app">
-  <section id="danas" class="sec">
-    <div class="days" id="days" role="group" aria-label="Dani"></div>
-    <div class="card hero" id="hero"></div>
+  <section id="plan" class="sec">
+    <div class="plan-strip" id="plan-strip" role="group" aria-label="Plan po danima"></div>
+    <div id="plan-day"></div>
   </section>
 
   <section id="skijalista" class="sec">
-    <h2>Skijališta · <span id="cards-day">—</span></h2>
-    <div class="cards" id="cards"></div>
-    <details class="details" id="how"><summary>Kako se računa ocena</summary><div id="formula"></div></details>
-  </section>
-
-  <section id="prognoza" class="sec">
-    <h2>Prognoza</h2>
-    <div class="card"><div class="mwrap"><div class="matrix" id="matrix"></div></div></div>
+    <h2>Skijališta <span class="h2-sub" id="cards-day"></span></h2>
+    <div class="kocke" id="cards"></div>
   </section>
 
   <section id="mapa" class="sec">
     <h2>Mapa</h2>
     <div id="map-piste" class="map-piste" role="status" hidden></div>
     <div class="card map-card"><div id="map" class="map" aria-label="Mapa skijališta"></div></div>
-    <div class="legend"><span><i class="sw hi"></i>70+</span><span><i class="sw mid"></i>50–69</span><span><i class="sw lo"></i>ispod 50</span><span>🏠 smeštaj</span></div>
   </section>
 
   <section id="putovanja" class="sec">
-    <div class="card">
-      <div class="trips-head"><h2>Putovanja</h2><span class="grow"></span><button type="button" class="btn small" id="trip-new" hidden>Novi put</button></div>
-      <ul class="trips" id="trips"></ul>
-    </div>
+    <div class="trips-head"><h2>Putovanja</h2><span class="grow"></span><button type="button" class="btn small" id="trip-new" hidden>Novi put</button></div>
+    <ul class="trips card" id="trips"></ul>
   </section>
 
   <section id="dnevnik" class="sec" hidden>
@@ -88,26 +79,21 @@
     </div>
   </section>
 
-  <section id="obavestenja" class="sec" hidden>
-    <div class="card notify">
-      <h2>Obaveštenja na telefon</h2>
-      <p class="note">Tokom dana skijanja, ujutru i u podne, stiže stanje žičara i predlog.</p>
-      <ol class="steps">
-        <li>Instaliraj ntfy: <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">App Store</a> ili <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Google Play</a>.</li>
-        <li>Tapni <b>+</b> i upiši temu <code id="ntfy-topic"></code> <button type="button" class="btn ghost small" id="ntfy-copy">Kopiraj</button></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="izvori" class="sec">
-    <div class="card">
+  <section id="vise" class="sec">
+    <details class="card more">
+      <summary><h2>Podešavanja i izvori</h2></summary>
+      <div id="obavestenja" hidden>
+        <h3>Obaveštenja na telefon</h3>
+        <p class="note">Plan dana i stanje žičara stižu preko aplikacije ntfy.</p>
+        <ol class="steps">
+          <li>Instaliraj ntfy: <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">App Store</a> ili <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Google Play</a>.</li>
+          <li>Tapni <b>+</b> i upiši temu <code id="ntfy-topic"></code> <button type="button" class="btn ghost small" id="ntfy-copy">Kopiraj</button></li>
+        </ol>
+      </div>
+      <h3>Kako se računa ocena</h3>
+      <div id="formula"></div>
       <h3>Izvori</h3>
       <ul class="list" id="sources"></ul>
-    </div>
-  </section>
-
-  <section id="organizator" class="sec">
-    <div class="card">
       <h3>Organizator</h3>
       <p class="note" id="admin-state"></p>
       <button type="button" class="btn ghost small" id="admin-open">Prijavi se kao organizator</button>
@@ -118,16 +104,16 @@
         <div class="row"><input class="txt" id="lock-pw" type="text" autocomplete="off" spellcheck="false" placeholder="bar 8 znakova"><button type="button" class="btn small" id="lock-set">Postavi lozinku</button></div>
       </div>
       <p><button type="button" class="btn ghost small" id="lock-out" hidden>Zaključaj na ovom uređaju</button></p>
-    </div>
+    </details>
   </section>
 </main>
 
 <nav class="tabbar" aria-label="Navigacija">
-  <a href="#danas" data-tab="danas"><span>🏔️</span>Danas</a>
+  <a href="#plan" data-tab="plan"><span>📅</span>Plan</a>
   <a href="#skijalista" data-tab="skijalista"><span>⛷️</span>Skijališta</a>
-  <a href="#prognoza" data-tab="prognoza"><span>🌤️</span>Prognoza</a>
   <a href="#mapa" data-tab="mapa"><span>🗺️</span>Mapa</a>
   <a href="#putovanja" data-tab="putovanja"><span>🧳</span>Putovanja</a>
+  <a href="#moja-istorija" data-tab="moja-istorija"><span>📈</span>Istorija</a>
 </nav>
 
 <dialog class="sheet" id="trip-dialog" aria-labelledby="trip-title-d">
@@ -161,6 +147,7 @@
         <label class="opt" for="t-p-dru"><input type="radio" name="t-profil" id="t-p-dru" value="drustvo"><span>Društvo</span></label>
       </div>
     </fieldset>
+    <label class="check"><input type="checkbox" id="t-deljen"> Plan posebno za pre podne i posle podne</label>
     <label class="fld" for="t-skola">Ski škola <span class="na">(nije obavezno)</span></label>
     <input class="txt" id="t-skola" type="text" maxlength="120" placeholder="npr. deca 10–15.1, 9:00–13:30">
     <div class="grid3f">
@@ -172,6 +159,24 @@
       <span class="grow"></span>
       <button type="button" class="btn ghost" id="trip-cancel">Otkaži</button>
       <button type="submit" class="btn" id="trip-save">Sačuvaj put</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="sheet" id="plan-dialog" aria-labelledby="plan-title-d">
+  <form id="plan-form" method="dialog">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="plan-title-d">Plan</h2>
+    <fieldset><legend id="plan-l1">Gde se skija</legend><div class="opts plan-opts" id="plan-am"></div>
+      <div class="pick"><input class="txt" id="plan-other" type="text" autocomplete="off" spellcheck="false" placeholder="Drugo skijalište, npr. Bormio"><div class="pick-list" id="plan-other-list" hidden></div></div></fieldset>
+    <fieldset id="plan-pm-box" hidden><legend>Posle podne</legend><div class="opts plan-opts" id="plan-pm"></div></fieldset>
+    <label class="fld" for="plan-note">Napomena <span class="na">(nije obavezno)</span></label>
+    <input class="txt" id="plan-note" type="text" maxlength="200" placeholder="npr. polazak u 8:30, ručak na Carosellu">
+    <label class="check"><input type="checkbox" id="plan-notify" checked> Pošalji obaveštenje ekipi (ntfy)</label>
+    <div class="sheet-actions">
+      <button type="button" class="btn ghost" id="plan-del" hidden>Obriši plan</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="plan-cancel">Otkaži</button>
+      <button type="submit" class="btn" id="plan-save">Objavi plan</button>
     </div>
   </form>
 </dialog>
@@ -206,7 +211,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="crypto.js?v=20261218b"></script>
-<script src="journal.js?v=20261220e"></script>
-<script src="app.js?v=20261220d"></script>
+<script src="journal.js?v=20261220f"></script>
+<script src="app.js?v=20261220f"></script>
 </body>
 </html>

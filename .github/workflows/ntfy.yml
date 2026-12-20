@@ -1,5 +1,5 @@
 # Šalje ntfy obaveštenje ekipi kad Claude-ovo osvežavanje upiše novu poruku u trips/<putovanje>/data/notify.json.
-# Tema je u trips/<putovanje>/trip.json (polje "ntfy"). Ručno pokretanje šalje poslednju poruku aktivnog putovanja ponovo.
+# Tema je u trips/<putovanje>/putovanje.json (polje "ntfy"). Ručno pokretanje šalje poslednju poruku aktivnog putovanja ponovo.
 name: ntfy obaveštenje
 
 on:

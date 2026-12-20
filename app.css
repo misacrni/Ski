@@ -463,3 +463,58 @@ button.piste:disabled{opacity:.6;cursor:progress}
 .pick-it:hover,.pick-it:focus-visible{background:var(--soft)}
 .pick-it small{color:var(--muted)}
 .ridden{margin-top:6px}.ridden>summary{cursor:pointer;font-weight:600;color:var(--glacier)}
+
+/* ===== verzija 3: plan dana kao srž ===== */
+.h2-sub{font:500 16px var(--text);color:var(--muted)}
+.plan-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(78px,1fr);gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px}
+.plan-strip::-webkit-scrollbar{display:none}
+.pt{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:112px;padding:8px 4px;border:1px solid var(--line);border-radius:var(--r-sm);background:color-mix(in srgb,var(--panel) 78%,transparent);font:inherit;color:inherit;cursor:pointer;text-align:center}
+.pt.on{border:2px solid var(--ink);padding:7px 3px;background:var(--panel)}
+.pt.past{opacity:.72}
+.pt-d{display:flex;flex-direction:column;line-height:1.1}
+.pt-d b{font:600 15px var(--display)}
+.pt-d small{font-size:12px;color:var(--muted)}
+.pt-w{font-size:22px;line-height:1.2}
+.pt-w small{display:block;font:600 12px var(--text);color:var(--muted)}
+.pt-a{font-size:12.5px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.pt.sug .pt-a{font-weight:500;font-style:italic;color:var(--muted)}
+.pt-s{font-size:10.5px;letter-spacing:.02em;color:var(--muted)}
+.pt.set .pt-s{color:var(--good);font-weight:600}
+.pt.add{border-style:dashed;justify-content:center;color:var(--muted);background:transparent}
+.pt-plus{font:600 26px var(--display);line-height:1}
+.pd-head{display:flex;align-items:center;gap:10px;margin:14px 0 8px}
+.pd-head h2{margin:0;flex:1}
+.pd-skola,.pd-empty{font-size:14px;color:var(--muted);margin:0 0 8px}
+.pd-note{margin:8px 2px 0;padding:8px 12px;border-left:3px solid var(--glacier);background:var(--soft);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:14.5px}
+.card.big,.kocka{position:relative;overflow:hidden;display:grid;gap:6px;min-width:0}
+.card.big+.card.big{margin-top:10px}
+.wx-bg{position:absolute;right:-6px;top:-14px;font-size:104px;line-height:1;opacity:.16;pointer-events:none;user-select:none}
+.big-top,.k-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.big-lab{font:600 13px var(--text);color:var(--muted)}
+.big-name{position:relative;font:700 26px/1.1 var(--display);overflow-wrap:anywhere}
+.wx-line{position:relative;display:flex;flex-wrap:wrap;gap:2px 8px;font-size:14.5px}
+.wx-line b{font-weight:700}
+.wx-line span{color:var(--muted)}
+.snow-line{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px}
+.snow-line small{color:var(--muted);font-size:12px}
+.snow-line .lifts{display:flex;align-items:center;gap:6px}
+.snow-line .lbar{width:70px;margin-top:0}
+.kocke{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:700px){.kocke{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kocka{padding:14px 14px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel)}
+.kocka.planned{border:2px solid var(--good);padding:13px 13px 9px}
+.k-name{font:700 19px/1.15 var(--display);overflow-wrap:anywhere}
+.k-name .tag{margin-left:6px;vertical-align:middle}
+.k-more>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--glacier);padding:4px 0;list-style:none}
+.k-more>summary::-webkit-details-marker{display:none}
+.k-more[open]>summary{margin-bottom:6px}
+.k-more .fc-row{margin-bottom:6px}
+.popt{align-items:flex-start}
+.popt small{color:var(--muted)}
+.plan-opts{display:grid;gap:6px}
+details.more>summary{cursor:pointer;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary h2{display:inline;margin:0}
+details.more>summary::after{content:" ▸";color:var(--muted)}
+details.more[open]>summary::after{content:" ▾"}
+#putovanja .trips{padding:4px 14px}

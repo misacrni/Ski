@@ -1,49 +1,35 @@
 {
- "updated_at": "2026-12-16T06:07:24.590Z",
- "days": {
+ "verzija": 2,
+ "azurirano": "2026-12-16T06:07:24.590Z",
+ "dani": {
   "2026-12-13": {
-   "ids": [
-    "valgardena"
-   ],
-   "sectors": [
-    "Seceda – Col Raiser"
-   ],
-   "note": "Sellaronda zelenim smerom (preko Burza) do Secede"
+   "id": "fca6e2a27977f0cdca3016e8e9c4a9a643d53f2b",
+   "naziv": "Val Gardena",
+   "napomena": "Sellaronda zelenim smerom (preko Burza) do Secede. Seceda – Col Raiser."
   },
   "2026-12-14": {
-   "ids": [
-    "altabadia"
-   ],
-   "sectors": [
-    "Gran Risa (La Villa)",
-    "Armentarola (spust sa Lagazuoija)"
-   ],
-   "note": ""
+   "id": "04d84a3789b94eba19ce3c951fece8117d931c03",
+   "naziv": "Alta Badia",
+   "napomena": "Gran Risa (La Villa) i Armentarola (spust sa Lagazuoija)."
   },
   "2026-12-15": {
-   "ids": [
-    "valdifassa",
-    "carezza"
-   ],
-   "sectors": [],
-   "note": "Da probamo da stignemo do carezza"
+   "id": "9b2093b6f51e5451ed93006189f00a937cefc2c6",
+   "naziv": "Val di Fassa",
+   "popodne": {
+    "id": "4962137f680dfe1ca23f2daecde5b1de8883f32e",
+    "naziv": "Carezza"
+   },
+   "napomena": "Da probamo da stignemo do Carezze."
   },
   "2026-12-16": {
-   "ids": [
-    "arabba"
-   ],
-   "sectors": [
-    "Burz – Campolongo",
-    "Padon – Marmolada"
-   ],
-   "note": "Valjda radi"
+   "id": "ab7961704073ef3c88692eee6638c6622112defc",
+   "naziv": "Arabba",
+   "napomena": "Burz – Campolongo i Padon – Marmolada. Valjda radi."
   },
   "2026-12-17": {
-   "ids": [
-    "obereggen"
-   ],
-   "sectors": [],
-   "note": ", pa kući"
+   "id": "748fee00e468b5d11016d8f9dab6e2e214ea78f5",
+   "naziv": "Obereggen (Latemar)",
+   "napomena": "Pa kući."
   }
  }
 }

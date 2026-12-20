@@ -129,10 +129,11 @@ def lifts_for(ids):
         if geo.get('type') == 'MultiLineString': c = c[0] if c else []
         if len(c) < 2: continue
         a0, a1 = c[0], c[-1]
-        if len(a0) > 2 and len(a1) > 2 and a1[2] < a0[2]: a0 = a1
+        if len(a0) > 2 and len(a1) > 2 and a1[2] < a0[2]: a0, a1 = a1, a0
         for i in hit:
             out[i].append({'n': lp.get('name') or '', 't': lp.get('liftType') or '', 'lat': round(a0[1], 5), 'lon': round(a0[0], 5),
-                           'z': round(a0[2]) if len(a0) > 2 else None})
+                           'z': round(a0[2]) if len(a0) > 2 else None,
+                           'top': [round(a1[1], 5), round(a1[0], 5), round(a1[2]) if len(a1) > 2 else None]})
     return out
 
 def ruta(a, pts, sl, so, maxmin):
@@ -174,7 +175,7 @@ def ruta(a, pts, sl, so, maxmin):
 
 for pf in sorted(glob.glob('trips/*/putovanje.json')):
     T = json.load(open(pf)); tdir = os.path.dirname(pf)
-    if (T.get('do') or '9999') < TODAY:
+    if (T.get('do') or '9999') < TODAY and os.path.exists(tdir + '/data/kandidati.json'):
         print(pf, ': put je prošao, preskačem'); continue
     cpath = tdir + '/data/rute-kes.json'
     try: CACHE = json.load(open(cpath))
@@ -216,8 +217,15 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
         izabrana.append({**row, 'vals': vals, 'bodovi': bod_t, 'ocena_staticka': o_s, 'ocena_putovanja': o_t,
                          'popunjeno': pop, 'opis': oznaka(o_t)})
     # Skijalište koje je organizator izabrao u obrascu uvek je među prikazanima, i kad ne ispunjava uslove.
-    home_id = (T.get('skijaliste') or {}).get('id')
-    if home_id:
+    obav = ([(T.get('skijaliste') or {}).get('id')] if (T.get('skijaliste') or {}).get('id') else []) + list(T.get('obavezna') or [])
+    try:  # skijališta iz plana dana (i dodatnih dana) su uvek u putovanju
+        PL = json.load(open(tdir + '/data/plan.json'))
+        for e in (PL.get('dani') or {}).values():
+            for i in (e.get('id'), (e.get('popodne') or {}).get('id')):
+                if i and i not in obav: obav.append(i)
+    except Exception: pass
+    obav = list(dict.fromkeys(obav))
+    for home_id in obav:
         izabrana = [x for x in izabrana if x['id'] != home_id]
         odbacena = [x for x in odbacena if x['id'] != home_id]
         a = next((x for x in areas if x['id'] == home_id), None)
@@ -234,12 +242,23 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
             izabrana.append({**row, 'vals': vals, 'bodovi': bod_t, 'ocena_staticka': o_s, 'ocena_putovanja': o_t, 'popunjeno': pop, 'opis': oznaka(o_t), 'glavno': True})
     os.makedirs(tdir + '/data', exist_ok=True)
     json.dump(novi, open(cpath, 'w'), separators=(',', ':'))
+    inb = lambda x, b: b and b[0] <= x['lat'] <= b[2] and b[1] <= x['lon'] <= b[3]
+    krov = [x for x in izabrana if not x.get('glavno') and sum(1 for y in izabrana if y is not x and inb(y, x.get('bbox'))) >= 3]
+    for x in krov: odbacena.append({**x, 'razlog': 'krovno skijalište, prikazani su njegovi delovi'})
+    izabrana = [x for x in izabrana if x not in krov]
+    izabrana.sort(key=lambda x: -x['km'])
+    deca = []
+    for i, x in enumerate(izabrana):
+        if x.get('glavno'): continue
+        veci = next((y for y in izabrana[:i] if y not in deca and inb(x, y.get('bbox'))), None)
+        if veci: deca.append(x); odbacena.append({**x, 'razlog': 'deo skijališta ' + veci['name']})
+    izabrana = [x for x in izabrana if x not in deca]
     izabrana.sort(key=lambda x: (not x.get('glavno'), -x['ocena_putovanja']))
     maxn = int(T.get('max_skijalista', 5))
     sm = [a for a in areas if a.get('skimap')]
     top, ostala, sid_of = [], [], {}
     for x in izabrana:
-        if len(top) >= maxn:
+        if len(top) >= maxn and not x.get('glavno'):
             ostala.append({**x, 'razlog': f'nije među {maxn} najbolje ocenjenih'}); continue
         sid = x.get('skimap')
         if not sid:
@@ -249,7 +268,7 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
                 sid = near['skimap']; x['skimap_iz'] = near['name']
         sid_of[x['id']] = sid
         x['mape'] = mape(sid)
-        if not x['mape']:
+        if not x['mape'] and not x.get('glavno'):
             ostala.append({**x, 'razlog': 'nema mape staza na skimap.org'}); continue
         top.append(x)
     odbacena = ostala + odbacena
@@ -263,12 +282,18 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
         if x['zicare']:
             u = min(x['zicare'], key=lambda q: haversine(q['lat'], q['lon'], x['ulaz_lat'], x['ulaz_lon']))
             x['ulaz'] = u
+            zz = [q for q in x['zicare'] if q['z'] is not None]
+            if zz:
+                lo = min(zz, key=lambda q: q['z']); x['dno'] = {'lat': lo['lat'], 'lon': lo['lon'], 'z': lo['z']}
+                tops = [q['top'] for q in zz if q['top'][2] is not None]
+                if tops: hi = max(tops, key=lambda t: t[2]); x['vrh'] = {'lat': hi[0], 'lon': hi[1], 'z': hi[2]}
+            for q in x['zicare']: q.pop('top', None)
     izabrana = sorted(top, key=lambda x: -x['ocena_putovanja'])
     odbacena.sort(key=lambda x: -x['km'])
     print('izabrano:', [(x['name'], x['voznja_min'], x['ocena_putovanja'], len(x.get('zicare', [])), x['mape']) for x in izabrana])
     keep = ['id', 'name', 'prikaz', 'country', 'lat', 'lon', 'bbox', 'ulaz_lat', 'ulaz_lon', 'ulaz', 'km', 'rb', 'vmin', 'vmax', 'spust', 'suma',
             'voznja_min', 'voznja_km', 'napomena', 'ocena_staticka', 'ocena_putovanja', 'opis', 'bodovi', 'vals', 'popunjeno', 'web',
-            'mape', 'skimap_iz', 'zicare', 'glavno']
+            'mape', 'skimap_iz', 'zicare', 'glavno', 'dno', 'vrh']
     json.dump({'putovanje': T.get('naziv'), 'profil': prof, 'dana': dana, 'max': maxn, 'kriterijumi': K['verzija'],
                'katalog': cat['date'], 'napravljeno': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                'izabrana': [{k: x.get(k) for k in keep} for x in izabrana],

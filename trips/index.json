@@ -2,10 +2,11 @@
  {
   "id": "2026-12-dolomiti",
   "name": "Dolomiti 2026",
-  "region": "Dolomiti Superski",
+  "region": "Arabba",
   "from": "2026-12-13",
   "to": "2026-12-17",
-  "active": false
+  "active": false,
+  "v": 2
  },
  {
   "id": "2027-01-livigno",

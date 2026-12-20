@@ -1,0 +1,28 @@
+{
+ "verzija": 2,
+ "naziv": "Dolomiti 2026",
+ "smestaj": {
+  "naziv": "Arabba",
+  "lat": 46.5,
+  "lon": 11.88
+ },
+ "dolazak": "2026-12-12",
+ "odlazak": "2026-12-17",
+ "od": "2026-12-13",
+ "do": "2026-12-17",
+ "profil": "drustvo",
+ "voznja_max_min": 90,
+ "min_km": 25,
+ "krug_km": 130,
+ "max_skijalista": 8,
+ "deljen_dan": true,
+ "ntfy": "ski-dolomiti-2frr5g4w",
+ "obavezna": [
+  "fca6e2a27977f0cdca3016e8e9c4a9a643d53f2b",
+  "04d84a3789b94eba19ce3c951fece8117d931c03",
+  "9b2093b6f51e5451ed93006189f00a937cefc2c6",
+  "4962137f680dfe1ca23f2daecde5b1de8883f32e",
+  "ab7961704073ef3c88692eee6638c6622112defc",
+  "748fee00e468b5d11016d8f9dab6e2e214ea78f5"
+ ]
+}

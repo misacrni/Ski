@@ -45,7 +45,7 @@ const refreshFrom = () => null; /* prognoza se osvežava od upisa puta do kraja 
 /* ---------- skijališta ---------- */
 const areas = () => ((S.k && S.k.izabrana) || []);
 const areaById = (id) => areas().find((a) => a.id === id) || null;
-const areaName = (id) => { const a = areaById(id); return a ? (a.prikaz || a.name) : id; };
+const areaName = (id) => { const a = areaById(id); return a ? (a.prikaz || a.name) : (typeof OLD_AREA !== 'undefined' && OLD_AREA[id]) || id; };
 const shortName = (n) => String(n).split(' (')[0].split(' / ')[0];
 const scoreCls = (s) => (s == null ? 'na' : s >= 70 ? 'hi' : s >= 50 ? 'mid' : 'lo');
 function meters2(a, b) { const la = (a.lat + b.lat) / 2 * Math.PI / 180; return Math.hypot((a.lat - b.lat) * 111195, (a.lon - b.lon) * 111195 * Math.cos(la)); }
@@ -128,146 +128,152 @@ function ranked(d) {
 }
 const shown = (v) => (v.ds ? v.ds.score : v.a.ocena_putovanja);
 
-/* ---------- dani ---------- */
-function dates() {
-  if (!S.P) return [];
-  const t = today(), trip = range(S.P.od, S.P.do);
-  const fc = [...new Set(((S.w && S.w.dani) || []).map((x) => x.date))].filter((d) => d >= addDays(t, -1) && d <= S.P.do);
-  return [...new Set(fc.concat(trip))].sort();
+/* ---------- plan po danima (srž aplikacije) ---------- */
+const OLD_AREA = {arabba: 'Arabba / Marmolada', valdifassa: 'Val di Fassa', altabadia: 'Alta Badia', valgardena: 'Val Gardena', cortina: "Cortina d'Ampezzo", civetta: 'Civetta', carezza: 'Carezza', obereggen: 'Obereggen (Latemar)', plose: 'Plose', kronplatz: 'Kronplatz', sanpellegrino: 'San Pellegrino / Falcade'};
+const extraDay = (d) => S.P && (d < S.P.od || d > S.P.do);
+const skiDays = () => (S.P ? [...new Set(range(S.P.od, S.P.do).concat(Object.keys((S.plan && S.plan.verzija === 2 && S.plan.dani) || {})))].sort() : []);
+const planOf = (d) => (S.plan && S.plan.verzija === 2 && S.plan.dani && S.plan.dani[d]) || null;
+function planAreas(p) {
+  if (!p || !p.id) return [];
+  const one = (x, label) => ({a: areaById(x.id), naziv: x.naziv || shortName(areaName(x.id)), label: label});
+  if (p.popodne && p.popodne.id && p.popodne.id !== p.id) return [one(p, 'Pre podne'), one(p.popodne, 'Posle podne')];
+  return [one(p, S.P.deljen_dan ? 'Ceo dan' : '')];
 }
 function sel() {
-  const ds = dates(); if (!ds.length) return null;
+  const ds = skiDays(); if (!ds.length) return null;
   if (S.sel && ds.includes(S.sel)) return S.sel;
-  const t = today(), wd = ds.filter((d) => wRow(areas()[0] && areas()[0].id, d));
-  if (ds.includes(t) && t >= S.P.od) return t;
-  const firstTrip = ds.find((d) => d >= t && d >= S.P.od);
-  if (firstTrip && wd.includes(firstTrip)) return firstTrip;
-  return wd.find((d) => d >= t) || firstTrip || ds[0];
+  const t = today();
+  return ds.includes(t) ? t : ds[0];
 }
-function select(d) { S.sel = d; renderDays(); renderHero(); renderCards(); renderMatrix(); updateMap(); }
+function select(d) { S.sel = d; renderStrip(); renderPlanDay(); renderCards(); updateMap(); }
+const dates = skiDays;
 
 /* ---------- prikaz ---------- */
 function renderHeader() {
-  const P = S.P;
-  $('#trip-kicker').textContent = (P.smestaj && P.smestaj.naziv ? P.smestaj.naziv + ' · ' : '') + (P.profil === 'porodica' ? 'porodica' : 'društvo') + (P.skola ? ' · ski škola' : '');
-  $('#trip-title').textContent = P.naziv + ', ' + day(P.od) + '–' + day(P.do).split(' ')[1];
-  const parts = [];
-  if (S.w && S.w.izdato) parts.push('Prognoza od ' + when(S.w.izdato));
-  if (S.st && S.st.azurirano) parts.push('stanje od ' + when(S.st.azurirano));
-  if (!parts.length && S.k && S.k.napravljeno) parts.push('Skijališta izračunata ' + when(S.k.napravljeno));
-  $('#updated').textContent = parts.join(', ') || '—';
-  const rf = refreshFrom(), t = today();
+  const P = S.P, t = today();
+  $('#trip-kicker').textContent = (P.smestaj && P.smestaj.naziv ? P.smestaj.naziv + ' · ' : '') + (P.profil === 'porodica' ? 'porodica' : 'društvo');
+  $('#trip-title').textContent = P.naziv;
+  const parts = [day(P.od) + '–' + day(P.do)];
+  if (S.w && S.w.izdato && t <= P.do) parts.push('prognoza ' + when(S.w.izdato));
+  if (S.st && S.st.azurirano && t <= P.do) parts.push('stanje ' + when(S.st.azurirano));
+  $('#updated').textContent = parts.join(' · ');
   let line = '';
-  if (S.st && S.st.naslov && S.st.za >= addDays(t, -1)) line = S.st.naslov;
+  const pt = planOf(t), ps = planOf(addDays(t, 1));
+  if (S.st && S.st.naslov && S.st.za >= addDays(t, -1) && t <= P.do) line = S.st.naslov;
   else if (!S.k) line = 'Skijališta se računaju. Proveri ponovo za nekoliko minuta.';
-  else if (rf && t < rf) line = 'Prognoza stiže od ' + day(rf) + ', a stanje žičara tokom dana skijanja. Do tada su skijališta poređana po oceni za putovanje.';
-  else if (t < S.P.od) { const n = Math.round((Date.parse(S.P.od) - Date.parse(t)) / 864e5); line = 'Do skijanja ' + pl(n, 'dan', 'dana', 'dana') + '. Prognoza je za narednih 7 dana, a stanje snega i žičara stiže tokom skijanja.'; }
-  else if (t > S.P.do) line = 'Put je završen.';
-  if (isAdmin() && S.dk && !(S.trip.base && S.trip.base.lat != null)) line = (line ? line + ' ' : '') + 'Upiši koordinate smeštaja (Putovanja, Izmeni), da se računa najbliža žičara smeštaju.';
+  else if (pt) line = 'Danas: ' + planAreas(pt).map((x) => (x.label && x.label !== 'Ceo dan' ? x.label.toLowerCase() + ' ' : '') + x.naziv).join(', ') + '.';
+  else if (ps) line = 'Sutra: ' + planAreas(ps).map((x) => (x.label && x.label !== 'Ceo dan' ? x.label.toLowerCase() + ' ' : '') + x.naziv).join(', ') + '.';
+  else if (t < P.od) { const n = Math.round((Date.parse(P.od) - Date.parse(t)) / 864e5); line = 'Do skijanja ' + pl(n, 'dan', 'dana', 'dana') + '.'; }
+  else if (t > P.do) line = 'Put je završen.';
+  if (isAdmin() && S.dk && !(S.trip.base && S.trip.base.lat != null) && t <= P.do) line = (line ? line + ' ' : '') + 'Upiši koordinate smeštaja (Putovanja, Izmeni).';
   $('#headline').textContent = line;
   $('#stale').textContent = '';
   const ts = $('#trip-select');
-  if (S.trips.length > 1) {
-    ts.hidden = false;
-    ts.replaceChildren(...S.trips.slice().sort((a, b) => (a.from < b.from ? 1 : -1)).map((x) => { const o = new Option(x.name, x.id); o.selected = x.id === S.trip.id; return o; }));
-    ts.onchange = () => { const x = S.trips.find((y) => y.id === ts.value); location.href = x && x.v === 2 ? '?trip=' + encodeURIComponent(x.id) : 'arhiva/' + encodeURIComponent(ts.value) + '/'; };
-  }
+  ts.hidden = S.trips.length < 2;
+  ts.replaceChildren(...S.trips.slice().sort((x, y) => (x.from < y.from ? 1 : -1)).map((x) => { const o = new Option(x.name, x.id); o.selected = x.id === S.trip.id; return o; }));
+  ts.onchange = () => { location.href = '?trip=' + encodeURIComponent(ts.value); };
   document.title = 'Ski plan – ' + P.naziv;
 }
 
-function renderDays() {
-  const cur = sel(), first = areas()[0];
-  let prev = null;
-  $('#days').replaceChildren(...dates().flatMap((d) => {
-    const gap = prev && d !== addDays(prev, 1); prev = d;
-    return (gap ? [h('span', {class: 'chip-gap', 'aria-hidden': 'true'}, '…')] : []).concat([dayChip(d, cur, first)]);
-  }));
-}
-function dayChip(d, cur, first) {
-  {
-    const w = first ? wRow(first.id, d) : null, p = day(d).split(' '), trip = d >= S.P.od && d <= S.P.do;
-    return h('button', {type: 'button', class: 'chip' + (d === cur ? ' on' : '') + (d < today() ? ' past' : '') + (trip ? ' trip' : ''), 'aria-pressed': d === cur ? 'true' : 'false', onclick: () => select(d)},
-      h('b', null, rel(d) || p[0]), h('i', null, w ? WMO(w.code) : ''), h('small', null, p[1]));
-  }
+/* Niz dana: plan (ili predlog) sa vremenom, kao kućice prognoze. */
+function renderStrip() {
+  const cur = sel(), ds = skiDays(), admin = isAdmin();
+  const add = (d, txt) => h('button', {type: 'button', class: 'pt add', onclick: () => openPlan(d), title: 'Dodaj dan skijanja ' + day(d)}, h('span', {class: 'pt-plus'}, '+'), h('span', {class: 'pt-a'}, txt), h('small', null, day(d)));
+  $('#plan-strip').replaceChildren(...(admin && ds.length ? [add(addDays(ds[0], -1), 'dan pre')] : []), ...ds.map((d) => {
+    const pa = planAreas(planOf(d)), best = S.k ? ranked(d)[0] : null;
+    const a0 = pa.length ? pa[0].a : best && best.a, w = a0 ? wRow(a0.id, d) : null, pp = day(d).split(' ');
+    const name = pa.length ? pa.map((x) => shortName(x.naziv)).join(' / ') : best ? shortName(best.a.prikaz) : '—';
+    return h('button', {type: 'button', class: 'pt' + (d === cur ? ' on' : '') + (d < today() ? ' past' : '') + (pa.length ? ' set' : ' sug'), 'aria-pressed': d === cur ? 'true' : 'false', onclick: () => select(d)},
+      h('span', {class: 'pt-d'}, h('b', null, rel(d) || pp[0]), h('small', null, pp[1])),
+      h('span', {class: 'pt-w'}, w ? WMO(w.code) : '·', w ? h('small', null, w.tmax + '°') : null),
+      h('span', {class: 'pt-a'}, name),
+      h('span', {class: 'pt-s'}, extraDay(d) ? 'dodatni dan' : pa.length ? 'plan' : 'predlog'));
+  }), ...(admin && ds.length ? [add(addDays(ds[ds.length - 1], 1), 'dan posle')] : []));
 }
 
-function wxText(w) { return w ? (NEBO[w.nebo] ? NEBO[w.nebo][1] : '') + ', ' + w.tmax + '° / ' + w.tmin + '°, vetar ' + w.vetar + ' km/h' + (num(w.sneg_cm) > 0 ? ', novi sneg ' + w.sneg_cm + ' cm' : '') : ''; }
+function wxLine(w) {
+  if (!w) return h('div', {class: 'wx-line na'}, 'Prognoza za ovaj dan još ne postoji.');
+  return h('div', {class: 'wx-line'}, h('b', null, w.opis || (NEBO[w.nebo] ? NEBO[w.nebo][1] : '')),
+    h('span', null, w.tmax + '° / ' + w.tmin + '°, vetar ' + w.vetar + ' km/h' + (num(w.sneg_cm) > 0 ? ', novi sneg ' + w.sneg_cm + ' cm' : '')));
+}
+/* Sneg dole i gore: izveštaj skijališta (Claude) ako postoji, inače procena modela (Open-Meteo). */
+function snowLine(a, d) {
+  const st = stRow(a.id, d), w = wRow(a.id, d), v = (x) => (x == null ? '–' : x);
+  if (st && (st.sneg_vrh_cm != null || st.sneg_dole_cm != null)) {
+    const zu = num(st.zicare_ukupno), zo = num(st.zicare_otvoreno);
+    return h('div', {class: 'snow-line'}, h('span', null, '❄️ dole ' + v(st.sneg_dole_cm) + ' cm, gore ' + v(st.sneg_vrh_cm) + ' cm'),
+      zu ? h('span', {class: 'lifts'}, 'žičare ' + zo + '/' + zu, h('span', {class: 'lbar'}, h('i', {style: 'width:' + Math.round(100 * zo / zu) + '%'}))) : null,
+      h('small', null, 'izveštaj ' + (st.izvestaj ? day(st.izvestaj) : '')));
+  }
+  if (w && (w.sneg_dno_cm != null || w.sneg_vrh_cm != null)) return h('div', {class: 'snow-line'}, h('span', null, '❄️ dole ' + v(w.sneg_dno_cm) + ' cm, gore ' + v(w.sneg_vrh_cm) + ' cm'), h('small', null, 'procena modela'));
+  return null;
+}
 function actions(a, big) {
   const q = nearestLift(a), m = (a.mape || [])[0];
   return h('div', {class: 'acts'},
     m ? ext(m.url, m.tip === 'pdf' ? '📄 PDF mapa' : '🗺️ Mapa staza', 'btn ghost small') : null,
     q ? ext(mapsUrl(q), '📍 ' + (big ? liftLabel(q) : 'Žičara'), 'btn ghost small') : null,
-    q ? ext(routeUrl(q), '🧭 Ruta', 'btn ghost small') : null,
-    a.web ? ext(a.web, 'Sajt', 'btn ghost small') : null);
+    q ? ext(routeUrl(q), '🧭 Ruta', 'btn ghost small') : null);
+}
+const elevLine = (a) => h('div', {class: 'elev'}, nf(a.vmin) + '–' + nf(a.vmax) + ' m · ' + Math.round(a.km) + ' km staza · vertikala ' + nf(a.vmax - a.vmin) + ' m' + (a.spust ? ' · spust ' + a.spust + ' m' : '') + ' · za putovanje ' + a.ocena_putovanja);
+function bigCard(a, d, label) {
+  const v = {a: a, ds: dayScore(a, d)}, sc = shown(v), w = wRow(a.id, d);
+  return h('article', {class: 'card big ' + scoreCls(sc)},
+    w ? h('div', {class: 'wx-bg', 'aria-hidden': 'true'}, WMO(w.code)) : null,
+    h('div', {class: 'big-top'}, label ? h('span', {class: 'big-lab'}, label) : h('span'), h('span', {class: 'score ' + scoreCls(sc), title: v.ds ? 'ocena dana' : 'ocena za putovanje'}, String(sc))),
+    h('div', {class: 'big-name'}, a.prikaz),
+    wxLine(w), snowLine(a, d),
+    h('div', {class: 'transfer'}, access(a)),
+    actions(a, true));
+}
+function renderPlanDay() {
+  const el = $('#plan-day'), d = sel();
+  if (!d) { el.replaceChildren(); return; }
+  if (!S.k) { el.replaceChildren(h('p', {class: 'card na'}, 'Skijališta se računaju (oko 10 minuta posle upisa puta).')); return; }
+  const p = planOf(d), pa = planAreas(p), admin = isAdmin();
+  const kids = [h('div', {class: 'pd-head'}, h('h2', null, dayLabel(d)),
+    admin ? h('button', {type: 'button', class: 'btn small', onclick: () => openPlan(d)}, p ? 'Promeni plan' : 'Izaberi plan') : null)];
+  if (S.P.skola && !extraDay(d)) kids.push(h('p', {class: 'pd-skola'}, '🎿 Ski škola: ' + S.P.skola));
+  if (pa.length) {
+    if (extraDay(d)) kids.push(h('p', {class: 'pd-skola'}, 'Dodatni dan, van dana ski pasa.'));
+    pa.forEach((x) => kids.push(x.a ? bigCard(x.a, d, x.label) : h('div', {class: 'card big'}, x.label ? h('span', {class: 'big-lab'}, x.label) : null, h('div', {class: 'big-name'}, x.naziv), h('p', {class: 'small na'}, 'Podaci za ovo skijalište stižu za nekoliko minuta (akcija ga dodaje u putovanje).'))));
+    if (p.napomena) kids.push(h('p', {class: 'pd-note'}, p.napomena));
+  } else {
+    const best = ranked(d)[0];
+    kids.push(h('p', {class: 'pd-empty'}, 'Plan još nije izabran.' + (best ? ' Predlog po oceni dana:' : '')));
+    if (best) kids.push(bigCard(best.a, d, 'Predlog'));
+  }
+  el.replaceChildren(...kids);
 }
 
-function renderHero() {
-  const el = $('#hero');
-  if (!S.k) { el.replaceChildren(h('p', {class: 'na'}, 'Skijališta se još računaju (akcija traje oko 10 minuta posle upisa puta).')); return; }
-  if (!areas().length) { el.replaceChildren(h('p', {class: 'na'}, 'Nijedno skijalište ne ispunjava uslove puta. Povećaj najdužu vožnju ili smanji najmanje km staza.')); return; }
-  const d = sel(), list = ranked(d), top = list[0], a = top.a, sc = shown(top);
-  const why = [];
-  if (top.ds) {
-    why.push(wxText(top.ds.w));
-    const p = pctOpen(top.ds.st); if (p != null) why.push(p + '% staza otvoreno');
-    if (top.ds.closed) why.push('skijalište je zatvoreno');
-  } else why.push('ocena za putovanje: ' + a.opis.toLowerCase() + (d ? ', prognoza još ne postoji' : ''));
-  const ticket = h('div', {class: 'ticket', role: 'group', 'aria-label': 'Najbolji izbor: ' + a.prikaz + ', ocena ' + sc},
-    h('div', {class: 'stub ' + scoreCls(sc)}, h('span', null, top.ds ? 'ocena dana' : 'ocena'), h('b', null, String(sc)), h('small', null, 'od 100')),
-    h('div', {class: 'ticket-body'},
-      h('div', {class: 't-day'}, (d ? dayLabel(d) : '') + (S.P.skola && d >= S.P.od && d <= S.P.do ? ' · ski škola ' + S.P.skola.replace(/^deca\s*/i, '') : '')),
-      h('div', {class: 't-name'}, a.prikaz),
-      h('div', {class: 't-why'}, why.filter(Boolean).join(', ')),
-      h('div', {class: 't-transfer'}, access(a)),
-      actions(a, true)));
-  const under = list.length > 1 ? h('div', {class: 'under'}, h('div', null, 'Zatim ', ...list.slice(1, 3).flatMap((x, i) => [i ? ', ' : '', shortName(x.a.prikaz) + ' ', h('span', {class: 'score ' + scoreCls(shown(x))}, String(shown(x)))]))) : null;
-  el.replaceChildren(ticket, under || '');
-}
-
-/* Prognoza u kartici skijališta: dani u nizu, ikonica, najviša i najniža, sati sunca i novi sneg. Dodir bira dan. */
+/* Prognoza za 7 dana u detaljima kocke. */
 function fcStrip(a) {
-  const t = today(), rows = ((S.w && S.w.dani) || []).filter((x) => x.id === a.id && x.date >= t).sort((x, y) => (x.date < y.date ? -1 : 1));
+  const t = today(), rows = ((S.w && S.w.dani) || []).filter((x) => x.id === a.id && x.date >= (t > S.P.do ? S.P.od : t)).sort((x, y) => (x.date < y.date ? -1 : 1)).slice(0, 7);
   if (!rows.length) return null;
   const cur = sel();
-  const cells = rows.map((r) => {
+  return h('div', {class: 'fc-row'}, ...rows.map((r) => {
     const p = day(r.date).split(' '), sun = Math.min(1, num(r.sunce_h) / 8), sn = num(r.sneg_cm);
-    return h('button', {type: 'button', class: 'fc-d' + (r.date === cur ? ' on' : '') + (r.date >= S.P.od && r.date <= S.P.do ? ' trip' : ''), onclick: () => select(r.date), 'aria-label': dayLabel(r.date)},
-      h('span', {class: 'fc-day'}, rel(r.date) || p[0]),
-      h('span', {class: 'fc-ic'}, WMO(r.code)),
+    return h('button', {type: 'button', class: 'fc-d' + (r.date === cur ? ' on' : '') + (r.date >= S.P.od && r.date <= S.P.do ? ' trip' : ''), onclick: () => { if (skiDays().includes(r.date)) select(r.date); }, 'aria-label': dayLabel(r.date)},
+      h('span', {class: 'fc-day'}, rel(r.date) || p[0]), h('span', {class: 'fc-ic'}, WMO(r.code)),
       h('span', {class: 'fc-t'}, h('b', null, r.tmax + '°'), h('i', null, r.tmin + '°')),
       h('span', {class: 'fc-sun', style: '--a:' + (0.12 + 0.6 * sun).toFixed(2)}, (Math.round(num(r.sunce_h)) || 0) + 'h'),
-      h('span', {class: 'fc-sn' + (sn >= 10 ? ' hi' : sn > 0 ? ' lo' : '')}, sn > 0 ? sn + ' cm' : '–'),
-      num(r.vetar) >= 35 ? h('span', {class: 'fc-w'}, '💨 ' + r.vetar) : null);
-  });
-  return h('div', {class: 'fc'}, h('div', {class: 'fc-h'}, 'Prognoza', h('small', null, ' na ' + ((S.w.visine || {})[a.id] || '') + ' m')), h('div', {class: 'fc-row'}, ...cells));
+      h('span', {class: 'fc-sn' + (sn >= 10 ? ' hi' : sn > 0 ? ' lo' : '')}, sn > 0 ? sn + ' cm' : '–'));
+  }));
 }
-/* Sneg i žičare iz izveštaja (Claude, tokom dana skijanja). */
-function snowBlock(a) {
-  const st = stRow(a.id, today());
-  if (!st) return h('div', {class: 'snowrep na'}, 'Sneg i žičare: izveštaj stiže tokom dana skijanja.');
-  const zo = num(st.zicare_otvoreno), zu = num(st.zicare_ukupno), pct = zu ? Math.round(100 * zo / zu) : null;
-  return h('div', {class: 'snowrep'},
-    h('div', null, h('b', null, (st.sneg_dole_cm != null ? st.sneg_dole_cm + '–' : '') + (st.sneg_vrh_cm != null ? st.sneg_vrh_cm + ' cm' : '—')), h('small', null, st.izvestaj ? 'izveštaj ' + day(st.izvestaj) : '')),
-    zu ? h('div', {class: 'lifts'}, h('b', null, zo + '/' + zu), ' žičara', h('span', {class: 'lbar', role: 'img', 'aria-label': pct + '% žičara radi'}, h('i', {style: 'width:' + pct + '%'}))) : null,
-    pctOpen(st) != null ? h('div', {class: 'small na'}, st.km_otvoreno + ' od ' + st.km_ukupno + ' km staza') : null);
-}
+/* Kocke skijališta za izabrani dan: vreme kao providna slika sa opisom, sneg dole i gore, pristup. */
 function renderCards() {
-  const d = sel(), list = ranked(d);
-  $('#cards-day').textContent = d ? dayLabel(d) : '—';
+  const d = sel();
+  $('#cards-day').textContent = d ? '· ' + dayLabel(d) : '';
   if (!S.k) { $('#cards').replaceChildren(h('p', {class: 'na'}, 'Skijališta se računaju.')); return; }
-  const skied = new Set(((S.ist && S.ist.days) || []).map((x) => String(x.resort || '').toLowerCase()));
-  $('#cards').replaceChildren(...list.map((v, i) => {
-    const a = v.a, sc = shown(v), ds = v.ds, st = ds ? ds.st : stRow(a.id, today());
-    const novo = S.ist && ![...skied].some((r) => r && (r.includes(shortName(a.name).toLowerCase()) || shortName(a.name).toLowerCase().includes(r)));
-    const head = h('div', {class: 'area-top'}, h('span', {class: 'rank'}, String(i + 1)),
-      h('div', {class: 'area-name'}, a.prikaz, h('div', {class: 'tags'}, h('span', {class: 'tag'}, 'za putovanje ' + a.ocena_putovanja + ', ' + a.opis.toLowerCase()), novo ? h('span', {class: 'tag new'}, 'Novo') : null, a.glavno ? h('span', {class: 'tag plan'}, 'tvoje skijalište') : null)),
-      h('span', {class: 'score ' + scoreCls(sc)}, String(sc)));
-    const parts = [head, h('div', {class: 'transfer'}, access(a))];
-    parts.push(h('div', {class: 'elev'}, nf(a.vmin) + '–' + nf(a.vmax) + ' m · ' + Math.round(a.km) + ' km staza · vertikala ' + nf(a.vmax - a.vmin) + ' m' + (a.spust ? ' · spust ' + a.spust + ' m' : '')));
-    parts.push(fcStrip(a) || (refreshFrom() && today() < refreshFrom() ? h('div', {class: 'na small'}, 'Prognoza stiže od ' + day(refreshFrom()) + '.') : null));
-    parts.push(snowBlock(a));
-    parts.push(actions(a, false));
-    return h('article', {class: 'card area ' + scoreCls(sc), id: 'skijaliste-' + a.id}, ...parts);
+  const planned = new Set(planAreas(planOf(d)).map((x) => x.a && x.a.id));
+  $('#cards').replaceChildren(...ranked(d).map((v) => {
+    const a = v.a, sc = shown(v), w = wRow(a.id, d);
+    const more = h('details', {class: 'k-more'}, h('summary', null, 'Prognoza i detalji'));
+    more.addEventListener('toggle', () => { if (more.open && !more.dataset.done) { more.dataset.done = '1'; more.append(fcStrip(a) || h('p', {class: 'small na'}, 'Prognoza još ne postoji.'), elevLine(a), actions(a, false)); } });
+    return h('article', {class: 'kocka ' + scoreCls(sc) + (planned.has(a.id) ? ' planned' : ''), id: 'skijaliste-' + a.id},
+      w ? h('div', {class: 'wx-bg', 'aria-hidden': 'true'}, WMO(w.code)) : null,
+      h('div', {class: 'k-top'}, h('div', {class: 'k-name'}, a.prikaz, planned.has(a.id) ? h('span', {class: 'tag plan'}, 'u planu') : null), h('span', {class: 'score ' + scoreCls(sc)}, String(sc))),
+      wxLine(w), snowLine(a, d), h('div', {class: 'transfer'}, access(a)), more);
   }));
 }
 
@@ -276,26 +282,9 @@ function renderFormula() {
   const prof = S.P.profil === 'porodica' ? 'porodica' : 'drustvo';
   const crit = K.staticki.concat(K.putovanje.filter((k) => k.id !== 'nove')).map((k) => k.naziv.split(' (')[0] + ' ' + k[prof] + '%').join(', ');
   $('#formula').replaceChildren(
-    h('p', {class: 'small'}, 'Ocena za putovanje (' + (prof === 'porodica' ? 'porodica' : 'društvo') + '): ' + crit + '. Kriterijum bez podatka se ne računa.'),
+    h('p', {class: 'small'}, 'Ocena za putovanje (' + (prof === 'porodica' ? 'porodica' : 'društvo') + '): ' + crit + '.'),
     h('p', {class: 'small'}, 'Uslovi dana: ' + K.dan.map((k) => k.naziv.split(' (')[0].toLowerCase() + ' ' + k.w + '%').join(', ') + '. ' + K.ocena_dana.opis),
-    h('p', {class: 'small na'}, 'Prikazuje se najviše ' + ((S.k && S.k.max) || 5) + ' najbolje ocenjenih skijališta do ' + S.P.voznja_max_min + ' min vožnje i sa bar ' + S.P.min_km + ' km staza. Sva imaju mapu staza.'));
-}
-
-function renderMatrix() {
-  const el = $('#matrix'), ds = [...new Set(((S.w && S.w.dani) || []).map((x) => x.date))].filter((d) => d >= addDays(today(), -1)).sort(), cur = sel();
-  if (!ds.length) { el.style.gridTemplateColumns = '1fr'; el.replaceChildren(h('p', {class: 'na', style: 'padding:8px'}, 'Prognoza stiže od ' + (refreshFrom() ? day(refreshFrom()) : '7 dana pre puta') + '.')); return; }
-  el.style.gridTemplateColumns = 'minmax(96px,128px) repeat(' + ds.length + ', minmax(52px,1fr))';
-  const kids = [h('div', {class: 'mname'})];
-  ds.forEach((d) => { const p = day(d).split(' '); kids.push(h('button', {type: 'button', class: 'mh' + (d === cur ? ' on' : '') + (d < today() ? ' past' : ''), onclick: () => select(d)}, h('b', null, rel(d) || p[0]), h('span', null, p[1]))); });
-  areas().forEach((a) => {
-    kids.push(h('div', {class: 'mname'}, shortName(a.prikaz)));
-    ds.forEach((d) => {
-      const r = wRow(a.id, d), cls = (d < today() ? ' past' : '') + (d === cur ? ' on' : '');
-      if (!r) { kids.push(h('div', {class: 'mc' + cls}, h('span', {class: 'na'}, '–'))); return; }
-      kids.push(h('div', {class: 'mc ' + ({A: 'sun', B: 'partly', C: 'cloud', D: 'snow', E: 'cloud'}[r.nebo] || '') + cls}, h('i', null, NEBO[r.nebo] ? NEBO[r.nebo][0] : ''), h('b', null, r.tmax + '°'), num(r.sneg_cm) > 0 && h('small', null, '+' + r.sneg_cm + ' cm')));
-    });
-  });
-  el.replaceChildren(...kids);
+    h('p', {class: 'small na'}, 'Prikazuje se najviše ' + ((S.k && S.k.max) || 5) + ' najbolje ocenjenih skijališta do ' + S.P.voznja_max_min + ' min vožnje, sa bar ' + S.P.min_km + ' km staza i mapom staza. Sneg je iz izveštaja skijališta, a dok njega nema procena modela.'));
 }
 
 /* ---------- mapa ---------- */
@@ -329,7 +318,7 @@ function updateMap() {
     const sc = shown(v);
     const html = '<div class="pin ' + scoreCls(sc) + '"><span class="dot">' + sc + '</span><span class="lbl' + (i < 3 ? '' : ' minor') + '">' + esc(shortName(a.prikaz)) + '</span></div>';
     const pop = '<b>' + esc(a.prikaz) + '</b>, ocena ' + sc + '<br>' + esc(access(a)) + '<br><a href="' + esc(routeUrl(q)) + '" target="_blank" rel="noopener">🧭 Ruta</a> &nbsp; ' +
-      ((a.mape || [])[0] ? '<a href="' + esc(a.mape[0].url) + '" target="_blank" rel="noopener">📄 Mapa</a> &nbsp; ' : '') + '<a href="#skijaliste-' + esc(a.id) + '">Kartica</a>';
+      ((a.mape || [])[0] ? '<a href="' + esc(a.mape[0].url) + '" target="_blank" rel="noopener">📄 Mapa</a> &nbsp; ' : '') + '<a href="#skijaliste-' + esc(a.id) + '">Detalji</a>';
     L.marker([q.lat, q.lon], {icon: L.divIcon({className: 'pin-wrap', html: html, iconSize: [0, 0], iconAnchor: [0, 0]}), zIndexOffset: i < 3 ? 500 : 0}).bindPopup(pop).addTo(S.layer);
   });
 }
@@ -370,12 +359,12 @@ function renderTrips() {
   const list = S.trips.slice().sort((a, b) => (a.from < b.from ? 1 : -1));
   $('#trips').replaceChildren(...list.map((x) => {
     const st = x.to < t ? 'prošlo' : x.from <= t ? 'u toku' : 'predstoji';
-    const href = x.v === 2 ? '?trip=' + encodeURIComponent(x.id) : 'arhiva/' + encodeURIComponent(x.id) + '/';
+    const href = '?trip=' + encodeURIComponent(x.id);
     const cur = S.trip && x.id === S.trip.id;
     return h('li', {class: cur ? 'on' : null},
       h('div', null, cur ? h('b', null, x.name) : h('a', {href: href}, x.name), h('small', null, ' ' + (x.region || '') + ', ' + day(x.from) + '–' + day(x.to))),
-      h('span', {class: 'pill' + (st === 'u toku' ? ' ok' : st === 'predstoji' ? ' warn' : '')}, x.v === 2 ? st : 'arhiva'),
-      admin && cur && x.v === 2 ? h('button', {type: 'button', class: 'btn ghost small', onclick: () => openTrip(true)}, 'Izmeni') : null);
+      h('span', {class: 'pill' + (st === 'u toku' ? ' ok' : st === 'predstoji' ? ' warn' : '')}, st),
+      admin && cur ? h('button', {type: 'button', class: 'btn ghost small', onclick: () => openTrip(true)}, 'Izmeni') : null);
   }));
 }
 const slug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'dj').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30);
@@ -393,6 +382,7 @@ function openTrip(edit) {
   set('#t-dolazak', P && P.dolazak); set('#t-odlazak', P && P.odlazak); set('#t-od', P && P.od); set('#t-do', P && P.do);
   set('#t-skola', P && P.skola); set('#t-voznja', (P && P.voznja_max_min) || 90); set('#t-km', (P && P.min_km) || 30); set('#t-broj', (P && P.max_skijalista) || 5);
   (P && P.profil === 'drustvo' ? $('#t-p-dru') : $('#t-p-por')).checked = true;
+  $('#t-deljen').checked = !!(P && P.deljen_dan);
   openDlg('#trip-dialog');
 }
 async function saveTrip() {
@@ -410,11 +400,13 @@ async function saveTrip() {
     voznja_max_min: voznja, min_km: Math.max(5, num(v('#t-km')) || 30), krug_km: Math.max(100, Math.round(voznja * 1.45)), max_skijalista: Math.max(1, Math.min(8, num(v('#t-broj')) || 5)),
     ntfy: (prev && prev.ntfy) || 'ski-' + slug(f.mesto).slice(0, 20) + '-' + rnd(6)};
   if (v('#t-sk-id')) P.skijaliste = {id: v('#t-sk-id'), naziv: f.mesto};
+  if ($('#t-deljen').checked) P.deljen_dan = true;
+  if (prev && prev.obavezna) P.obavezna = prev.obavezna;
   const bp = {name: v('#t-sm-naziv') || 'Smeštaj', lat: ll.lat, lon: ll.lon}; if (v('#t-sm-adresa')) bp.address = v('#t-sm-adresa');
   await ghPut(base + 'data/private.enc.json', JSON.stringify(await SkiCrypto.seal({base: bp}, S.dk)) + '\n', 'Smeštaj za ' + f.naziv + ' (šifrovano)');
   const cur = await ghGet('trips/index.json'), idx = (cur.text ? JSON.parse(cur.text) : []).filter((x) => x.id !== id);
   idx.push({id: id, name: f.naziv, region: f.mesto, from: f.od, to: f.do, v: 2});
-  const t = today(), act = idx.filter((x) => x.v === 2 && x.to >= t).sort((a, b) => (a.from < b.from ? -1 : 1))[0] || idx.filter((x) => x.v === 2).sort((a, b) => (a.from < b.from ? 1 : -1))[0];
+  const t = today(), act = idx.filter((x) => x.to >= t).sort((a, b) => (a.from < b.from ? -1 : 1))[0] || idx.slice().sort((a, b) => (a.from < b.from ? 1 : -1))[0];
   idx.forEach((x) => { x.active = !!(act && x.id === act.id); });
   idx.sort((a, b) => (a.from < b.from ? -1 : 1));
   await ghPut('trips/index.json', JSON.stringify(idx, null, 1) + '\n', 'Putovanja: ' + f.naziv);
@@ -434,6 +426,82 @@ function wireTrip() {
   });
 }
 
+/* ---------- izbor plana (organizator) ---------- */
+let planDay = null;
+function openPlan(d) {
+  if (!isAdmin()) { toast('Plan bira organizator.'); return; }
+  planDay = d;
+  const p = planOf(d) || {}, list = ranked(d), split = !!S.P.deljen_dan;
+  $('#plan-title-d').textContent = 'Plan · ' + dayLabel(d);
+  const opts = (name, chosen, same) => {
+    const L = list.map((v) => { const w = wRow(v.a.id, d); return h('label', {class: 'opt popt'}, h('input', {type: 'radio', name: name, value: v.a.id, checked: chosen === v.a.id ? '' : null}),
+      h('span', null, h('b', null, shortName(v.a.prikaz)), h('small', null, ' · ocena ' + shown(v) + (w ? ' · ' + WMO(w.code) + ' ' + (w.opis || '') : '')))); });
+    if (same) L.unshift(h('label', {class: 'opt popt'}, h('input', {type: 'radio', name: name, value: '', checked: chosen ? null : ''}), h('span', null, h('b', null, 'Isto kao pre podne'))));
+    return L;
+  };
+  const other = p.id && !areaById(p.id) ? h('label', {class: 'opt popt'}, h('input', {type: 'radio', name: 'plan-am', value: p.id, checked: '', 'data-naziv': p.naziv}), h('span', null, h('b', null, p.naziv), h('small', null, ' drugo skijalište'))) : null;
+  $('#plan-am').replaceChildren(...(other ? [other] : []), ...opts('plan-am', p.id || (list[0] && list[0].a.id), false));
+  $('#plan-other').value = ''; $('#plan-other-list').hidden = true;
+  $('#plan-l1').textContent = split ? 'Pre podne (ili ceo dan)' : 'Gde se skija';
+  $('#plan-pm-box').hidden = !split;
+  if (split) $('#plan-pm').replaceChildren(...opts('plan-pm', p.popodne && p.popodne.id, true));
+  $('#plan-note').value = p.napomena || '';
+  $('#plan-del').hidden = !planOf(d);
+  $('#plan-notify').checked = true;
+  openDlg('#plan-dialog');
+}
+async function savePlan(entry, notify) {
+  const path = S.base + 'data/plan.json', cur = await ghGet(path);
+  let P = cur.text ? JSON.parse(cur.text) : null;
+  if (!P || P.verzija !== 2) P = {verzija: 2, dani: {}};
+  if (entry) P.dani[planDay] = entry; else delete P.dani[planDay];
+  P.azurirano = new Date().toISOString();
+  await ghPut(path, JSON.stringify(P, null, 1) + '\n', (entry ? 'Plan: ' : 'Plan obrisan: ') + planDay);
+  S.plan = P;
+  const nova = entry ? [entry.id, entry.popodne && entry.popodne.id].filter((id) => id && !areaById(id) && !(S.P.obavezna || []).includes(id)) : [];
+  if (nova.length) {
+    const pc = await ghGet(S.base + 'putovanje.json'), PJ = JSON.parse(pc.text);
+    PJ.obavezna = [...new Set((PJ.obavezna || []).concat(nova))]; S.P.obavezna = PJ.obavezna;
+    await ghPut(S.base + 'putovanje.json', JSON.stringify(PJ, null, 1) + '\n', 'Putovanje: dodato skijalište iz plana');
+  }
+  if (notify && entry) {
+    const pa = planAreas(entry), w = pa[0] && pa[0].a ? wRow(pa[0].a.id, planDay) : null, c = repoCfg();
+    const msg = pa.map((x) => (x.label && x.label !== 'Ceo dan' ? x.label + ': ' : '') + x.naziv).join(', ') + '.' +
+      (w ? ' ' + (w.opis || '') + ', ' + w.tmax + '° / ' + w.tmin + '°.' : '') + (entry.napomena ? ' ' + entry.napomena : '');
+    await ghPut(S.base + 'data/notify.json', JSON.stringify({id: new Date().toISOString(), title: 'Plan za ' + day(planDay), message: msg, tags: ['skier', 'calendar'], priority: 3,
+      click: 'https://' + c.owner + '.github.io/' + c.repo + '/?trip=' + encodeURIComponent(S.trip.id)}, null, 1) + '\n', 'Obaveštenje: plan za ' + planDay);
+  }
+}
+function wirePlan() {
+  const inp = $('#plan-other'), list = $('#plan-other-list');
+  inp.addEventListener('input', async () => {
+    const res = searchCatalog(await loadCatalog(), inp.value).filter((a) => !areaById(a.id));
+    list.replaceChildren(...res.map((a) => h('button', {type: 'button', class: 'pick-it', onclick: () => {
+      const lab = h('label', {class: 'opt popt'}, h('input', {type: 'radio', name: 'plan-am', value: a.id, checked: '', 'data-naziv': a.name}), h('span', null, h('b', null, a.name), h('small', null, ' ' + zemlja(a.country) + ' · ' + Math.round(a.km) + ' km')));
+      $('#plan-am').prepend(lab); lab.querySelector('input').checked = true; inp.value = ''; list.hidden = true;
+    }}, h('b', null, a.name), h('small', null, ' ' + (a.country || '') + ' · ' + Math.round(a.km) + ' km · ' + elevTxt(a)))));
+    list.hidden = !res.length;
+  });
+  $('#plan-cancel').addEventListener('click', () => closeDlg('#plan-dialog'));
+  const done = (msg) => { closeDlg('#plan-dialog'); renderHeader(); renderStrip(); renderPlanDay(); renderCards(); updateMap(); toast(msg); };
+  $('#plan-del').addEventListener('click', async () => {
+    try { await savePlan(null, false); done('Plan je obrisan.'); } catch (x) { toast('Nije obrisano: ' + (x.message || x)); }
+  });
+  $('#plan-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const am = (document.querySelector('input[name=plan-am]:checked') || {}).value, pm = (document.querySelector('input[name=plan-pm]:checked') || {}).value;
+    if (!am) { toast('Izaberi skijalište.'); return; }
+    const nm = (id, name) => { const i = document.querySelector('input[name=' + name + '][value="' + id + '"]'); return (i && i.dataset.naziv) || shortName(areaName(id)); };
+    const entry = {id: am, naziv: nm(am, 'plan-am')};
+    if (S.P.deljen_dan && pm && pm !== am) entry.popodne = {id: pm, naziv: nm(pm, 'plan-pm')};
+    const note = $('#plan-note').value.trim(); if (note) entry.napomena = note;
+    const btn = $('#plan-save'); btn.disabled = true; btn.textContent = 'Objavljujem…';
+    try { const n = $('#plan-notify').checked; await savePlan(entry, n); done(n ? 'Plan je objavljen i obaveštenje je poslato.' : 'Plan je sačuvan.'); }
+    catch (x) { toast('Nije sačuvano: ' + (x.message || x)); }
+    finally { btn.disabled = false; btn.textContent = 'Objavi plan'; }
+  });
+}
+
 /* ---------- ostalo ---------- */
 function renderSources() {
   const L = [['Skijališta, staze i žičare', 'OpenSkiMap.org, © OpenStreetMap contributors (ODbL)', 'https://openskimap.org/'],
@@ -450,8 +518,8 @@ function renderNotify() {
   $('#ntfy-topic').textContent = t;
   $('#ntfy-copy').onclick = async () => { try { await navigator.clipboard.writeText(t); toast('Tema je kopirana.'); } catch (e) { toast('Kopiraj temu ručno.'); } };
 }
-function renderProfile() { /* istorija se promenila: oznaka Novo na karticama */ if (S.k) renderCards(); }
-function renderAll() { renderHeader(); renderDays(); renderHero(); renderCards(); renderFormula(); renderMatrix(); renderTrips(); renderSources(); renderNotify(); renderJournal(); }
+function renderProfile() { /* istorija se promenila */ }
+function renderAll() { renderHeader(); renderStrip(); renderPlanDay(); renderCards(); renderFormula(); renderTrips(); renderSources(); renderNotify(); renderJournal(); }
 
 /* ---------- organizator ---------- */
 const ADMIN_KEY = 'ski-admin';
@@ -468,7 +536,7 @@ function renderAdmin() {
   const on = isAdmin();
   $('#admin-state').textContent = on ? 'Ovaj uređaj je organizator: upisuješ puteve, dnevnik, istoriju i lozinku.' : 'Puteve, dnevnik i lozinku menja samo organizator.';
   $('#admin-open').hidden = on; $('#admin-out').hidden = !on;
-  if (S.trip) { renderJournal(); renderTrips(); }
+  if (S.trip) { renderJournal(); renderTrips(); renderPlanDay(); }
 }
 function wireAdmin() {
   $('#admin-open').addEventListener('click', () => { $('#admin-token').value = ''; openDlg('#admin-dialog'); });
@@ -505,14 +573,14 @@ function tabs() {
 async function getJSON(u) { const r = await fetch(u + '?v=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
 async function loadData() {
   const g = (n) => getJSON(S.base + 'data/' + n + '.json').catch(() => null);
-  [S.k, S.w, S.st] = await Promise.all([g('kandidati'), g('vreme'), g('stanje')]);
+  [S.k, S.w, S.st, S.plan] = await Promise.all([g('kandidati'), g('vreme'), g('stanje'), g('plan')]);
   S.checked = Date.now();
 }
 async function refresh(manual) {
   const btn = $('#refresh');
   if (S.busy) return; S.busy = true; btn.disabled = true; btn.classList.add('spin');
   try {
-    const sig = () => JSON.stringify([S.k && S.k.napravljeno, S.w && S.w.izdato, S.st && S.st.azurirano]);
+    const sig = () => JSON.stringify([S.k && S.k.napravljeno, S.w && S.w.izdato, S.st && S.st.azurirano, S.plan && S.plan.azurirano]);
     const before = sig(); await loadData();
     if (sig() !== before) { renderAll(); mapHome(); updateMap(); toast('Stigli su novi podaci.'); } else if (manual) toast('Već imaš najnovije podatke.');
   } catch (e) { if (manual) toast('Nema veze sa serverom.'); }
@@ -522,10 +590,9 @@ async function load() {
   try {
     S.trips = await getJSON('trips/index.json');
     const want = new URLSearchParams(location.search).get('trip'), t0 = today();
-    const v2 = S.trips.filter((x) => x.v === 2);
-    const t = v2.find((x) => x.id === want) || v2.filter((x) => x.to >= t0).sort((a, b) => (a.from < b.from ? -1 : 1))[0] || v2.sort((a, b) => (a.from < b.from ? 1 : -1))[0];
-    if (!t) { location.href = 'arhiva/' + S.trips[S.trips.length - 1].id + '/'; return; }
-    if (want && !v2.find((x) => x.id === want) && S.trips.find((x) => x.id === want)) { location.href = 'arhiva/' + encodeURIComponent(want) + '/'; return; }
+    const all = S.trips.slice();
+    const t = all.find((x) => x.id === want) || all.filter((x) => x.to >= t0).sort((a, b) => (a.from < b.from ? -1 : 1))[0] || all.sort((a, b) => (a.from < b.from ? 1 : -1))[0];
+    if (!t) throw new Error('Nema upisanih putovanja.');
     S.base = 'trips/' + t.id + '/';
     S.P = await getJSON(S.base + 'putovanje.json');
     S.kr = await getJSON('katalog/kriterijumi.json').catch(() => null);
@@ -538,7 +605,7 @@ async function load() {
     $('#headline').textContent = String(e.message || e);
     return;
   }
-  wireJournal(); wireTrip(); wireAdmin(); renderAll(); renderAdmin(); initMap(); tabs();
+  wireJournal(); wireTrip(); wirePlan(); wireAdmin(); renderAll(); renderAdmin(); initMap(); tabs();
   if (typeof autoRepair === 'function') autoRepair().then(() => (typeof autoRenovo === 'function' ? autoRenovo() : null));
   $('#refresh').hidden = false;
   $('#refresh').addEventListener('click', () => refresh(true));
