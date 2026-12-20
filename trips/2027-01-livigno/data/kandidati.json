@@ -5,7 +5,7 @@
  "max": 5,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T03:34Z",
+ "napravljeno": "2026-12-20T03:37Z",
  "izabrana": [
   {
    "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
@@ -432,7 +432,7 @@
   {
    "id": "403c8d67ddd348bfa3f7d02c6c21163479964926",
    "name": "Parsenn",
-   "prikaz": "Parsenn (Clavadel)",
+   "prikaz": "Parsenn (Davos-Klosters)",
    "country": "CH",
    "lat": 46.85101,
    "lon": 9.82449,
@@ -755,7 +755,7 @@
   {
    "id": "c9f7bd1feef91e49dbdae4831ed347243b5dfa33",
    "name": "Scuol Motta Naluns",
-   "prikaz": "Scuol Motta Naluns (Ftan)",
+   "prikaz": "Scuol Motta Naluns (Engadin)",
    "country": "CH",
    "lat": 46.81789,
    "lon": 10.2667,
@@ -882,7 +882,7 @@
   {
    "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
    "name": "Corviglia",
-   "prikaz": "Corviglia (Celerina/Schlarigna)",
+   "prikaz": "Corviglia (St. Moritz)",
    "country": "CH",
    "lat": 46.50757,
    "lon": 9.81853,
