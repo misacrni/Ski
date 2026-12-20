@@ -5,7 +5,7 @@
  "max": 5,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T16:22Z",
+ "napravljeno": "2026-12-20T16:24Z",
  "izabrana": [
   {
    "id": "7c478a9b3d9ba0858ac132f6ba5582c32f64b2c4",
@@ -64,7 +64,8 @@
     {
      "url": "https://files.skimap.org/zh6sgghp0cymcqcub5o6qcmkq73g.jpg",
      "tip": "slika",
-     "skimap": "29755"
+     "skimap": "29755",
+     "mb": 1.4
     }
    ],
    "skimap_iz": null,

@@ -5,7 +5,7 @@
  "max": 5,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T16:22Z",
+ "napravljeno": "2026-12-20T16:24Z",
  "izabrana": [
   {
    "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
@@ -64,7 +64,8 @@
     {
      "url": "https://files.skimap.org/glurt4ah8pn3r4a2loj9mj2hc4k9.pdf",
      "tip": "pdf",
-     "skimap": "49722"
+     "skimap": "49722",
+     "mb": 10.2
     }
    ],
    "skimap_iz": null,
@@ -356,7 +357,8 @@
     {
      "url": "https://files.skimap.org/tm4x2u9rf2sl21n35fctndthnr54.pdf",
      "tip": "pdf",
-     "skimap": "46898"
+     "skimap": "46898",
+     "mb": 0.6
     }
    ],
    "skimap_iz": null,
@@ -508,7 +510,8 @@
     {
      "url": "https://files.skimap.org/jfzit3iropl6t9dxh8h4t8r8mxhk.pdf",
      "tip": "pdf",
-     "skimap": "36431"
+     "skimap": "36431",
+     "mb": 6.8
     }
    ],
    "skimap_iz": "Jakobshorn",
@@ -842,7 +845,8 @@
     {
      "url": "https://files.skimap.org/s4w88ftoy31zvrlfljo2fftse10c.pdf",
      "tip": "pdf",
-     "skimap": "46292"
+     "skimap": "46292",
+     "mb": 5.5
     }
    ],
    "skimap_iz": null,
@@ -1232,7 +1236,8 @@
     {
      "url": "https://files.skimap.org/w5s56rafdltk4477xw4455wr69l6.pdf",
      "tip": "pdf",
-     "skimap": "34483"
+     "skimap": "34483",
+     "mb": 2.9
     }
    ],
    "skimap_iz": null,
