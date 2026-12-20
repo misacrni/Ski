@@ -5,7 +5,7 @@
  "max": 5,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T11:41Z",
+ "napravljeno": "2026-12-20T11:43Z",
  "izabrana": [
   {
    "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
@@ -1795,7 +1795,7 @@
   {
    "id": "1bba0722fca7212bd8f83bb2be93a17087299287",
    "name": "Kaunertaler Gletscher",
-   "country": "IT",
+   "country": "AT",
    "km": 30.7,
    "voznja_min": 164,
    "razlog": "vožnja 164 min, više od 90"
