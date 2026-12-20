@@ -1,0 +1,36 @@
+# Bira skijališta za putovanje (vožnja od smeštaja, veličina) i računa ocenu za putovanje.
+# Pokreće se kad se promeni trips/<id>/putovanje.json ili ručno (posle osvežavanja kataloga radi se u toj akciji).
+name: Skijališta za putovanje
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['trips/*/putovanje.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: putovanje
+  cancel-in-progress: false
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Alati
+        run: pip install --quiet openpyxl
+      - name: Izaberi skijališta i oceni
+        run: python3 .github/scripts/putovanje.py
+      - name: Sačuvaj u repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trips/*/data/kandidati.json trips/*/kandidati.xlsx
+          if git diff --cached --quiet; then echo "Nema promena."; exit 0; fi
+          git commit -m "Putovanje: skijališta i ocena osveženi"
+          git pull --rebase origin main
+          git push
