@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ski plan">
+<title>Ski plan – Dolomiti 2026 (arhiva)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="arhiva/2026-12-dolomiti/app.css">
+</head>
+<body>
+<div class="login" id="login" hidden>
+  <form class="login-card" id="login-form">
+    <img src="icons/icon.svg" alt="" width="64" height="64">
+    <h1>Ski plan</h1>
+    <p class="note">Aplikacija je zaključana. Upiši lozinku koju si dobio od organizatora.</p>
+    <label class="fld" for="login-pw">Lozinka</label>
+    <input class="txt" id="login-pw" type="password" autocomplete="current-password" required>
+    <label class="check"><input type="checkbox" id="login-remember" checked> Zapamti na ovom uređaju</label>
+    <button class="btn" id="login-go" type="submit">Otključaj</button>
+    <p class="err" id="login-err" role="alert"></p>
+  </form>
+</div>
+<header class="hero-top" id="vrh">
+  <svg class="peaks" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L48 70 L78 92 L130 30 L170 80 L196 58 L250 112 L282 82 L330 40 L362 74 L400 52 L400 120 Z"/></svg>
+  <div class="wrap">
+    <div class="trip-row">
+      <span class="kicker"><a href="./" style="color:inherit">← Ski plan</a> · arhiva · <span id="trip-kicker"></span></span>
+      <nav class="topnav" aria-label="Delovi stranice">
+        <a href="#danas">Danas</a><a href="#skijalista">Skijališta</a><a href="#prognoza">Prognoza</a><a href="#istorija">3 dana</a><a href="#info">Info</a><a href="#dnevnik">Dnevnik</a><a href="#obavestenja">Objave</a><a href="#izvori">Izvori</a><a href="#organizator">Organizator</a>
+      </nav>
+      <select id="trip-select" class="trip-select" aria-label="Putovanje" hidden></select>
+    </div>
+    <h1 id="trip-title">Učitavam…</h1>
+    <div class="meta"><p><span id="updated">—</span> <span id="stale"></span></p><button type="button" id="refresh" class="refresh" hidden><span class="ri" aria-hidden="true">↻</span> Osveži</button><a href="#obavestenja" id="bell" class="refresh" hidden><span aria-hidden="true">🔔</span> Objave</a></div>
+    <p class="lede" id="headline"></p>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <section id="danas" class="sec">
+    <div class="label">Izaberi dan. Tačka označava dan skijanja, a isprekidan okvir prethodni dan.</div>
+    <div class="days" id="days" role="group" aria-label="Dani"></div>
+    <div class="card hero" id="hero"></div>
+  </section>
+
+  <section id="mapa" class="sec">
+    <h2>Mapa i transfer od smeštaja</h2>
+    <p class="note">Reljef i ski staze su sa OpenTopoMap i OpenSnowMap. Tačke su prve žičare, obojene po oceni za izabrani dan. Dodirni tačku za transfer i rutu u Google Maps. Staza iz dnevnika ili istorije se ovde prikaže kad je dodirneš.</p>
+    <div id="map-piste" class="map-piste" role="status" hidden></div>
+    <div class="card map-card"><div id="map" class="map" aria-label="Mapa skijališta"></div></div>
+    <div class="legend"><span><i class="sw hi"></i>ocena 70+</span><span><i class="sw mid"></i>50–69</span><span><i class="sw lo"></i>ispod 50</span><span><i class="ln"></i>Sellaronda (približno)</span><span>🏠 smeštaj</span></div>
+  </section>
+
+  <section id="skijalista" class="sec">
+    <h2>Skijališta · <span id="cards-day">—</span></h2>
+    <p class="note">Poređano po oceni. Za buduće dane staze su iz poslednjeg izveštaja (otvaranje staza se ne prognozira), menja se samo vreme.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="prognoza" class="sec">
+    <h2>Prognoza po danima</h2>
+    <p class="note">Najviša temperatura na srednjoj visini i novi sneg. Bleđe kolone su prethodni dani. Dodirni dan da ga izabereš.</p>
+    <div class="card"><div class="mwrap"><div class="matrix" id="matrix"></div></div></div>
+  </section>
+
+  <section id="istorija" class="sec">
+    <h2>Poslednja 3 dana</h2>
+    <p class="note">Otvorene staze (%) po danu i ukupan novi sneg po prognozi tih dana. Beleži se jednom dnevno, u osvežavanju oko 12h.</p>
+    <div class="card" id="trend"></div>
+  </section>
+
+  <section id="info" class="sec">
+    <div class="grid2">
+      <div class="card"><h3>Sellaronda</h3><div id="sella"></div></div>
+      <div class="card"><h3>Put i naredni dani</h3><p id="outlook"></p></div>
+      <div class="card"><h3>Novi sneg narednih dana</h3><p id="snowtrend"></p></div>
+      <div class="card"><h3>Lavine (van staza)</h3><p id="aval"></p></div>
+    </div>
+  </section>
+
+  <section id="dnevnik" class="sec" hidden>
+    <div class="j-head"><img class="avatar sm" src="icons/avatar.svg" alt=""><div><h2>Dnevnik</h2><p class="note">Staze po danu, prepoznate iz Slopes GPX-a. Nove su one koje ranije nisam vozio.</p></div></div>
+    <div class="j-tools"><button type="button" class="btn small" id="log-add" hidden>Dodaj dane (GPX iz Slopesa)</button><input type="file" id="log-file" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple hidden><span class="small na" id="log-status" role="status"></span></div>
+    <div id="log-body" class="log-list"></div>
+  </section>
+
+  <section id="moja-istorija" class="sec" hidden>
+    <div class="card hist">
+      <div class="j-head"><img class="avatar" src="icons/avatar.svg" alt=""><div><h2>Istorija skijanja</h2><p class="note" id="hist-sub"></p></div></div>
+      <div class="j-tools"><button type="button" class="btn ghost small" id="hist-import" hidden>Uvezi istoriju</button><button type="button" class="btn small" id="hist-retry" hidden>Objavi ponovo</button><button type="button" class="btn ghost small" id="hist-add" hidden>Dodaj dane (GPX)</button><input type="file" id="hist-gpx" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple hidden><input type="file" id="hist-file" accept=".json,application/json" hidden><span class="small na" id="hist-status" role="status"></span></div>
+      <div id="hist-body"></div>
+    </div>
+  </section>
+
+  <section id="obavestenja" class="sec" hidden>
+    <div class="card notify">
+      <h2>Objave</h2>
+      <p class="note">Oko 6h stiže predlog za danas, a oko 12h izveštaj i predlog za sutra. U 9h i 19h poruka stiže samo kad se nešto bitno promeni: najbolje skijalište, otvaranje ili zatvaranje staza, Sellaronda, Marmolada, jak sneg ili vetar.</p>
+      <ol class="steps">
+        <li>Instaliraj besplatnu aplikaciju ntfy: <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">App Store</a> ili <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Google Play</a>.</li>
+        <li>U aplikaciji tapni <b>+</b> i upiši temu <code id="ntfy-topic"></code> <button type="button" class="btn ghost small" id="ntfy-copy">Kopiraj temu</button></li>
+        <li>Tapni <b>Subscribe</b> i dozvoli obaveštenja.</li>
+      </ol>
+      <p class="note">Na računaru temu možeš da pratiš i u pregledaču: <a id="ntfy-web" target="_blank" rel="noopener">ntfy.sh</a>.</p>
+    </div>
+  </section>
+
+  <section id="ekipa" class="sec">
+    <div class="card">
+      <h2>Kako ocenjujemo skijalište</h2>
+      <ul class="list" id="team"></ul>
+      <details class="details"><summary>Tačna formula ocene</summary><p id="formula"></p></details>
+    </div>
+  </section>
+
+  <section id="putovanja" class="sec">
+    <div class="card">
+      <h2>Putovanja i istorija skijanja</h2>
+      <ul class="list" id="trips"></ul>
+    </div>
+  </section>
+
+  <section id="izvori" class="sec">
+    <div class="card">
+      <h2>Izvori podataka</h2>
+      <ul class="list" id="sources"></ul>
+      <h3 class="ages-h">Starost podataka</h3>
+      <ul class="list" id="ages"></ul>
+      <p class="note">Claude osvežava podatke četiri puta dnevno, oko 6, 9, 12 i 19h, do 17. decembra. Dugme Osveži u zaglavlju odmah proverava da li je stiglo nešto novo. Vreme vožnje i koordinate su okvirni, a rutu uvek proveri u Google Maps.</p>
+    </div>
+  </section>
+  <section id="organizator" class="sec">
+    <div class="card">
+      <h3>Organizator</h3>
+      <p class="note" id="admin-state"></p>
+      <button type="button" class="btn ghost small" id="admin-open">Prijavi se kao organizator</button>
+      <button type="button" class="btn ghost small" id="admin-out" hidden>Obriši token sa ovog uređaja</button>
+      <div id="lock-box" class="lock-box" hidden>
+        <h4>Lozinka za aplikaciju</h4>
+        <p class="note" id="lock-state"></p>
+        <div class="row"><input class="txt" id="lock-pw" type="text" autocomplete="off" spellcheck="false" placeholder="bar 8 znakova"><button type="button" class="btn small" id="lock-set">Postavi lozinku</button></div>
+      </div>
+      <div id="base-box" class="lock-box" hidden>
+        <h4>Smeštaj</h4>
+        <p class="note" id="base-state">Smeštaj se čuva šifrovan i vidi ga samo ekipa sa lozinkom. Koordinate kopiraj iz Google Maps (dugi pritisak na mesto, pa kopiraj brojeve sa vrha).</p>
+        <input class="txt" id="base-name" type="text" autocomplete="off" placeholder="Naziv smeštaja">
+        <input class="txt" id="base-addr" type="text" autocomplete="off" placeholder="Adresa (nije obavezna)">
+        <div class="row"><input class="txt" id="base-ll" type="text" autocomplete="off" spellcheck="false" placeholder="Koordinate, npr. 46.3760, 11.6600"><button type="button" class="btn small" id="base-set">Sačuvaj smeštaj</button></div>
+      </div>
+      <p><button type="button" class="btn ghost small" id="lock-out" hidden>Zaključaj na ovom uređaju</button></p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Navigacija">
+  <a href="#danas" data-tab="danas"><span>🏔️</span>Danas</a>
+  <a href="#mapa" data-tab="mapa"><span>🗺️</span>Mapa</a>
+  <a href="#skijalista" data-tab="skijalista"><span>⛷️</span>Skijališta</a>
+  <a href="#prognoza" data-tab="prognoza"><span>🌤️</span>Prognoza</a>
+  <a href="#info" data-tab="info"><span>ℹ️</span>Info</a>
+</nav>
+
+<dialog class="sheet" id="plan-dialog" aria-labelledby="plan-title">
+  <form id="plan-form" method="dialog">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="plan-title">Plan za dan</h2>
+    <p class="note" id="plan-day"></p>
+    <fieldset>
+      <legend>Gde bi skijao? Najviše dva skijališta.</legend>
+      <div class="opts" id="plan-areas"></div>
+    </fieldset>
+    <fieldset id="plan-sectors-fs" hidden>
+      <legend>Delovi koje ne želiš da propustiš</legend>
+      <div class="opts" id="plan-sectors"></div>
+    </fieldset>
+    <label class="fld" for="plan-note">Beleška za ekipu <span class="na">(nije obavezno)</span></label>
+    <textarea id="plan-note" rows="2" maxlength="200" placeholder="npr. Saslong pre pauze, pivo na Seceda u 12h"></textarea>
+    <div class="sheet-actions">
+      <button type="button" class="btn ghost" id="plan-clear">Obriši plan za ovaj dan</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="plan-cancel">Otkaži</button>
+      <button type="submit" class="btn" id="plan-save">Objavi plan</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="sheet" id="admin-dialog" aria-labelledby="admin-title">
+  <form id="admin-form" method="dialog">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="admin-title">Prijava organizatora</h2>
+    <p class="note">Plan se objavljuje u repo Ski na GitHub-u, isto kao rezultati u Mau Mau. Za to treba tvoj GitHub token. Čuva se samo na ovom uređaju i nikome ga ne šalji.</p>
+    <ol class="steps">
+      <li>Na GitHub-u otvori Settings, pa Developer settings, pa Personal access tokens, pa Fine-grained tokens.</li>
+      <li>Izmeni token koji koristiš za Mau Mau i dodaj mu repo <b>Ski</b>, ili napravi novi samo za repo <b>Ski</b>.</li>
+      <li>Dozvola: Contents, Read and write. Ništa drugo nije potrebno.</li>
+    </ol>
+    <label class="fld" for="admin-token">GitHub token</label>
+    <input class="txt" id="admin-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <div class="sheet-actions">
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="admin-cancel">Otkaži</button>
+      <button type="submit" class="btn" id="admin-save">Sačuvaj token</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="sheet" id="day-dialog" aria-labelledby="day-title">
+  <form id="day-form" method="dialog">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="day-title">Dan</h2>
+    <div id="day-body"></div>
+    <label class="check"><input type="checkbox" id="day-notify"> Pošalji kratko obaveštenje ekipi (ntfy)</label>
+    <div class="sheet-actions">
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="day-cancel">Otkaži</button>
+      <button type="submit" class="btn" id="day-save">Sačuvaj u dnevnik</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="arhiva/2026-12-dolomiti/crypto.js"></script>
+<script src="arhiva/2026-12-dolomiti/journal.js"></script>
+<script src="arhiva/2026-12-dolomiti/app.js"></script>
+</body>
+</html>

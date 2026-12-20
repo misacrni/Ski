@@ -63,11 +63,24 @@ def location(url):
     return None
 
 LETO = re.compile(r'bik|summer|hik|sommer|été|estate|mtb', re.I)
+import html as _html
+def skimap_ime(page):
+    """Naziv i mesto sa skimap.org stranice: <title> je "X ski maps", a <h1> je "X" uz mesto (npr. "Corviglia St. Moritz, Engadin")."""
+    t = re.search(r'<title>(.*?)</title>', page, re.S | re.I)
+    h = re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S | re.I)
+    txt = lambda x: re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
+    title = re.sub(r'\s*ski maps?\s*$', '', txt(t.group(1)), flags=re.I) if t else ''
+    h1 = txt(h.group(1)) if h else ''
+    rest = h1[len(title):].strip(' ,-') if title and h1.lower().startswith(title.lower()) else ''
+    return title, rest.split(',')[0].strip()
+
+SKINFO = {}
 def mape(sid):
     """Najnovije zimske mape sa skimap.org: prvo PDF, inače slika."""
     if not sid: return []
     html = http_text(f'https://skimap.org/skiareas/view/{sid}')
     if not html: return []
+    SKINFO[sid] = skimap_ime(html)
     parts = re.split(r'(?=/skimaps/view/\d+)', html)
     ids = []
     for seg in parts[1:]:
@@ -202,7 +215,7 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
     izabrana.sort(key=lambda x: -x['ocena_putovanja'])
     maxn = int(T.get('max_skijalista', 5))
     sm = [a for a in areas if a.get('skimap')]
-    top, ostala = [], []
+    top, ostala, sid_of = [], [], {}
     for x in izabrana:
         if len(top) >= maxn:
             ostala.append({**x, 'razlog': f'nije među {maxn} najbolje ocenjenih'}); continue
@@ -212,6 +225,7 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
             near = min(sm, key=lambda b: min(haversine(b['lat'], b['lon'], q[0], q[1]) for q in pts), default=None)
             if near and min(haversine(near['lat'], near['lon'], q[0], q[1]) for q in pts) < 8:
                 sid = near['skimap']; x['skimap_iz'] = near['name']
+        sid_of[x['id']] = sid
         x['mape'] = mape(sid)
         if not x['mape']:
             ostala.append({**x, 'razlog': 'nema mape staza na skimap.org'}); continue
@@ -220,8 +234,10 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
     lf = lifts_for([x['id'] for x in top])
     for x in top:
         x['zicare'] = sorted(lf.get(x['id'], []), key=lambda q: (q['z'] if q['z'] is not None else 9999))
-        loc = x.get('locality') or ''
-        x['prikaz'] = x['name'] + (f' ({loc})' if loc and loc.lower() not in x['name'].lower() else '')
+        title, mesto = SKINFO.get(x.get('skimap') or sid_of.get(x['id']), ('', ''))
+        nm = x['name'].lower()
+        dodatak = title if x.get('skimap_iz') else (mesto or (title if title and title.lower() not in nm and nm not in title.lower() else ''))
+        x['prikaz'] = x['name'] + (f' ({dodatak})' if dodatak and dodatak.lower() not in nm else '')
         if x['zicare']:
             u = min(x['zicare'], key=lambda q: haversine(q['lat'], q['lon'], x['ulaz_lat'], x['ulaz_lon']))
             x['ulaz'] = u

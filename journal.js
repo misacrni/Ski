@@ -114,11 +114,16 @@ function dayStats(desc, ids) {
   }
   return {km: Math.round(km * 10) / 10, vert: Math.round(vert), vmax: Math.round(vmax), runs: ids.length ? ids[ids.length - 1] + 1 : 0};
 }
+/* Referentne tačke skijališta: Dolomiti iz AREA_REF, a za putovanja v2 donje stanice žičara izabranih skijališta. */
+function areaRefs() {
+  if (S.trip && S.trip.v === 2 && S.k && S.k.izabrana) return Object.fromEntries(S.k.izabrana.map((a) => [a.id, (a.zicare || []).map((z) => [z.lat, z.lon]).concat([[a.lat, a.lon]])]));
+  return AREA_REF;
+}
 function areasOf(pts) {
   const c = {}; let n = 0;
   for (const p of pts) {
     let best = null, bd = 3000;
-    for (const [id, refs] of Object.entries(AREA_REF)) for (const r of refs) { const d = meters(p, r); if (d < bd) { bd = d; best = id; } }
+    for (const [id, refs] of Object.entries(areaRefs())) for (const r of refs) { const d = meters(p, r); if (d < bd) { bd = d; best = id; } }
     if (best) { c[best] = (c[best] || 0) + 1; n++; }
   }
   return Object.entries(c).filter(([, k]) => k >= Math.max(30, n * 0.08)).sort((a, b) => b[1] - a[1]).map(([id]) => id);
@@ -498,9 +503,10 @@ async function saveDays(list, notify) {
   await sealPut(PATHS.log(), log, 'Dnevnik ' + label + ' (šifrovano)');
   S.log = log;
   if (S.ist) {
-    const res = S.trip.region || 'Dolomiti Superski';
+    const v2 = S.trip.v === 2, grp = v2 && S.trip.profil === 'porodica' ? 'porodica' : 'drustvo';
     for (const d of list) {
-      const x = {date: d.date, season: seasonOf(d.date), resort: res, km: d.kmAll, vmax: d.vmax <= 110 ? Math.round(d.vmax) : null, vert: d.vert, hours: d.hours, group: 'drustvo', src: 'dnevnik', ps: packPs(d.pistes)};
+      const res = v2 ? ((d.areas && d.areas.length ? shortName(areaName(d.areas[0])) : '') || d.resort || S.trip.region) : (S.trip.region || 'Dolomiti Superski');
+      const x = {date: d.date, season: seasonOf(d.date), resort: res, km: d.kmAll, vmax: d.vmax <= 110 ? Math.round(d.vmax) : null, vert: d.vert, hours: d.hours, group: grp, src: 'dnevnik', ps: packPs(d.pistes)};
       const i = S.ist.days.findIndex((y) => y.date === d.date);
       if (i < 0) S.ist.days.push(x); else if (S.ist.days[i].src) S.ist.days[i] = Object.assign(x, {group: S.ist.days[i].group, groupManual: S.ist.days[i].groupManual}); else S.ist.days[i].ps = x.ps;
     }
@@ -608,7 +614,7 @@ function pl(n, one, few, many) { const a = Math.abs(n) % 10, b = Math.abs(n) % 1
 const kids = (arr) => arr.filter((x) => x != null && x !== false);
 /* Dugme koje odmah otvara prijavu organizatora, da se ne traži na dnu stranice. */
 const orgBtn = () => h('button', {type: 'button', class: 'btn small', onclick: () => { $('#admin-token').value = ''; openDlg('#admin-dialog'); }}, 'Prijavi se kao organizator');
-const areaLabel = (id) => (AREA_REF[id] ? shortName(areaName(id)) : id);
+const areaLabel = (id) => (AREA_REF[id] || (S.trip && S.trip.v === 2) ? shortName(areaName(id)) : id);
 const pisteName = (n) => (!n ? 'bez naziva' : /^\d+[a-z]?$/i.test(n.trim()) ? 'Staza ' + n.trim() : n);
 function pisteChip(p, ctx) {
   const n = p.passes || 1, tip = diffName(p.diff) + ', ' + pl(n, 'prolaz', 'prolaza', 'prolaza') + (p.days > 1 ? ' u ' + pl(p.days, 'dan', 'dana', 'dana') : '');
@@ -873,6 +879,7 @@ async function saveBase(name, address, ll) {
   S.priv = priv; S.trip.base = base;
 }
 function renderBaseBox(locked, admin) {
+  if (!document.getElementById('base-box')) return;
   const show = admin && locked && !!S.dk;
   $('#base-box').hidden = !show;
   if (!show) return;
@@ -903,7 +910,7 @@ function wireJournal() {
     finally { btn.disabled = false; btn.textContent = old; renderLockBox(!!S.lock, isAdmin()); }
   });
   $('#lock-out').addEventListener('click', () => { forgetKey(); location.reload(); });
-  $('#base-set').addEventListener('click', async () => {
+  if (document.getElementById('base-set')) $('#base-set').addEventListener('click', async () => {
     const name = $('#base-name').value.trim(), address = $('#base-addr').value.trim(), ll = parseLatLon($('#base-ll').value), btn = $('#base-set');
     if (!name) { toast('Upiši naziv smeštaja.'); return; }
     if (!ll) { toast('Koordinate nisu prepoznate. Upiši ih kao 46.3760, 11.6600.'); return; }

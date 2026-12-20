@@ -5,6 +5,15 @@
   "region": "Dolomiti Superski",
   "from": "2026-12-13",
   "to": "2026-12-17",
+  "active": false
+ },
+ {
+  "id": "2027-01-livigno",
+  "name": "Livigno 2027",
+  "region": "Livigno",
+  "from": "2027-01-10",
+  "to": "2027-01-15",
+  "v": 2,
   "active": true
  }
 ]

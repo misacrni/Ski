@@ -370,3 +370,21 @@ button.piste:disabled{opacity:.6;cursor:progress}
 .map-piste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:10px 12px;border:2px solid var(--glacier);border-radius:var(--r-md);background:var(--panel);font-size:14px}
 .map-piste .piste{font-weight:600}
 .prev-day{padding:8px 0;border-bottom:1px solid var(--line)}
+
+/* verzija 2: dugmad na kartici, putovanja, obrazac za put */
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts .btn{text-decoration:none}
+.ticket .acts{margin-top:12px}
+.trips-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.trips-head .grow{flex:1}
+.trips{list-style:none;margin:0;padding:0}
+.trips li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.trips li>div{flex:1;min-width:0}
+.trips li small{color:var(--muted)}
+.trips li.on b{font-family:var(--display);font-size:19px}
+.grid2f,.grid3f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.grid3f{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid2f .fld,.grid3f .fld{font-size:15px}
+.sheet fieldset .txt{margin-top:6px}
+#how{margin-top:14px}
+#how p{margin:6px 0}

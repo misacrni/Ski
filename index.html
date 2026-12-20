@@ -15,14 +15,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="app.css?v=20261218b">
+<link rel="stylesheet" href="app.css?v=20261220a">
 </head>
 <body>
 <div class="login" id="login" hidden>
   <form class="login-card" id="login-form">
     <img src="icons/icon.svg" alt="" width="64" height="64">
     <h1>Ski plan</h1>
-    <p class="note">Aplikacija je zaključana. Upiši lozinku koju si dobio od organizatora.</p>
+    <p class="note">Upiši lozinku koju si dobio od organizatora.</p>
     <label class="fld" for="login-pw">Lozinka</label>
     <input class="txt" id="login-pw" type="password" autocomplete="current-password" required>
     <label class="check"><input type="checkbox" id="login-remember" checked> Zapamti na ovom uređaju</label>
@@ -35,61 +35,47 @@
   <div class="wrap">
     <div class="trip-row">
       <span class="kicker" id="trip-kicker">Ski plan</span>
-      <nav class="topnav" aria-label="Delovi stranice">
-        <a href="#danas">Danas</a><a href="#skijalista">Skijališta</a><a href="#prognoza">Prognoza</a><a href="#istorija">3 dana</a><a href="#info">Info</a><a href="#dnevnik">Dnevnik</a><a href="#obavestenja">Objave</a><a href="#izvori">Izvori</a><a href="#organizator">Organizator</a>
-      </nav>
       <select id="trip-select" class="trip-select" aria-label="Putovanje" hidden></select>
     </div>
     <h1 id="trip-title">Učitavam…</h1>
-    <div class="meta"><p><span id="updated">—</span> <span id="stale"></span></p><button type="button" id="refresh" class="refresh" hidden><span class="ri" aria-hidden="true">↻</span> Osveži</button><a href="#obavestenja" id="bell" class="refresh" hidden><span aria-hidden="true">🔔</span> Objave</a></div>
+    <div class="meta"><p><span id="updated">—</span> <span id="stale"></span></p><button type="button" id="refresh" class="refresh" hidden><span class="ri" aria-hidden="true">↻</span> Osveži</button></div>
     <p class="lede" id="headline"></p>
   </div>
 </header>
 
 <main class="wrap" id="app">
   <section id="danas" class="sec">
-    <div class="label">Izaberi dan. Tačka označava dan skijanja, a isprekidan okvir prethodni dan.</div>
     <div class="days" id="days" role="group" aria-label="Dani"></div>
     <div class="card hero" id="hero"></div>
   </section>
 
-  <section id="mapa" class="sec">
-    <h2>Mapa i transfer od smeštaja</h2>
-    <p class="note">Reljef i ski staze su sa OpenTopoMap i OpenSnowMap. Tačke su prve žičare, obojene po oceni za izabrani dan. Dodirni tačku za transfer i rutu u Google Maps. Staza iz dnevnika ili istorije se ovde prikaže kad je dodirneš.</p>
-    <div id="map-piste" class="map-piste" role="status" hidden></div>
-    <div class="card map-card"><div id="map" class="map" aria-label="Mapa skijališta"></div></div>
-    <div class="legend"><span><i class="sw hi"></i>ocena 70+</span><span><i class="sw mid"></i>50–69</span><span><i class="sw lo"></i>ispod 50</span><span><i class="ln"></i>Sellaronda (približno)</span><span>🏠 smeštaj</span></div>
-  </section>
-
   <section id="skijalista" class="sec">
     <h2>Skijališta · <span id="cards-day">—</span></h2>
-    <p class="note">Poređano po oceni. Za buduće dane staze su iz poslednjeg izveštaja (otvaranje staza se ne prognozira), menja se samo vreme.</p>
     <div class="cards" id="cards"></div>
+    <details class="details" id="how"><summary>Kako se računa ocena</summary><div id="formula"></div></details>
   </section>
 
   <section id="prognoza" class="sec">
-    <h2>Prognoza po danima</h2>
-    <p class="note">Najviša temperatura na srednjoj visini i novi sneg. Bleđe kolone su prethodni dani. Dodirni dan da ga izabereš.</p>
+    <h2>Prognoza</h2>
     <div class="card"><div class="mwrap"><div class="matrix" id="matrix"></div></div></div>
   </section>
 
-  <section id="istorija" class="sec">
-    <h2>Poslednja 3 dana</h2>
-    <p class="note">Otvorene staze (%) po danu i ukupan novi sneg po prognozi tih dana. Beleži se jednom dnevno, u osvežavanju oko 12h.</p>
-    <div class="card" id="trend"></div>
+  <section id="mapa" class="sec">
+    <h2>Mapa</h2>
+    <div id="map-piste" class="map-piste" role="status" hidden></div>
+    <div class="card map-card"><div id="map" class="map" aria-label="Mapa skijališta"></div></div>
+    <div class="legend"><span><i class="sw hi"></i>70+</span><span><i class="sw mid"></i>50–69</span><span><i class="sw lo"></i>ispod 50</span><span>🏠 smeštaj</span></div>
   </section>
 
-  <section id="info" class="sec">
-    <div class="grid2">
-      <div class="card"><h3>Sellaronda</h3><div id="sella"></div></div>
-      <div class="card"><h3>Put i naredni dani</h3><p id="outlook"></p></div>
-      <div class="card"><h3>Novi sneg narednih dana</h3><p id="snowtrend"></p></div>
-      <div class="card"><h3>Lavine (van staza)</h3><p id="aval"></p></div>
+  <section id="putovanja" class="sec">
+    <div class="card">
+      <div class="trips-head"><h2>Putovanja</h2><span class="grow"></span><button type="button" class="btn small" id="trip-new" hidden>Novi put</button></div>
+      <ul class="trips" id="trips"></ul>
     </div>
   </section>
 
   <section id="dnevnik" class="sec" hidden>
-    <div class="j-head"><img class="avatar sm" src="icons/avatar.svg" alt=""><div><h2>Dnevnik</h2><p class="note">Staze po danu, prepoznate iz Slopes GPX-a. Nove su one koje ranije nisam vozio.</p></div></div>
+    <div class="j-head"><img class="avatar sm" src="icons/avatar.svg" alt=""><div><h2>Dnevnik</h2><p class="note">Staze po danu iz Slopes GPX-a. Nove su one koje ranije nisi vozio.</p></div></div>
     <div class="j-tools"><button type="button" class="btn small" id="log-add" hidden>Dodaj dane (GPX iz Slopesa)</button><input type="file" id="log-file" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple hidden><span class="small na" id="log-status" role="status"></span></div>
     <div id="log-body" class="log-list"></div>
   </section>
@@ -104,41 +90,22 @@
 
   <section id="obavestenja" class="sec" hidden>
     <div class="card notify">
-      <h2>Objave</h2>
-      <p class="note">Oko 6h stiže predlog za danas, a oko 12h izveštaj i predlog za sutra. U 9h i 19h poruka stiže samo kad se nešto bitno promeni: najbolje skijalište, otvaranje ili zatvaranje staza, Sellaronda, Marmolada, jak sneg ili vetar.</p>
+      <h2>Obaveštenja na telefon</h2>
+      <p class="note">Tokom dana skijanja, ujutru i u podne, stiže stanje žičara i predlog.</p>
       <ol class="steps">
-        <li>Instaliraj besplatnu aplikaciju ntfy: <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">App Store</a> ili <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Google Play</a>.</li>
-        <li>U aplikaciji tapni <b>+</b> i upiši temu <code id="ntfy-topic"></code> <button type="button" class="btn ghost small" id="ntfy-copy">Kopiraj temu</button></li>
-        <li>Tapni <b>Subscribe</b> i dozvoli obaveštenja.</li>
+        <li>Instaliraj ntfy: <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">App Store</a> ili <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Google Play</a>.</li>
+        <li>Tapni <b>+</b> i upiši temu <code id="ntfy-topic"></code> <button type="button" class="btn ghost small" id="ntfy-copy">Kopiraj</button></li>
       </ol>
-      <p class="note">Na računaru temu možeš da pratiš i u pregledaču: <a id="ntfy-web" target="_blank" rel="noopener">ntfy.sh</a>.</p>
-    </div>
-  </section>
-
-  <section id="ekipa" class="sec">
-    <div class="card">
-      <h2>Kako ocenjujemo skijalište</h2>
-      <ul class="list" id="team"></ul>
-      <details class="details"><summary>Tačna formula ocene</summary><p id="formula"></p></details>
-    </div>
-  </section>
-
-  <section id="putovanja" class="sec">
-    <div class="card">
-      <h2>Putovanja i istorija skijanja</h2>
-      <ul class="list" id="trips"></ul>
     </div>
   </section>
 
   <section id="izvori" class="sec">
     <div class="card">
-      <h2>Izvori podataka</h2>
+      <h3>Izvori</h3>
       <ul class="list" id="sources"></ul>
-      <h3 class="ages-h">Starost podataka</h3>
-      <ul class="list" id="ages"></ul>
-      <p class="note">Claude osvežava podatke četiri puta dnevno, oko 6, 9, 12 i 19h, do 17. decembra. Dugme Osveži u zaglavlju odmah proverava da li je stiglo nešto novo. Vreme vožnje i koordinate su okvirni, a rutu uvek proveri u Google Maps.</p>
     </div>
   </section>
+
   <section id="organizator" class="sec">
     <div class="card">
       <h3>Organizator</h3>
@@ -150,13 +117,6 @@
         <p class="note" id="lock-state"></p>
         <div class="row"><input class="txt" id="lock-pw" type="text" autocomplete="off" spellcheck="false" placeholder="bar 8 znakova"><button type="button" class="btn small" id="lock-set">Postavi lozinku</button></div>
       </div>
-      <div id="base-box" class="lock-box" hidden>
-        <h4>Smeštaj</h4>
-        <p class="note" id="base-state">Smeštaj se čuva šifrovan i vidi ga samo ekipa sa lozinkom. Koordinate kopiraj iz Google Maps (dugi pritisak na mesto, pa kopiraj brojeve sa vrha).</p>
-        <input class="txt" id="base-name" type="text" autocomplete="off" placeholder="Naziv smeštaja">
-        <input class="txt" id="base-addr" type="text" autocomplete="off" placeholder="Adresa (nije obavezna)">
-        <div class="row"><input class="txt" id="base-ll" type="text" autocomplete="off" spellcheck="false" placeholder="Koordinate, npr. 46.3760, 11.6600"><button type="button" class="btn small" id="base-set">Sačuvaj smeštaj</button></div>
-      </div>
       <p><button type="button" class="btn ghost small" id="lock-out" hidden>Zaključaj na ovom uređaju</button></p>
     </div>
   </section>
@@ -164,32 +124,52 @@
 
 <nav class="tabbar" aria-label="Navigacija">
   <a href="#danas" data-tab="danas"><span>🏔️</span>Danas</a>
-  <a href="#mapa" data-tab="mapa"><span>🗺️</span>Mapa</a>
   <a href="#skijalista" data-tab="skijalista"><span>⛷️</span>Skijališta</a>
   <a href="#prognoza" data-tab="prognoza"><span>🌤️</span>Prognoza</a>
-  <a href="#info" data-tab="info"><span>ℹ️</span>Info</a>
+  <a href="#mapa" data-tab="mapa"><span>🗺️</span>Mapa</a>
+  <a href="#putovanja" data-tab="putovanja"><span>🧳</span>Putovanja</a>
 </nav>
 
-<dialog class="sheet" id="plan-dialog" aria-labelledby="plan-title">
-  <form id="plan-form" method="dialog">
+<dialog class="sheet" id="trip-dialog" aria-labelledby="trip-title-d">
+  <form id="trip-form" method="dialog">
     <div class="sheet-grip" aria-hidden="true"></div>
-    <h2 id="plan-title">Plan za dan</h2>
-    <p class="note" id="plan-day"></p>
+    <h2 id="trip-title-d">Novi put</h2>
+    <p class="note">Posle čuvanja akcija bira do 5 skijališta i računa ocene, za oko 10 minuta. Prognoza se uključuje 7 dana pre skijanja.</p>
+    <label class="fld" for="t-naziv">Naziv</label>
+    <input class="txt" id="t-naziv" type="text" required maxlength="60" placeholder="npr. Livigno 2027">
+    <label class="fld" for="t-mesto">Mesto</label>
+    <input class="txt" id="t-mesto" type="text" required maxlength="60" placeholder="npr. Livigno">
     <fieldset>
-      <legend>Gde bi skijao? Najviše dva skijališta.</legend>
-      <div class="opts" id="plan-areas"></div>
+      <legend>Smeštaj <span class="na">(šifrovano, vidi ga samo ko ima lozinku)</span></legend>
+      <input class="txt" id="t-sm-naziv" type="text" maxlength="80" placeholder="Naziv smeštaja">
+      <input class="txt" id="t-sm-adresa" type="text" maxlength="120" placeholder="Adresa (nije obavezno)">
+      <input class="txt" id="t-sm-ll" type="text" required spellcheck="false" placeholder="Koordinate iz Google Maps, npr. 46.5321, 10.1287">
+      <p class="small na">U Google Maps dugo pritisni smeštaj i kopiraj brojeve sa vrha.</p>
     </fieldset>
-    <fieldset id="plan-sectors-fs" hidden>
-      <legend>Delovi koje ne želiš da propustiš</legend>
-      <div class="opts" id="plan-sectors"></div>
+    <div class="grid2f">
+      <div><label class="fld" for="t-dolazak">Dolazak</label><input class="txt" id="t-dolazak" type="date"></div>
+      <div><label class="fld" for="t-odlazak">Odlazak</label><input class="txt" id="t-odlazak" type="date"></div>
+      <div><label class="fld" for="t-od">Prvi dan skijanja</label><input class="txt" id="t-od" type="date" required></div>
+      <div><label class="fld" for="t-do">Poslednji dan skijanja</label><input class="txt" id="t-do" type="date" required></div>
+    </div>
+    <fieldset>
+      <legend>Ko ide</legend>
+      <div class="opts">
+        <label class="opt" for="t-p-por"><input type="radio" name="t-profil" id="t-p-por" value="porodica" checked><span>Porodica</span></label>
+        <label class="opt" for="t-p-dru"><input type="radio" name="t-profil" id="t-p-dru" value="drustvo"><span>Društvo</span></label>
+      </div>
     </fieldset>
-    <label class="fld" for="plan-note">Beleška za ekipu <span class="na">(nije obavezno)</span></label>
-    <textarea id="plan-note" rows="2" maxlength="200" placeholder="npr. Saslong pre pauze, pivo na Seceda u 12h"></textarea>
+    <label class="fld" for="t-skola">Ski škola <span class="na">(nije obavezno)</span></label>
+    <input class="txt" id="t-skola" type="text" maxlength="120" placeholder="npr. deca 10–15.1, 9:00–13:30">
+    <div class="grid3f">
+      <div><label class="fld" for="t-voznja">Najduža vožnja (min)</label><input class="txt" id="t-voznja" type="number" min="15" max="180" step="5" value="90"></div>
+      <div><label class="fld" for="t-km">Najmanje km staza</label><input class="txt" id="t-km" type="number" min="5" max="200" step="5" value="30"></div>
+      <div><label class="fld" for="t-broj">Broj skijališta</label><input class="txt" id="t-broj" type="number" min="1" max="8" step="1" value="5"></div>
+    </div>
     <div class="sheet-actions">
-      <button type="button" class="btn ghost" id="plan-clear">Obriši plan za ovaj dan</button>
       <span class="grow"></span>
-      <button type="button" class="btn ghost" id="plan-cancel">Otkaži</button>
-      <button type="submit" class="btn" id="plan-save">Objavi plan</button>
+      <button type="button" class="btn ghost" id="trip-cancel">Otkaži</button>
+      <button type="submit" class="btn" id="trip-save">Sačuvaj put</button>
     </div>
   </form>
 </dialog>
@@ -197,12 +177,7 @@
   <form id="admin-form" method="dialog">
     <div class="sheet-grip" aria-hidden="true"></div>
     <h2 id="admin-title">Prijava organizatora</h2>
-    <p class="note">Plan se objavljuje u repo Ski na GitHub-u, isto kao rezultati u Mau Mau. Za to treba tvoj GitHub token. Čuva se samo na ovom uređaju i nikome ga ne šalji.</p>
-    <ol class="steps">
-      <li>Na GitHub-u otvori Settings, pa Developer settings, pa Personal access tokens, pa Fine-grained tokens.</li>
-      <li>Izmeni token koji koristiš za Mau Mau i dodaj mu repo <b>Ski</b>, ili napravi novi samo za repo <b>Ski</b>.</li>
-      <li>Dozvola: Contents, Read and write. Ništa drugo nije potrebno.</li>
-    </ol>
+    <p class="note">Za upis u repo Ski treba tvoj GitHub token (Fine-grained, samo repo Ski, Contents: Read and write). Čuva se samo na ovom uređaju.</p>
     <label class="fld" for="admin-token">GitHub token</label>
     <input class="txt" id="admin-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
     <div class="sheet-actions">
@@ -217,7 +192,7 @@
     <div class="sheet-grip" aria-hidden="true"></div>
     <h2 id="day-title">Dan</h2>
     <div id="day-body"></div>
-    <label class="check"><input type="checkbox" id="day-notify"> Pošalji kratko obaveštenje ekipi (ntfy)</label>
+    <label class="check"><input type="checkbox" id="day-notify"> Pošalji kratko obaveštenje (ntfy)</label>
     <div class="sheet-actions">
       <span class="grow"></span>
       <button type="button" class="btn ghost" id="day-cancel">Otkaži</button>
@@ -229,7 +204,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="crypto.js?v=20261218b"></script>
-<script src="journal.js?v=20261216a"></script>
-<script src="app.js?v=20261218b"></script>
+<script src="journal.js?v=20261220a"></script>
+<script src="app.js?v=20261220a"></script>
 </body>
 </html>
