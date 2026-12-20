@@ -10,7 +10,7 @@
   {
    "id": "56ced770e47a5aac3bdafb41d79e72cee854d586",
    "name": "Cortina d'Ampezzo",
-   "prikaz": "Cortina d'Ampezzo (Misurina)",
+   "prikaz": "Cortina d'Ampezzo",
    "country": "IT",
    "lat": 46.53776,
    "lon": 12.14344,
@@ -246,7 +246,7 @@
   {
    "id": "9b2093b6f51e5451ed93006189f00a937cefc2c6",
    "name": "Val di Fassa",
-   "prikaz": "Val di Fassa (Alba di Canazei - Ciampac)",
+   "prikaz": "Val di Fassa",
    "country": "IT",
    "lat": 46.45545,
    "lon": 11.73029,
@@ -580,7 +580,7 @@
   {
    "id": "d68b7ce7be8a7b5b3a0e020eeb9dce4770f0da6b",
    "name": "Klausberg Skiarena",
-   "prikaz": "Klausberg Skiarena (Speikboden - Klausberg)",
+   "prikaz": "Klausberg Skiarena",
    "country": "IT",
    "lat": 46.95723,
    "lon": 11.9431,
@@ -767,7 +767,7 @@
   {
    "id": "fca6e2a27977f0cdca3016e8e9c4a9a643d53f2b",
    "name": "Val Gardena, Gröden, Gherdëina",
-   "prikaz": "Val Gardena, Gröden, Gherdëina (Dolomiti Superski)",
+   "prikaz": "Val Gardena",
    "country": "IT",
    "lat": 46.56224,
    "lon": 11.74726,
@@ -2103,7 +2103,7 @@
   {
    "id": "748fee00e468b5d11016d8f9dab6e2e214ea78f5",
    "name": "Latemar Dolomites",
-   "prikaz": "Latemar Dolomites (Val di Fiemme)",
+   "prikaz": "Latemar Dolomites",
    "country": "IT",
    "lat": 46.35309,
    "lon": 11.5481,
