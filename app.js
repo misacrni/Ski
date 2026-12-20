@@ -48,7 +48,8 @@ const areaName = (id) => { const a = areaById(id); return a ? (a.prikaz || a.nam
 const shortName = (n) => String(n).split(' (')[0].split(' / ')[0];
 const scoreCls = (s) => (s == null ? 'na' : s >= 70 ? 'hi' : s >= 50 ? 'mid' : 'lo');
 function meters2(a, b) { const la = (a.lat + b.lat) / 2 * Math.PI / 180; return Math.hypot((a.lat - b.lat) * 111195, (a.lon - b.lon) * 111195 * Math.cos(la)); }
-const home = () => (S.trip && S.trip.base && S.trip.base.lat != null ? S.trip.base : (S.P && S.P.smestaj) || null);
+/* Smeštaj: tačne koordinate su šifrovane (posle otključavanja); dok nisu upisane, računa se od centra mesta. */
+const home = () => (S.trip && S.trip.base && S.trip.base.lat != null ? S.trip.base : (S.P && S.P.smestaj ? Object.assign({javno: true}, S.P.smestaj) : null));
 
 /* Najbliža žičara smeštaju: za skijalište u mestu po vazdušnoj liniji od smeštaja, za ostala ona do koje vodi put (akcija, OSRM). */
 function nearestLift(a) {
@@ -57,7 +58,7 @@ function nearestLift(a) {
   if (!b || (num(a.voznja_min) > 15 && a.ulaz)) return a.ulaz || z[0];
   return z.reduce((best, q) => (meters2(b, q) < meters2(b, best) ? q : best));
 }
-const liftLabel = (q) => (q ? (q.n || '') + (q.t && LIFT[q.t] ? (q.n ? ' (' + LIFT[q.t] + ')' : LIFT[q.t]) : '') || 'žičara' : 'žičara');
+const liftLabel = (q) => (!q ? 'žičara' : q.n ? q.n.replace(/\s*\(\d+\)\s*$/, '') : (LIFT[q.t] || 'žičara'));
 const mapsUrl = (q) => 'https://www.google.com/maps/search/?api=1&query=' + q.lat + ',' + q.lon;
 function routeUrl(q) {
   const b = home(), walk = b && meters2(b, q) < 1500;
@@ -67,7 +68,8 @@ function access(a) {
   const q = nearestLift(a), b = home();
   if (!q) return '';
   const m = b ? meters2(b, q) : null;
-  if (m != null && m < 1500) return '🚶 ' + liftLabel(q) + ', oko ' + (Math.round(m / 100) * 100) + ' m od smeštaja';
+  if (m != null && m < 1500) return '🚶 ' + liftLabel(q) + ', oko ' + (Math.round(m / 100) * 100) + ' m od ' + (b.javno ? 'centra mesta' : 'smeštaja');
+  if (b && b.javno && num(a.voznja_min) <= 15) return '🚶 ' + liftLabel(q) + ', najbliža centru mesta';
   return '🚗 ' + liftLabel(q) + ', oko ' + a.voznja_min + ' min' + (a.voznja_km ? ' (' + a.voznja_km + ' km)' : '') + (a.napomena ? ', ' + a.napomena : '');
 }
 
@@ -138,6 +140,7 @@ function renderHeader() {
   else if (!S.k) line = 'Skijališta se računaju. Proveri ponovo za nekoliko minuta.';
   else if (rf && t < rf) line = 'Prognoza stiže od ' + day(rf) + ', a stanje žičara tokom dana skijanja. Do tada su skijališta poređana po oceni za putovanje.';
   else if (t > S.P.do) line = 'Put je završen.';
+  if (isAdmin() && S.dk && !(S.trip.base && S.trip.base.lat != null)) line = (line ? line + ' ' : '') + 'Upiši koordinate smeštaja (Putovanja, Izmeni), da se računa najbliža žičara smeštaju.';
   $('#headline').textContent = line;
   $('#stale').textContent = '';
   const ts = $('#trip-select');
