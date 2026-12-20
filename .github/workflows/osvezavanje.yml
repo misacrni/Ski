@@ -1,5 +1,4 @@
-# Svaki dan ujutru i popodne: prognoza (Open-Meteo) za izabrana skijališta aktuelnih putovanja,
-# od 7 dana pre skijanja do kraja puta. Stanje staza i žičara tokom dana skijanja upisuje Claude (data/stanje.json).
+# Svaki dan ujutru i popodne: prognoza (Open-Meteo) za izabrana skijališta putovanja koja nisu završena. Stanje staza i žičara tokom dana skijanja upisuje Claude (data/stanje.json).
 name: Osvežavanje prognoze
 
 on:

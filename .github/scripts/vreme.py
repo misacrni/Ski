@@ -1,4 +1,4 @@
-"""Dnevna prognoza za izabrana skijališta aktuelnih putovanja (od 7 dana pre skijanja do kraja puta).
+"""Dnevna prognoza za izabrana skijališta putovanja koja nisu završena (od upisa puta do kraja puta).
 Izvor: Open-Meteo (open-meteo.com, CC BY 4.0). Izlaz: trips/<id>/data/vreme.json."""
 import json, glob, os, datetime, urllib.request, urllib.parse
 
@@ -18,9 +18,8 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
     T = json.load(open(pf)); tdir = os.path.dirname(pf)
     if not T.get('od') or not T.get('do'): continue
     od, do = datetime.date.fromisoformat(T['od']), datetime.date.fromisoformat(T['do'])
-    start = datetime.date.fromisoformat(T['osvezavanje_od']) if T.get('osvezavanje_od') else od - datetime.timedelta(days=7)
-    if not (start <= TODAY <= do):
-        print(pf, ': osvežavanje nije aktivno (', start, '–', do, ')'); continue
+    if TODAY > do:
+        print(pf, ': put je završen'); continue
     try: K = json.load(open(tdir + '/data/kandidati.json'))
     except Exception: print(pf, ': nema kandidati.json'); continue
     A = K.get('izabrana') or []

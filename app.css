@@ -111,7 +111,7 @@ h3{font-size:19px;font-weight:600;margin-bottom:6px}
 .leaflet-popup-content{font-size:14px;line-height:1.5;margin:10px 12px}
 
 /* ---------- kartice skijališta ---------- */
-.cards{display:grid;grid-template-columns:1fr;gap:12px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .area{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--line)}
 .area.hi{border-left-color:var(--good)}.area.mid{border-left-color:var(--fair)}.area.lo{border-left-color:var(--poor)}
 .area.plan{box-shadow:0 0 0 2px var(--rose)}
@@ -388,3 +388,55 @@ button.piste:disabled{opacity:.6;cursor:progress}
 .sheet fieldset .txt{margin-top:6px}
 #how{margin-top:14px}
 #how p{margin:6px 0}
+
+/* prognoza i sneg u kartici skijališta (po uzoru na bergfex) */
+.elev{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fc{margin-top:2px}
+.fc-h{font:600 15px var(--display);margin-bottom:4px}
+.fc-h small{font:400 13px var(--text);color:var(--muted)}
+.fc-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(60px,1fr);gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.fc-row::-webkit-scrollbar{display:none}
+.fc-d{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 4px;border:1px solid transparent;border-radius:var(--r-sm);background:var(--soft);font:inherit;color:inherit;cursor:pointer}
+.fc-d.on{border-color:var(--ink);background:var(--panel)}
+.fc-d.trip .fc-day::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rose);margin-left:3px;vertical-align:middle}
+.fc-day{font-size:13px;font-weight:600}
+.fc-ic{font-size:24px;line-height:1.1}
+.fc-t{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc-t i{font-style:normal;color:var(--glacier);margin-left:3px}
+.fc-sun,.fc-sn{width:100%;text-align:center;font:600 13px/1.6 var(--text);border-radius:6px}
+.fc-sun{background:color-mix(in srgb,#e0b100 calc(var(--a)*100%),transparent)}
+.fc-sn{color:var(--muted)}
+.fc-sn.lo{background:color-mix(in srgb,var(--glacier) 22%,transparent);color:var(--ink)}
+.fc-sn.hi{background:var(--glacier);color:#fff}
+.fc-w{font-size:12px;color:var(--fair)}
+.snowrep{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:14px;padding:8px 10px;border-radius:var(--r-sm);background:var(--soft)}
+.snowrep.na{color:var(--muted);font-size:13.5px}
+.snowrep b{font:700 19px var(--display)}
+.snowrep small{display:block;color:var(--muted);font-size:12.5px}
+.snowrep .lifts{margin-left:auto;text-align:right}
+.lbar{display:block;width:120px;height:8px;border-radius:999px;background:var(--piste-red);overflow:hidden;margin-top:3px}
+.lbar i{display:block;height:100%;background:var(--good)}
+.chip-gap{align-self:center;color:var(--muted);padding:0 2px}
+
+/* istorija po sezonama */
+.season-box{border-top:1px solid var(--line);padding:8px 0}
+.season-box>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:6px;min-height:36px}
+.season-box>summary::-webkit-details-marker{display:none}
+.season-box>summary::before{content:"▸";color:var(--muted);width:1em}
+.season-box[open]>summary::before{content:"▾"}
+.season-box>summary b{font:600 19px var(--display)}
+.trip-box{margin:6px 0 0 1em;border-radius:var(--r-sm);background:var(--soft)}
+.trip-box>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:6.4em 1fr auto;gap:8px;align-items:center;padding:8px 10px}
+.trip-box>summary::-webkit-details-marker{display:none}
+.tb-when{font:600 16px var(--display);font-variant-numeric:tabular-nums}
+.tb-when small,.tb-name small{display:block;font:400 12.5px var(--text);color:var(--muted)}
+.tb-name{min-width:0;font-size:14.5px;font-weight:600}
+.tb-days{padding:0 10px 8px}
+.tb-day{display:grid;grid-template-columns:5.6em 1fr auto;gap:8px;font-size:13.5px;padding:4px 0;border-top:1px dashed var(--line)}
+.area{min-width:0}
+.area>*{min-width:0}
+.fc-row{grid-auto-columns:minmax(62px,1fr)}
+.fc-t{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.fc-t i{margin-left:0;font-size:13px}
+.area-name{overflow-wrap:anywhere}
+.tb-day.one{grid-template-columns:5.6em 1fr}

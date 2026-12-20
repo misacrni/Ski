@@ -785,18 +785,13 @@ function renderHistory(open, admin) {
   const parts = [
     h('div', {class: 'bigs'}, big(nf(nDays), 'dana na snegu'), big(String(nSeasons), 'sezona'), big(nf(nKm), 'km'), big(T.vmax ? T.vmax.kmh + ' km/h' : '—', 'najbrže')),
     groupBlock(I.days),
-    T.vmax ? h('p', {class: 'small na'}, 'Najveća brzina: ' + T.vmax.resort + ', ' + day(T.vmax.date) + ' Vrednosti preko 110 km/h su izbačene kao GPS greške.') : null,
-    h('h4', null, 'Sezone'),
-    h('div', {class: 'seasons'}, ...seasonChips(I).map((s) => h('div', {class: 'season'},
-      h('div', {class: 'season-head'}, h('b', null, s.season), h('span', {class: 'na'}, pl(s.days, 'dan', 'dana', 'dana') + ', ' + nf(s.km) + ' km' + (s.vmax ? ', do ' + s.vmax + ' km/h' : ''))),
-      h('div', {class: 'chips'}, ...s.chips.map((r) => h('span', {class: 'chip-s' + (r.group === 'porodica' ? ' fam' : ''), title: r.group === 'porodica' ? 'sa porodicom' : 'sa društvom'}, r.name + ' ', h('b', null, String(r.days)))))))),
-    (I.days || []).some((d) => d.group) ? h('p', {class: 'small na legend'}, h('span', {class: 'chip-s'}, 'sa društvom'), ' ', h('span', {class: 'chip-s fam'}, 'sa porodicom')) : null,
+    seasonTrips(I, admin),
     I.missing ? h('p', {class: 'small na'}, I.missing) : null,
-    dayList(I, admin),
     h('h4', null, 'Vožene staze po GPS-u'),
     nm.length ? h('p', {class: 'small'}, 'Staza sa imenom: ' + nm.length + ' (plavih ' + nmDiff('blue') + ', crvenih ' + nmDiff('red') + ', crnih ' + nmDiff('black') + '). Broj ispred imena je koliko puta si se spustio tom stazom, a lista je poređana po tom broju.')
       : h('p', {class: 'note'}, 'Staze još nisu prepoznate. Uvezi najnoviji Ski-istorija-uvoz.json.'),
     ...resortGroups(nm).map(([res, list]) => h('details', {class: 'sec-det'}, h('summary', null, res + ' (' + pl(list.length, 'staza', 'staze', 'staza') + ', ' + pl(list.reduce((x, r) => x + r.passes, 0), 'prolaz', 'prolaza', 'prolaza') + ')'), pisteList(list, true, {resort: res}))),
+    T.vmax ? h('p', {class: 'small na'}, 'Najveća brzina: ' + T.vmax.resort + ', ' + day(T.vmax.date) + ' Vrednosti preko 110 km/h su izbačene kao GPS greške.') : null,
   ];
   el.replaceChildren(...kids(parts));
 }
@@ -832,6 +827,51 @@ function tripsOf(days) {
     const res = [...new Set(t.days.map((d) => d.resort))];
     return {days: t.days, from: t.days[0].date, to: t.days[t.days.length - 1].date, resorts: res, group: g.size > 1 ? 'mix' : [...g][0], vert: t.days.reduce((x, d) => x + (d.vert || 0), 0)};
   });
+}
+/* Istorija po sezonama (najnovija prva); u sezoni putovanja idu po datumu, svako se otvara na dane. */
+const MES = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'];
+const dm = (d) => +d.slice(8, 10) + '.' + +d.slice(5, 7) + '.';
+function seasonTrips(I, admin) {
+  const trips = tripsOf(I.days).slice().reverse();
+  if (!trips.length) return null;
+  const by = new Map();
+  trips.forEach((t) => { const s = seasonOf(t.from); (by.get(s) || by.set(s, []).get(s)).push(t); });
+  const seasons = [...by.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1));
+  const togg = (t) => {
+    const lab = t.group === 'porodica' ? 'Porodica' : t.group === 'mix' ? 'Mešovito' : 'Društvo';
+    const cls = 'grp-tog' + (t.group === 'porodica' ? ' fam' : t.group === 'mix' ? ' mix' : '');
+    return admin ? h('button', {type: 'button', class: cls, title: 'Promeni oznaku za ceo put', onclick: (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const next = t.group === 'drustvo' ? 'porodica' : 'drustvo';
+      t.days.forEach((d) => { d.group = next; d.groupManual = true; }); S.istDirty = true; renderHistory(true, true); renderProfile(); }}, lab) : h('span', {class: cls}, lab);
+  };
+  const out = [h('h4', null, 'Putovanja')];
+  seasons.forEach(([season, list], si) => {
+    const km = Math.round(list.reduce((x, t) => x + t.days.reduce((y, d) => y + (d.km || 0), 0), 0));
+    const nd = list.reduce((x, t) => x + t.days.length, 0);
+    const box = h('details', {class: 'season-box'}, h('summary', null, h('b', null, season), h('span', {class: 'na'}, ' ' + pl(list.length, 'putovanje', 'putovanja', 'putovanja') + ', ' + pl(nd, 'dan', 'dana', 'dana') + ', ' + nf(km) + ' km')));
+    if (si === 0 || S.istDirty) box.open = true;
+    list.forEach((t) => {
+      const tkm = Math.round(t.days.reduce((x, d) => x + (d.km || 0), 0));
+      const when = t.from === t.to ? dm(t.from) : (t.from.slice(5, 7) === t.to.slice(5, 7) ? +t.from.slice(8, 10) : dm(t.from)) + '–' + dm(t.to);
+      const name = t.resorts.join(', ');
+      const det = h('details', {class: 'trip-box'},
+        h('summary', null,
+          h('span', {class: 'tb-when'}, when, h('small', null, MES[+t.from.slice(5, 7) - 1] + ' ' + t.from.slice(0, 4))),
+          h('span', {class: 'tb-name'}, name, h('small', null, pl(t.days.length, 'dan', 'dana', 'dana') + ', ' + nf(tkm) + ' km, ' + nf(round100(t.vert)) + ' m')),
+          togg(t)),
+        h('div', {class: 'tb-days'}, ...t.days.map((d) => h('div', {class: 'tb-day' + (t.resorts.length === 1 ? ' one' : '')}, h('span', null, day(d.date)), t.resorts.length === 1 ? null : h('span', {class: 'dr-res'}, d.resort || ''), h('span', {class: 'dr-v'}, nf(Math.round(d.km || 0)) + ' km' + (d.vert ? ', ' + nf(round100(d.vert)) + ' m' : '') + (d.vmax ? ', ' + d.vmax + ' km/h' : ''))))));
+      box.append(det);
+    });
+    out.push(box);
+  });
+  if (admin && S.istDirty) out.push(h('div', {class: 'j-tools'}, h('button', {type: 'button', class: 'btn small', onclick: async (e) => {
+    const btn = e.target; btn.disabled = true; btn.textContent = 'Objavljujem…';
+    try { S.ist.updated = new Date().toISOString(); await sealPut(PATHS.ist, S.ist, 'Istorija: oznake društvo i porodica (šifrovano)'); S.istDirty = false; renderHistory(true, true); toast('Oznake su sačuvane.'); }
+    catch (x) { toast('Nije sačuvano: ' + (x.message || x)); btn.disabled = false; btn.textContent = 'Sačuvaj oznake'; }
+  }}, 'Sačuvaj oznake'), h('span', {class: 'small na'}, 'Izmene još nisu sačuvane.')));
+  else if (admin) out.push(h('p', {class: 'small na'}, 'Tapni oznaku Društvo ili Porodica da je promeniš za ceo put.'));
+  return h('div', {class: 'seasons2'}, ...out);
 }
 function dayList(I, admin) {
   const trips = tripsOf(I.days);
