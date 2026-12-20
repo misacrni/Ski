@@ -88,11 +88,11 @@ for f in feats:
     vmin = num(st.get('minElevation')) or num(g(st, 'runs', 'minElevation'))
     vmax = num(st.get('maxElevation')) or num(g(st, 'runs', 'maxElevation'))
     pl = p.get('places') or ([p['location']] if p.get('location') else [])
-    # Država: najčešća među mestima skijališta; kod skijališta na granici odlučuje domen sajta (npr. Nassfeld: .at), pa prvo mesto.
+    # Država: kod skijališta na granici prvo odlučuje domen sajta (npr. Nassfeld: .at), zatim najčešća među mestima, pa prvo mesto.
     ccs = [q.get('iso3166_1Alpha2') for q in pl if q.get('iso3166_1Alpha2')]
     w0 = ((p.get('websites') or [''])[0] or '').lower()
     tld = (re.search(r'https?://[^/]*\.([a-z]{2})(?:[/:]|$)', w0) or [None, ''])[1]
-    rank = sorted(Counter(ccs).items(), key=lambda kv: (-kv[1], 0 if kv[0].lower() == tld else 1, ccs.index(kv[0])))
+    rank = sorted(Counter(ccs).items(), key=lambda kv: (0 if kv[0].lower() == tld else 1, -kv[1], ccs.index(kv[0])))
     cc = rank[0][0] if rank else ''
     loc = next((q for q in pl if q.get('iso3166_1Alpha2') == cc), pl[0] if pl else {})
     en = g(loc, 'localized', 'en') or {}
