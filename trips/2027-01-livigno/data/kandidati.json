@@ -5,7 +5,7 @@
  "max": 5,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T16:07Z",
+ "napravljeno": "2026-12-20T16:12Z",
  "izabrana": [
   {
    "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
@@ -354,9 +354,9 @@
    "web": "https://www.bormioski.eu/",
    "mape": [
     {
-     "url": "https://files.skimap.org/jmny2zor8hqbxqh9s861a1nsyjcb.pdf",
+     "url": "https://files.skimap.org/tm4x2u9rf2sl21n35fctndthnr54.pdf",
      "tip": "pdf",
-     "skimap": "46900"
+     "skimap": "46898"
     }
    ],
    "skimap_iz": null,
@@ -506,9 +506,9 @@
    "web": "",
    "mape": [
     {
-     "url": "https://files.skimap.org/aeg429xztdn7qtbmrzufz91jvjgm.pdf",
+     "url": "https://files.skimap.org/jfzit3iropl6t9dxh8h4t8r8mxhk.pdf",
      "tip": "pdf",
-     "skimap": "36430"
+     "skimap": "36431"
     }
    ],
    "skimap_iz": "Jakobshorn",
@@ -840,9 +840,9 @@
    "web": "https://www.mountains.ch/",
    "mape": [
     {
-     "url": "https://files.skimap.org/s4w88ftoy31zvrlfljo2fftse10c.pdf",
+     "url": "https://files.skimap.org/ig1jjqqrm2ck3vqjcjktzo14nqa6.pdf",
      "tip": "pdf",
-     "skimap": "46292"
+     "skimap": "20056"
     }
    ],
    "skimap_iz": null,
@@ -1230,9 +1230,9 @@
    "web": "https://www.nauders.com/",
    "mape": [
     {
-     "url": "https://files.skimap.org/w5s56rafdltk4477xw4455wr69l6.pdf",
-     "tip": "pdf",
-     "skimap": "34483"
+     "url": "https://files.skimap.org/zfzg1mwg1z87on1bjaa5rbetiate.jpg",
+     "tip": "slika",
+     "skimap": "27074"
     }
    ],
    "skimap_iz": null,
