@@ -1,7 +1,7 @@
 """Prognoza za izabrana skijališta putovanja: svaki dan za putovanja koja nisu završena, a za završena jednom,
 iz arhive prognoza (stvarno vreme tih dana). Izvor: Open-Meteo (open-meteo.com, CC BY 4.0). Izlaz: trips/<id>/data/vreme.json.
 Po skijalištu tri tačke: sredina (vreme i opis dana), dno i vrh (procena visine snega iz modela)."""
-import json, glob, os, datetime, urllib.request, urllib.parse
+import json, glob, os, time, datetime, urllib.request, urllib.parse, urllib.error
 
 UA = {'User-Agent': 'ski-plan (github.com/misacrni/Ski)'}
 TODAY = datetime.date.today()
@@ -42,9 +42,20 @@ def fetch(points, start=None, end=None):
         q.update({'start_date': start, 'end_date': end}); base = 'https://historical-forecast-api.open-meteo.com/v1/forecast?'
     else:
         q['forecast_days'] = 7; base = 'https://api.open-meteo.com/v1/forecast?'
-    with urllib.request.urlopen(urllib.request.Request(base + urllib.parse.urlencode(q), headers=UA), timeout=90) as r:
-        res = json.load(r)
-    return res if isinstance(res, list) else [res]
+    # Open-Meteo ponekad vrati 429 (ograničenje po IP adresi, a GitHub runner-i dele adrese) ili 5xx: pokušaj ponovo, uz pauzu.
+    for pokusaj in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(base + urllib.parse.urlencode(q), headers=UA), timeout=90) as r:
+                res = json.load(r)
+            return res if isinstance(res, list) else [res]
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500 or pokusaj == 4: raise
+            ra = e.headers.get('Retry-After') if e.headers else None
+            pauza = min(120, int(ra)) if ra and ra.isdigit() else (15, 30, 60, 90)[pokusaj]
+        except (urllib.error.URLError, TimeoutError) as e:
+            if pokusaj == 4: raise
+            pauza = (15, 30, 60, 90)[pokusaj]
+        print('Open-Meteo nije odgovorio, ponovo za', pauza, 's'); time.sleep(pauza)
 
 def snow_at_noon(R, d):
     H = R.get('hourly') or {}
@@ -79,7 +90,9 @@ def main():
             dno = a.get('dno') or {'lat': a['lat'], 'lon': a['lon'], 'z': a.get('vmin') or 1500}
             vrh = a.get('vrh') or {'lat': a['lat'], 'lon': a['lon'], 'z': a.get('vmax') or 2500}
             pts += [(a['lat'], a['lon'], mid), (dno['lat'], dno['lon'], dno['z']), (vrh['lat'], vrh['lon'], vrh['z'])]
-        res = fetch(pts, od.isoformat(), do.isoformat()) if past else fetch(pts)
+        try: res = fetch(pts, od.isoformat(), do.isoformat()) if past else fetch(pts)
+        except Exception as e:
+            print(pf, ': prognoza nije preuzeta, ostaje prethodna:', e); continue
         rows = []
         for k, a in enumerate(A):
             R, Rd, Rv = res[3 * k], res[3 * k + 1], res[3 * k + 2]
