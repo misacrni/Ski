@@ -1,0 +1,255 @@
+{
+ "putovanje": "Kopaonik s klincima",
+ "profil": "porodica",
+ "dana": 2,
+ "max": 5,
+ "kriterijumi": "2026-12-20",
+ "katalog": "2026-12-20",
+ "napravljeno": "2026-12-20T15:51Z",
+ "izabrana": [
+  {
+   "id": "7c478a9b3d9ba0858ac132f6ba5582c32f64b2c4",
+   "name": "Kopaonik",
+   "prikaz": "Kopaonik",
+   "country": "RS",
+   "lat": 43.28907,
+   "lon": 20.8252,
+   "bbox": [
+    43.2692,
+    20.7959,
+    43.3239,
+    20.8764
+   ],
+   "ulaz_lat": 43.2836,
+   "ulaz_lon": 20.81,
+   "ulaz": {
+    "n": "Крст, Krst",
+    "t": "chair_lift",
+    "lat": 43.28355,
+    "lon": 20.80999,
+    "z": 1719
+   },
+   "km": 59.1,
+   "rb": 31.0,
+   "vmin": 1349,
+   "vmax": 1974,
+   "spust": 323,
+   "suma": 100,
+   "voznja_min": 28,
+   "voznja_km": 7,
+   "napomena": null,
+   "ocena_staticka": 56,
+   "ocena_putovanja": 54,
+   "opis": "Prosečno",
+   "bodovi": {
+    "vertikala": 25,
+    "dovoljno": 100,
+    "vrh": 25,
+    "spust": 25,
+    "suma": 100,
+    "voznja": 50,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 625,
+    "dovoljno": 2.96,
+    "vrh": 1974,
+    "spust": 323,
+    "suma": 100,
+    "voznja": 28
+   },
+   "popunjeno": 0.94,
+   "web": "https://www.skijalistasrbije.rs/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/4r1sd6iy48yg9c1dt3mjjkwwg7k7.jpg",
+     "tip": "slika",
+     "skimap": "47108"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Бела река, Bela reka",
+     "t": "gondola",
+     "lat": 43.29283,
+     "lon": 20.87598,
+     "z": 1078
+    },
+    {
+     "n": "Крчмар, Krčmar",
+     "t": "chair_lift",
+     "lat": 43.28263,
+     "lon": 20.84066,
+     "z": 1502
+    },
+    {
+     "n": "Дубока 2, Duboka 2",
+     "t": "chair_lift",
+     "lat": 43.28261,
+     "lon": 20.84001,
+     "z": 1509
+    },
+    {
+     "n": "Гвоздац, Gvozdac",
+     "t": "chair_lift",
+     "lat": 43.30076,
+     "lon": 20.83841,
+     "z": 1557
+    },
+    {
+     "n": "Дубока 1, Duboka 1",
+     "t": "chair_lift",
+     "lat": 43.27944,
+     "lon": 20.83262,
+     "z": 1608
+    },
+    {
+     "n": "Сунчана долина, Sunčana dolina",
+     "t": "chair_lift",
+     "lat": 43.28156,
+     "lon": 20.79646,
+     "z": 1610
+    },
+    {
+     "n": "Треска, Treska",
+     "t": "t-bar",
+     "lat": 43.27029,
+     "lon": 20.80072,
+     "z": 1649
+    },
+    {
+     "n": "Гобеља гребен, Gobelja greben",
+     "t": "chair_lift",
+     "lat": 43.32123,
+     "lon": 20.83355,
+     "z": 1695
+    },
+    {
+     "n": "Мало језеро, Malo jezero",
+     "t": "platter",
+     "lat": 43.28439,
+     "lon": 20.80775,
+     "z": 1710
+    },
+    {
+     "n": "",
+     "t": "rope_tow",
+     "lat": 43.2837,
+     "lon": 20.80894,
+     "z": 1717
+    },
+    {
+     "n": "Крст, Krst",
+     "t": "chair_lift",
+     "lat": 43.28355,
+     "lon": 20.80999,
+     "z": 1719
+    },
+    {
+     "n": "Панчићев врх, Pančićev vrh",
+     "t": "chair_lift",
+     "lat": 43.28362,
+     "lon": 20.81076,
+     "z": 1721
+    },
+    {
+     "n": "Караман гребен, Karaman greben",
+     "t": "chair_lift",
+     "lat": 43.28352,
+     "lon": 20.81153,
+     "z": 1723
+    },
+    {
+     "n": "Мали караман А, Mali karaman A",
+     "t": "platter",
+     "lat": 43.28895,
+     "lon": 20.81708,
+     "z": 1729
+    },
+    {
+     "n": "Мали караман, Mali karaman",
+     "t": "chair_lift",
+     "lat": 43.28934,
+     "lon": 20.81712,
+     "z": 1730
+    },
+    {
+     "n": "Машинац, Mašinac",
+     "t": "platter",
+     "lat": 43.28271,
+     "lon": 20.81172,
+     "z": 1731
+    },
+    {
+     "n": "Гобеља релеј, Gobelja relej",
+     "t": "platter",
+     "lat": 43.31815,
+     "lon": 20.8318,
+     "z": 1738
+    },
+    {
+     "n": "Марине воде, Marine vode",
+     "t": "platter",
+     "lat": 43.293,
+     "lon": 20.81704,
+     "z": 1745
+    },
+    {
+     "n": "Марине воде, Marine vode",
+     "t": "t-bar",
+     "lat": 43.29304,
+     "lon": 20.81702,
+     "z": 1745
+    },
+    {
+     "n": "Пајино пресло, Pajino preslo",
+     "t": "rope_tow",
+     "lat": 43.28088,
+     "lon": 20.81536,
+     "z": 1764
+    },
+    {
+     "n": "Кнежевске баре, Kneževske bare",
+     "t": "platter",
+     "lat": 43.2865,
+     "lon": 20.83662,
+     "z": 1766
+    },
+    {
+     "n": "Караман, Karaman",
+     "t": "platter",
+     "lat": 43.30422,
+     "lon": 20.82659,
+     "z": 1788
+    },
+    {
+     "n": "Јарам, Jaram",
+     "t": "platter",
+     "lat": 43.30575,
+     "lon": 20.82663,
+     "z": 1793
+    },
+    {
+     "n": "Вучак 2, Vučak 2",
+     "t": "rope_tow",
+     "lat": 43.29489,
+     "lon": 20.82825,
+     "z": 1907
+    }
+   ],
+   "glavno": true,
+   "dno": {
+    "lat": 43.29283,
+    "lon": 20.87598,
+    "z": 1078
+   },
+   "vrh": {
+    "lat": 43.2696,
+    "lon": 20.82584,
+    "z": 1974
+   }
+  }
+ ],
+ "odbacena": []
+}
