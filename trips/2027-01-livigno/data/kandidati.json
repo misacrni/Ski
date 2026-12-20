@@ -2,18 +2,33 @@
  "putovanje": "Livigno 2027",
  "profil": "porodica",
  "dana": 6,
+ "max": 5,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T03:09Z",
+ "napravljeno": "2026-12-20T03:34Z",
  "izabrana": [
   {
    "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
    "name": "Livigno",
+   "prikaz": "Livigno",
    "country": "IT",
    "lat": 46.5272,
    "lon": 10.12829,
+   "bbox": [
+    46.5077,
+    10.0709,
+    46.5491,
+    10.1742
+   ],
    "ulaz_lat": 46.5419,
    "ulaz_lon": 10.136,
+   "ulaz": {
+    "n": "Campo Scuola (23)",
+    "t": "chair_lift",
+    "lat": 46.54191,
+    "lon": 10.13603,
+    "z": 1816
+   },
    "km": 81.9,
    "rb": 55.9,
    "vmin": 1811,
@@ -44,16 +59,257 @@
     "voznja": 1
    },
    "popunjeno": 0.94,
-   "web": "https://www.skipasslivigno.com/"
+   "web": "https://www.skipasslivigno.com/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/glurt4ah8pn3r4a2loj9mj2hc4k9.pdf",
+     "tip": "pdf",
+     "skimap": "49722"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Cassana (30)",
+     "t": "gondola",
+     "lat": 46.54814,
+     "lon": 10.13773,
+     "z": 1811
+    },
+    {
+     "n": "Valandrea (29b)",
+     "t": "platter",
+     "lat": 46.54461,
+     "lon": 10.13754,
+     "z": 1815
+    },
+    {
+     "n": "Botarel (29a)",
+     "t": "chair_lift",
+     "lat": 46.5447,
+     "lon": 10.13756,
+     "z": 1815
+    },
+    {
+     "n": "Mini Lift Scuola (24)",
+     "t": "platter",
+     "lat": 46.54212,
+     "lon": 10.13615,
+     "z": 1816
+    },
+    {
+     "n": "Campo Scuola (23)",
+     "t": "chair_lift",
+     "lat": 46.54191,
+     "lon": 10.13603,
+     "z": 1816
+    },
+    {
+     "n": "Pian della Volpe (22)",
+     "t": "platter",
+     "lat": 46.53728,
+     "lon": 10.13353,
+     "z": 1819
+    },
+    {
+     "n": "Livigno-Tagliede (25)",
+     "t": "gondola",
+     "lat": 46.54343,
+     "lon": 10.1366,
+     "z": 1819
+    },
+    {
+     "n": "Sciovia del Sole (21)",
+     "t": "platter",
+     "lat": 46.53672,
+     "lon": 10.13318,
+     "z": 1820
+    },
+    {
+     "n": "Ski School Area (20)",
+     "t": "platter",
+     "lat": 46.53602,
+     "lon": 10.13275,
+     "z": 1822
+    },
+    {
+     "n": "Mottolino Gondola (3)",
+     "t": "gondola",
+     "lat": 46.53776,
+     "lon": 10.14258,
+     "z": 1828
+    },
+    {
+     "n": "Palipert (9)",
+     "t": "platter",
+     "lat": 46.51391,
+     "lon": 10.11987,
+     "z": 1867
+    },
+    {
+     "n": "Amerikan (10)",
+     "t": "platter",
+     "lat": 46.51668,
+     "lon": 10.12148,
+     "z": 1868
+    },
+    {
+     "n": "Carosello 3000 I (11)",
+     "t": "gondola",
+     "lat": 46.52071,
+     "lon": 10.12246,
+     "z": 1879
+    },
+    {
+     "n": "Doss (18)",
+     "t": "platter",
+     "lat": 46.52776,
+     "lon": 10.12468,
+     "z": 1879
+    },
+    {
+     "n": "San Rocco (17b)",
+     "t": "platter",
+     "lat": 46.52463,
+     "lon": 10.12546,
+     "z": 1880
+    },
+    {
+     "n": "San Rocco (17a)",
+     "t": "chair_lift",
+     "lat": 46.52457,
+     "lon": 10.12544,
+     "z": 1880
+    },
+    {
+     "n": "Teola Pianoni Bassi (1)",
+     "t": "chair_lift",
+     "lat": 46.52886,
+     "lon": 10.13804,
+     "z": 1912
+    },
+    {
+     "n": "Tagliede - Costaccia (27)",
+     "t": "gondola",
+     "lat": 46.54579,
+     "lon": 10.12879,
+     "z": 2010
+    },
+    {
+     "n": "Monte Sponda (5)",
+     "t": "chair_lift",
+     "lat": 46.53008,
+     "lon": 10.15135,
+     "z": 2111
+    },
+    {
+     "n": "Trepalle (8)",
+     "t": "chair_lift",
+     "lat": 46.52882,
+     "lon": 10.17316,
+     "z": 2122
+    },
+    {
+     "n": "Blesaccia I (15)",
+     "t": "chair_lift",
+     "lat": 46.52048,
+     "lon": 10.11176,
+     "z": 2190
+    },
+    {
+     "n": "Yepi Lift (7)",
+     "t": "chair_lift",
+     "lat": 46.53786,
+     "lon": 10.16561,
+     "z": 2215
+    },
+    {
+     "n": "Valfin Monte della Neve (4)",
+     "t": "chair_lift",
+     "lat": 46.52243,
+     "lon": 10.14555,
+     "z": 2223
+    },
+    {
+     "n": "Carosello 3000 II (12)",
+     "t": "gondola",
+     "lat": 46.51947,
+     "lon": 10.11009,
+     "z": 2225
+    },
+    {
+     "n": "Alta Vista (16)",
+     "t": "chair_lift",
+     "lat": 46.52312,
+     "lon": 10.10656,
+     "z": 2321
+    },
+    {
+     "n": "Planon Skilift (2)",
+     "t": "platter",
+     "lat": 46.52319,
+     "lon": 10.15143,
+     "z": 2348
+    },
+    {
+     "n": "Fontane Vetta (19)",
+     "t": "chair_lift",
+     "lat": 46.53436,
+     "lon": 10.10898,
+     "z": 2351
+    },
+    {
+     "n": "Valandrea - Vetta (28)",
+     "t": "chair_lift",
+     "lat": 46.54304,
+     "lon": 10.11634,
+     "z": 2354
+    },
+    {
+     "n": "Easy Lift (6)",
+     "t": "platter",
+     "lat": 46.52773,
+     "lon": 10.16206,
+     "z": 2392
+    },
+    {
+     "n": "Federia (14)",
+     "t": "chair_lift",
+     "lat": 46.51202,
+     "lon": 10.07281,
+     "z": 2454
+    },
+    {
+     "n": "Baby Lac Salin (13)",
+     "t": "chair_lift",
+     "lat": 46.51402,
+     "lon": 10.0874,
+     "z": 2698
+    }
+   ]
   },
   {
    "id": "d45b83e0e69c153a4880dd640f9e6c00a53401a7",
    "name": "Bormio Ski",
+   "prikaz": "Bormio Ski",
    "country": "IT",
    "lat": 46.45006,
    "lon": 10.38808,
+   "bbox": [
+    46.42,
+    10.3593,
+    46.4693,
+    10.4151
+   ],
    "ulaz_lat": 46.4621,
    "ulaz_lon": 10.3724,
+   "ulaz": {
+    "n": "Bormio - Bormio 2000",
+    "t": "gondola",
+    "lat": 46.46214,
+    "lon": 10.37244,
+    "z": 1197
+   },
    "km": 30.8,
    "rb": 24.2,
    "vmin": 1197,
@@ -84,16 +340,117 @@
     "voznja": 51
    },
    "popunjeno": 0.94,
-   "web": "https://www.bormioski.eu/"
+   "web": "https://www.bormioski.eu/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/jmny2zor8hqbxqh9s861a1nsyjcb.pdf",
+     "tip": "pdf",
+     "skimap": "46900"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Bormio - Bormio 2000",
+     "t": "gondola",
+     "lat": 46.46214,
+     "lon": 10.37244,
+     "z": 1197
+    },
+    {
+     "n": "Ciuk - Laghetti",
+     "t": "chair_lift",
+     "lat": 46.45364,
+     "lon": 10.38772,
+     "z": 1637
+    },
+    {
+     "n": "(progetto) Ciuk-La Rocca",
+     "t": "chair_lift",
+     "lat": 46.44905,
+     "lon": 10.39226,
+     "z": 1884
+    },
+    {
+     "n": "Bormio 2000 - Cima Bianca",
+     "t": "cable_car",
+     "lat": 46.44397,
+     "lon": 10.38839,
+     "z": 1941
+    },
+    {
+     "n": "Scoiattoli 1",
+     "t": "platter",
+     "lat": 46.44329,
+     "lon": 10.38857,
+     "z": 1942
+    },
+    {
+     "n": "Scoiattoli 2",
+     "t": "platter",
+     "lat": 46.44329,
+     "lon": 10.38851,
+     "z": 1942
+    },
+    {
+     "n": "Bormio 2000 - Cimino",
+     "t": "chair_lift",
+     "lat": 46.44426,
+     "lon": 10.38889,
+     "z": 1944
+    },
+    {
+     "n": "Bormio 2000 - Pian dei Larici",
+     "t": "chair_lift",
+     "lat": 46.44432,
+     "lon": 10.38904,
+     "z": 1944
+    },
+    {
+     "n": "Baby 2000",
+     "t": "platter",
+     "lat": 46.44504,
+     "lon": 10.39069,
+     "z": 1948
+    },
+    {
+     "n": "(progetto) Ciuk-La Rocca",
+     "t": "chair_lift",
+     "lat": 46.44204,
+     "lon": 10.39875,
+     "z": 2182
+    },
+    {
+     "n": "Valbella - Bormio 3000",
+     "t": "chair_lift",
+     "lat": 46.43588,
+     "lon": 10.4053,
+     "z": 2532
+    }
+   ]
   },
   {
    "id": "403c8d67ddd348bfa3f7d02c6c21163479964926",
    "name": "Parsenn",
+   "prikaz": "Parsenn (Clavadel)",
    "country": "CH",
    "lat": 46.85101,
    "lon": 9.82449,
+   "bbox": [
+    46.851,
+    9.8245,
+    46.851,
+    9.8245
+   ],
    "ulaz_lat": 46.8084,
    "ulaz_lon": 9.8384,
+   "ulaz": {
+    "n": "Parsennbahn",
+    "t": "funicular",
+    "lat": 46.80838,
+    "lon": 9.83844,
+    "z": 1560
+   },
    "km": 79.2,
    "rb": 62.5,
    "vmin": 1000,
@@ -124,16 +481,299 @@
     "voznja": 66
    },
    "popunjeno": 0.94,
-   "web": ""
+   "web": "",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/jovzdp3r0auz6n3nim4akdhmolrq.pdf",
+     "tip": "pdf",
+     "skimap": "49368"
+    }
+   ],
+   "skimap_iz": "Jakobshorn",
+   "zicare": [
+    {
+     "n": "Mottalift",
+     "t": "rope_tow",
+     "lat": 46.88886,
+     "lon": 9.8405,
+     "z": 1000
+    },
+    {
+     "n": "Klosters - Gotschnaboden",
+     "t": "cable_car",
+     "lat": 46.869,
+     "lon": 9.88044,
+     "z": 1188
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.80838,
+     "lon": 9.83844,
+     "z": 1560
+    },
+    {
+     "n": "Schiferbahn 1",
+     "t": "gondola",
+     "lat": 46.88005,
+     "lon": 9.81333,
+     "z": 1564
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81012,
+     "lon": 9.83698,
+     "z": 1612
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81112,
+     "lon": 9.83633,
+     "z": 1644
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81228,
+     "lon": 9.8339,
+     "z": 1707
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81241,
+     "lon": 9.83343,
+     "z": 1714
+    },
+    {
+     "n": "Gotschnaboden - Gotschnagrat",
+     "t": "cable_car",
+     "lat": 46.86187,
+     "lon": 9.85816,
+     "z": 1777
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.813,
+     "lon": 9.83122,
+     "z": 1803
+    },
+    {
+     "n": "Schwarzseealp",
+     "t": "chair_lift",
+     "lat": 46.84987,
+     "lon": 9.86214,
+     "z": 1838
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81431,
+     "lon": 9.82775,
+     "z": 1943
+    },
+    {
+     "n": "Parsennmäder",
+     "t": "t-bar",
+     "lat": 46.84727,
+     "lon": 9.8451,
+     "z": 1966
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81474,
+     "lon": 9.82714,
+     "z": 1971
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81474,
+     "lon": 9.82714,
+     "z": 1971
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81528,
+     "lon": 9.82668,
+     "z": 1996
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81536,
+     "lon": 9.82661,
+     "z": 1998
+    },
+    {
+     "n": "Schiferbahn 2",
+     "t": "gondola",
+     "lat": 46.86517,
+     "lon": 9.8092,
+     "z": 2010
+    },
+    {
+     "n": "Furka Zipper",
+     "t": "chair_lift",
+     "lat": 46.84858,
+     "lon": 9.83255,
+     "z": 2056
+    },
+    {
+     "n": "Gruobenalp",
+     "t": "chair_lift",
+     "lat": 46.84853,
+     "lon": 9.83577,
+     "z": 2075
+    },
+    {
+     "n": "Seetäli",
+     "t": "t-bar",
+     "lat": 46.85112,
+     "lon": 9.8284,
+     "z": 2143
+    },
+    {
+     "n": "Totalp",
+     "t": "chair_lift",
+     "lat": 46.84919,
+     "lon": 9.8251,
+     "z": 2201
+    },
+    {
+     "n": "Parsennhüttenbahn",
+     "t": "cable_car",
+     "lat": 46.85063,
+     "lon": 9.82514,
+     "z": 2202
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81915,
+     "lon": 9.82381,
+     "z": 2206
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81932,
+     "lon": 9.82358,
+     "z": 2214
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.81951,
+     "lon": 9.82348,
+     "z": 2218
+    },
+    {
+     "n": "Parsenn Rapid",
+     "t": "chair_lift",
+     "lat": 46.81942,
+     "lon": 9.82293,
+     "z": 2218
+    },
+    {
+     "n": "Meierhofertäli",
+     "t": "chair_lift",
+     "lat": 46.83234,
+     "lon": 9.82679,
+     "z": 2231
+    },
+    {
+     "n": "Kreuzweg",
+     "t": "t-bar",
+     "lat": 46.85054,
+     "lon": 9.80818,
+     "z": 2334
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.82622,
+     "lon": 9.81513,
+     "z": 2424
+    },
+    {
+     "n": "Hauptertäli",
+     "t": "t-bar",
+     "lat": 46.82521,
+     "lon": 9.80115,
+     "z": 2442
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.82679,
+     "lon": 9.8133,
+     "z": 2446
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.82693,
+     "lon": 9.81187,
+     "z": 2462
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.8295,
+     "lon": 9.80785,
+     "z": 2543
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.83041,
+     "lon": 9.80763,
+     "z": 2567
+    },
+    {
+     "n": "Parsennbahn",
+     "t": "funicular",
+     "lat": 46.83223,
+     "lon": 9.80604,
+     "z": 2634
+    },
+    {
+     "n": "Gipfelbahn",
+     "t": "cable_car",
+     "lat": 46.83342,
+     "lon": 9.80501,
+     "z": 2664
+    }
+   ]
   },
   {
    "id": "c9f7bd1feef91e49dbdae4831ed347243b5dfa33",
    "name": "Scuol Motta Naluns",
+   "prikaz": "Scuol Motta Naluns (Ftan)",
    "country": "CH",
    "lat": 46.81789,
    "lon": 10.2667,
+   "bbox": [
+    46.8179,
+    10.2667,
+    46.8179,
+    10.2667
+   ],
    "ulaz_lat": 46.7953,
    "ulaz_lon": 10.2891,
+   "ulaz": {
+    "n": "Motta Naluns",
+    "t": "gondola",
+    "lat": 46.79532,
+    "lon": 10.28913,
+    "z": 1292
+   },
    "km": 43.4,
    "rb": 25.0,
    "vmin": 1294,
@@ -164,16 +804,103 @@
     "voznja": 60
    },
    "popunjeno": 0.94,
-   "web": "https://www.bergbahnen-scuol.ch/"
+   "web": "https://www.bergbahnen-scuol.ch/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/oxyh2e8dt2bx20ocus4h4zfo2pix.pdf",
+     "tip": "pdf",
+     "skimap": "30418"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Motta Naluns",
+     "t": "gondola",
+     "lat": 46.79532,
+     "lon": 10.28913,
+     "z": 1292
+    },
+    {
+     "n": "Ftan",
+     "t": "chair_lift",
+     "lat": 46.79503,
+     "lon": 10.24583,
+     "z": 1674
+    },
+    {
+     "n": "Prui",
+     "t": "chair_lift",
+     "lat": 46.80519,
+     "lon": 10.25266,
+     "z": 2056
+    },
+    {
+     "n": "Naluns",
+     "t": "chair_lift",
+     "lat": 46.81089,
+     "lon": 10.27353,
+     "z": 2141
+    },
+    {
+     "n": "Salaniva",
+     "t": "chair_lift",
+     "lat": 46.82407,
+     "lon": 10.26938,
+     "z": 2176
+    },
+    {
+     "n": "Mot da Ri",
+     "t": "chair_lift",
+     "lat": 46.82426,
+     "lon": 10.26909,
+     "z": 2180
+    },
+    {
+     "n": "Clünas",
+     "t": "chair_lift",
+     "lat": 46.82288,
+     "lon": 10.26948,
+     "z": 2181
+    },
+    {
+     "n": "Champatsch I",
+     "t": "t-bar",
+     "lat": 46.83482,
+     "lon": 10.25735,
+     "z": 2452
+    },
+    {
+     "n": "Champatsch II",
+     "t": "t-bar",
+     "lat": 46.83474,
+     "lon": 10.25711,
+     "z": 2453
+    }
+   ]
   },
   {
    "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
    "name": "Corviglia",
+   "prikaz": "Corviglia (Celerina/Schlarigna)",
    "country": "CH",
    "lat": 46.50757,
    "lon": 9.81853,
+   "bbox": [
+    46.5076,
+    9.8185,
+    46.5076,
+    9.8185
+   ],
    "ulaz_lat": 46.5131,
    "ulaz_lon": 9.8542,
+   "ulaz": {
+    "n": "Tschainas",
+    "t": "chair_lift",
+    "lat": 46.51311,
+    "lon": 9.85421,
+    "z": 1733
+   },
    "km": 65.9,
    "rb": 41.5,
    "vmin": 1733,
@@ -204,167 +931,332 @@
     "voznja": 66
    },
    "popunjeno": 0.94,
-   "web": "https://www.mountains.ch/"
-  },
-  {
-   "id": "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f",
-   "name": "Nauders Bergkastel",
-   "country": "AT",
-   "lat": 46.86714,
-   "lon": 10.5318,
-   "ulaz_lat": 46.8889,
-   "ulaz_lon": 10.4962,
-   "km": 43.6,
-   "rb": 31.1,
-   "vmin": 1342,
-   "vmax": 2734,
-   "spust": 457,
-   "suma": 47,
-   "voznja_min": 83,
-   "voznja_km": 79,
-   "napomena": null,
-   "ocena_staticka": 88,
-   "ocena_putovanja": 49,
-   "opis": "Prosečno",
-   "bodovi": {
-    "vertikala": 75,
-    "dovoljno": 25,
-    "vrh": 75,
-    "spust": 100,
-    "suma": 100,
-    "voznja": 0,
-    "nove": null
-   },
-   "vals": {
-    "vertikala": 1392,
-    "dovoljno": 0.73,
-    "vrh": 2734,
-    "spust": 457,
-    "suma": 47,
-    "voznja": 83
-   },
-   "popunjeno": 0.94,
-   "web": "https://www.nauders.com/"
-  },
-  {
-   "id": "13756027a3c85c2f3e1b8742865baa4f2469a277",
-   "name": "Corvatsch-Furtschellas",
-   "country": "CH",
-   "lat": 46.43268,
-   "lon": 9.81459,
-   "ulaz_lat": 46.4569,
-   "ulaz_lon": 9.8121,
-   "km": 39.6,
-   "rb": 33.9,
-   "vmin": 1799,
-   "vmax": 3296,
-   "spust": 449,
-   "suma": 13,
-   "voznja_min": 75,
-   "voznja_km": 67,
-   "napomena": "zaobilazno, jer je Forcola di Livigno zimi zatvoren",
-   "ocena_staticka": 81,
-   "ocena_putovanja": 44,
-   "opis": "Prosečno",
-   "bodovi": {
-    "vertikala": 75,
-    "dovoljno": 25,
-    "vrh": 100,
-    "spust": 100,
-    "suma": 25,
-    "voznja": 0,
-    "nove": null
-   },
-   "vals": {
-    "vertikala": 1497,
-    "dovoljno": 0.66,
-    "vrh": 3296,
-    "spust": 449,
-    "suma": 13,
-    "voznja": 75
-   },
-   "popunjeno": 0.94,
-   "web": "https://www.engadin.ch/de/langlauf"
-  },
-  {
-   "id": "c880b001fe8a065af66fca1a93ea7ce3d62e546a",
-   "name": "Jakobshorn",
-   "country": "CH",
-   "lat": 46.78105,
-   "lon": 9.83533,
-   "ulaz_lat": 46.8075,
-   "ulaz_lon": 9.8447,
-   "km": 30.7,
-   "rb": 8.8,
-   "vmin": 1531,
-   "vmax": 2562,
-   "spust": 388,
-   "suma": 45,
-   "voznja_min": 67,
-   "voznja_km": 60,
-   "napomena": null,
-   "ocena_staticka": 79,
-   "ocena_putovanja": 43,
-   "opis": "Prosečno",
-   "bodovi": {
-    "vertikala": 50,
-    "dovoljno": 25,
-    "vrh": 75,
-    "spust": 75,
-    "suma": 100,
-    "voznja": 0,
-    "nove": null
-   },
-   "vals": {
-    "vertikala": 1031,
-    "dovoljno": 0.51,
-    "vrh": 2562,
-    "spust": 388,
-    "suma": 45,
-    "voznja": 67
-   },
-   "popunjeno": 0.94,
-   "web": "https://www.davosklostersmountains.ch/"
-  },
-  {
-   "id": "45625a91e8f6714ebecb456492ca9e39b1bc677b",
-   "name": "Sulden",
-   "country": "IT",
-   "lat": 46.5067,
-   "lon": 10.59972,
-   "ulaz_lat": 46.5261,
-   "ulaz_lon": 10.5856,
-   "km": 32.1,
-   "rb": 18.1,
-   "vmin": 1843,
-   "vmax": 3212,
-   "spust": 375,
-   "suma": 11,
-   "voznja_min": 87,
-   "voznja_km": 75,
-   "napomena": null,
-   "ocena_staticka": 77,
-   "ocena_putovanja": 41,
-   "opis": "Prosečno",
-   "bodovi": {
-    "vertikala": 75,
-    "dovoljno": 25,
-    "vrh": 100,
-    "spust": 50,
-    "suma": 25,
-    "voznja": 0,
-    "nove": null
-   },
-   "vals": {
-    "vertikala": 1369,
-    "dovoljno": 0.54,
-    "vrh": 3212,
-    "spust": 375,
-    "suma": 11,
-    "voznja": 87
-   },
-   "popunjeno": 0.94,
-   "web": "https://seilbahnensulden.it/"
+   "web": "https://www.mountains.ch/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/s4w88ftoy31zvrlfljo2fftse10c.pdf",
+     "tip": "pdf",
+     "skimap": "46292"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Tschainas",
+     "t": "chair_lift",
+     "lat": 46.51311,
+     "lon": 9.85421,
+     "z": 1733
+    },
+    {
+     "n": "Provulèr",
+     "t": "platter",
+     "lat": 46.51316,
+     "lon": 9.85429,
+     "z": 1733
+    },
+    {
+     "n": "Celerina - Marguns",
+     "t": "gondola",
+     "lat": 46.51285,
+     "lon": 9.85288,
+     "z": 1748
+    },
+    {
+     "n": "Skilift Survih",
+     "t": "t-bar",
+     "lat": 46.53391,
+     "lon": 9.86545,
+     "z": 1761
+    },
+    {
+     "n": "Signalbahn",
+     "t": "cable_car",
+     "lat": 46.48353,
+     "lon": 9.83266,
+     "z": 1773
+    },
+    {
+     "n": "St.Moritz-Chantarella",
+     "t": "funicular",
+     "lat": 46.49875,
+     "lon": 9.83778,
+     "z": 1847
+    },
+    {
+     "n": "Suvretta",
+     "t": "platter",
+     "lat": 46.48525,
+     "lon": 9.81879,
+     "z": 1882
+    },
+    {
+     "n": "St.Moritz-Chantarella",
+     "t": "funicular",
+     "lat": 46.49935,
+     "lon": 9.83644,
+     "z": 1888
+    },
+    {
+     "n": "St.Moritz-Chantarella",
+     "t": "funicular",
+     "lat": 46.49949,
+     "lon": 9.83597,
+     "z": 1899
+    },
+    {
+     "n": "",
+     "t": "funicular",
+     "lat": 46.49949,
+     "lon": 9.83597,
+     "z": 1899
+    },
+    {
+     "n": "Suvretta - Randolins",
+     "t": "chair_lift",
+     "lat": 46.48745,
+     "lon": 9.81787,
+     "z": 1934
+    },
+    {
+     "n": "St.Moritz-Chantarella",
+     "t": "funicular",
+     "lat": 46.50019,
+     "lon": 9.83513,
+     "z": 1944
+    },
+    {
+     "n": "",
+     "t": "funicular",
+     "lat": 46.50141,
+     "lon": 9.83526,
+     "z": 1998
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50176,
+     "lon": 9.83533,
+     "z": 2011
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50187,
+     "lon": 9.83508,
+     "z": 2014
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50201,
+     "lon": 9.83459,
+     "z": 2018
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50205,
+     "lon": 9.83433,
+     "z": 2021
+    },
+    {
+     "n": "Salastrains",
+     "t": "chair_lift",
+     "lat": 46.49679,
+     "lon": 9.82868,
+     "z": 2034
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50224,
+     "lon": 9.83128,
+     "z": 2061
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50225,
+     "lon": 9.83105,
+     "z": 2065
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50228,
+     "lon": 9.83055,
+     "z": 2076
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.5023,
+     "lon": 9.83028,
+     "z": 2080
+    },
+    {
+     "n": "Alp Giop",
+     "t": "chair_lift",
+     "lat": 46.49445,
+     "lon": 9.82189,
+     "z": 2130
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50255,
+     "lon": 9.8268,
+     "z": 2156
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50273,
+     "lon": 9.82607,
+     "z": 2173
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50277,
+     "lon": 9.82592,
+     "z": 2177
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50277,
+     "lon": 9.82592,
+     "z": 2177
+    },
+    {
+     "n": "",
+     "t": "rope_tow",
+     "lat": 46.48976,
+     "lon": 9.80794,
+     "z": 2183
+    },
+    {
+     "n": "Randolins-Munt da San Murezzan",
+     "t": "chair_lift",
+     "lat": 46.49117,
+     "lon": 9.80933,
+     "z": 2188
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.5031,
+     "lon": 9.82489,
+     "z": 2204
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50312,
+     "lon": 9.8249,
+     "z": 2204
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50321,
+     "lon": 9.82467,
+     "z": 2215
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50333,
+     "lon": 9.82444,
+     "z": 2222
+    },
+    {
+     "n": "Marguns-Corviglia",
+     "t": "chair_lift",
+     "lat": 46.51577,
+     "lon": 9.82577,
+     "z": 2269
+    },
+    {
+     "n": "Plateau Nair",
+     "t": "chair_lift",
+     "lat": 46.51593,
+     "lon": 9.8256,
+     "z": 2270
+    },
+    {
+     "n": "Ponylift Marguns",
+     "t": "rope_tow",
+     "lat": 46.51677,
+     "lon": 9.82563,
+     "z": 2272
+    },
+    {
+     "n": "Trais Fluors",
+     "t": "chair_lift",
+     "lat": 46.51672,
+     "lon": 9.82468,
+     "z": 2275
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50454,
+     "lon": 9.82134,
+     "z": 2320
+    },
+    {
+     "n": "Saas Runzöl",
+     "t": "t-bar",
+     "lat": 46.50874,
+     "lon": 9.82533,
+     "z": 2385
+    },
+    {
+     "n": "FIS",
+     "t": "chair_lift",
+     "lat": 46.50564,
+     "lon": 9.81786,
+     "z": 2432
+    },
+    {
+     "n": "Glüna",
+     "t": "chair_lift",
+     "lat": 46.51831,
+     "lon": 9.81106,
+     "z": 2455
+    },
+    {
+     "n": "Chantarella–Corviglia",
+     "t": "funicular",
+     "lat": 46.50749,
+     "lon": 9.81923,
+     "z": 2478
+    },
+    {
+     "n": "Corviglia-Piz Nair",
+     "t": "cable_car",
+     "lat": 46.50799,
+     "lon": 9.81849,
+     "z": 2488
+    },
+    {
+     "n": "Fuorcla Grischa",
+     "t": "chair_lift",
+     "lat": 46.52145,
+     "lon": 9.79951,
+     "z": 2688
+    },
+    {
+     "n": "Lej da la Pêsch",
+     "t": "chair_lift",
+     "lat": 46.51012,
+     "lon": 9.77581,
+     "z": 2744
+    }
+   ]
   }
  ],
  "odbacena": [
@@ -533,8 +1425,8 @@
    "name": "Campiglio Dolomiti di Brenta",
    "country": "IT",
    "km": 57.7,
-   "voznja_min": 216,
-   "razlog": "vožnja 216 min, više od 90"
+   "voznja_min": 177,
+   "razlog": "vožnja 177 min, više od 90"
   },
   {
    "id": "ac19567d24dc4579c52d9eeef24309e3665dfa89",
@@ -605,8 +1497,8 @@
    "name": "Skiarena Andermatt-Sedrun",
    "country": "CH",
    "km": 44.3,
-   "voznja_min": 186,
-   "razlog": "vožnja 186 min, više od 90"
+   "voznja_min": 185,
+   "razlog": "vožnja 185 min, više od 90"
   },
   {
    "id": "2cbe407409b5340a8a35266314043918b4f7526f",
@@ -615,6 +1507,14 @@
    "km": 44.1,
    "voznja_min": 119,
    "razlog": "vožnja 119 min, više od 90"
+  },
+  {
+   "id": "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f",
+   "name": "Nauders Bergkastel",
+   "country": "AT",
+   "km": 43.6,
+   "voznja_min": 83,
+   "razlog": "nije među 5 najbolje ocenjenih"
   },
   {
    "id": "11b4273361f22eb084db41a3270d66fe1db2e7c1",
@@ -637,8 +1537,16 @@
    "name": "Folgarida-Marilleva",
    "country": "IT",
    "km": 42.0,
-   "voznja_min": 241,
-   "razlog": "vožnja 241 min, više od 90"
+   "voznja_min": 150,
+   "razlog": "vožnja 150 min, više od 90"
+  },
+  {
+   "id": "13756027a3c85c2f3e1b8742865baa4f2469a277",
+   "name": "Corvatsch-Furtschellas",
+   "country": "CH",
+   "km": 39.6,
+   "voznja_min": 75,
+   "razlog": "nije među 5 najbolje ocenjenih"
   },
   {
    "id": "fa473fa12ab6059b9e93af8498afa0efdea2cff6",
@@ -757,8 +1665,16 @@
    "name": "Skiarea Valchiavenna Madesimo/Campodolcino",
    "country": "IT",
    "km": 32.3,
-   "voznja_min": 139,
-   "razlog": "vožnja 139 min, više od 90"
+   "voznja_min": 122,
+   "razlog": "vožnja 122 min, više od 90"
+  },
+  {
+   "id": "45625a91e8f6714ebecb456492ca9e39b1bc677b",
+   "name": "Sulden",
+   "country": "IT",
+   "km": 32.1,
+   "voznja_min": 87,
+   "razlog": "nije među 5 najbolje ocenjenih"
   },
   {
    "id": "6ff57b9fc9073c238cb59e44b5b24b6b0aba269d",
@@ -791,6 +1707,14 @@
    "km": 30.8,
    "voznja_min": 158,
    "razlog": "vožnja 158 min, više od 90"
+  },
+  {
+   "id": "c880b001fe8a065af66fca1a93ea7ce3d62e546a",
+   "name": "Jakobshorn",
+   "country": "CH",
+   "km": 30.7,
+   "voznja_min": 67,
+   "razlog": "nije među 5 najbolje ocenjenih"
   },
   {
    "id": "1bba0722fca7212bd8f83bb2be93a17087299287",
