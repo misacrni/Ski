@@ -462,3 +462,4 @@ button.piste:disabled{opacity:.6;cursor:progress}
 .pick-it{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:15px var(--text);padding:10px 12px;cursor:pointer}
 .pick-it:hover,.pick-it:focus-visible{background:var(--soft)}
 .pick-it small{color:var(--muted)}
+.ridden{margin-top:6px}.ridden>summary{cursor:pointer;font-weight:600;color:var(--glacier)}

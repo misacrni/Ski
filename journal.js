@@ -787,11 +787,8 @@ function renderHistory(open, admin) {
     groupBlock(I.days),
     seasonTrips(I, admin),
     I.missing ? h('p', {class: 'small na'}, I.missing) : null,
-    resortBlock(I),
-    h('h4', null, 'Vožene staze po GPS-u'),
-    nm.length ? h('p', {class: 'small'}, 'Staza sa imenom: ' + nm.length + ' (plavih ' + nmDiff('blue') + ', crvenih ' + nmDiff('red') + ', crnih ' + nmDiff('black') + '). Broj ispred imena je koliko puta si se spustio tom stazom, a lista je poređana po tom broju.')
-      : h('p', {class: 'note'}, 'Staze još nisu prepoznate. Uvezi najnoviji Ski-istorija-uvoz.json.'),
-    ...resortGroups(nm).map(([res, list]) => h('details', {class: 'sec-det'}, h('summary', null, res + ' (' + pl(list.length, 'staza', 'staze', 'staza') + ', ' + pl(list.reduce((x, r) => x + r.passes, 0), 'prolaz', 'prolaza', 'prolaza') + ')'), pisteList(list, true, {resort: res}))),
+    resortBlock(I, new Map(resortGroups(nm))),
+    nm.length ? null : h('p', {class: 'small na'}, 'Vožene staze još nisu prepoznate. Uvezi najnoviji Ski-istorija-uvoz.json.'),
     T.vmax ? h('p', {class: 'small na'}, 'Najveća brzina: ' + T.vmax.resort + ', ' + day(T.vmax.date) + ' Vrednosti preko 110 km/h su izbačene kao GPS greške.') : null,
   ];
   el.replaceChildren(...kids(parts));
@@ -854,7 +851,20 @@ function resortInfo(a, st) {
   if (links.childNodes.length) L.push(links);
   return L;
 }
-function resortBlock(I) {
+/* Vožene staze jednog skijališta: lista se pravi tek kad se otvori. */
+function riddenBlock(res, list) {
+  if (!list || !list.length) return h('div', {class: 'small na'}, 'Vožene staze za ovo skijalište nisu prepoznate.');
+  const n = (k) => list.filter((r) => diffCls(r.diff) === k).length;
+  const det = h('details', {class: 'sec-det ridden'}, h('summary', null, 'Vožene staze: ' + pl(list.length, 'staza', 'staze', 'staza') + ', ' + pl(list.reduce((x, r) => x + r.passes, 0), 'prolaz', 'prolaza', 'prolaza')));
+  det.addEventListener('toggle', () => {
+    if (!det.open || det.dataset.done) return;
+    det.dataset.done = '1';
+    det.append(h('p', {class: 'small na'}, 'Plavih ' + n('blue') + ', crvenih ' + n('red') + ', crnih ' + n('black') + '. Broj ispred imena je koliko puta si se spustio stazom. Tapni stazu da je vidiš na mapi.'), pisteList(list, true, {resort: res}));
+  });
+  return det;
+}
+function resortBlock(I, ridden) {
+  ridden = ridden || new Map();
   const box = h('div', {class: 'resorts', id: 'hist-resorts'}, h('h4', null, 'Skijališta'), h('p', {class: 'small na'}, 'Učitavam podatke o skijalištima…'));
   const stat = new Map();
   (I.days || []).forEach((d) => { if (!d.resort) return; const x = stat.get(d.resort) || stat.set(d.resort, {days: 0, fam: 0, first: d.date, last: d.date}).get(d.resort); x.days++; if (d.group === 'porodica') x.fam++; if (d.date < x.first) x.first = d.date; if (d.date > x.last) x.last = d.date; });
@@ -867,7 +877,7 @@ function resortBlock(I) {
       ...groups.map(([z, list]) => h('div', {class: 'rs-country'}, h('div', {class: 'rs-ch'}, z, h('small', null, ' ' + pl(list.reduce((s, r) => s + r.st.days, 0), 'dan', 'dana', 'dana'))),
         ...list.sort((x, y) => ((y.a && y.a.vmax) || 0) - ((x.a && x.a.vmax) || 0)).map((r) => h('details', {class: 'rs', 'data-resort': r.name},
           h('summary', null, h('span', {class: 'rs-n'}, r.name), h('span', {class: 'rs-e'}, r.a ? nf(r.a.vmin) + '–' + nf(r.a.vmax) + ' m' : ''), h('span', {class: 'rs-d'}, pl(r.st.days, 'dan', 'dana', 'dana'))),
-          h('div', {class: 'rs-body'}, ...(r.a ? resortInfo(r.a, r.st) : [h('div', {class: 'na'}, 'Nije nađeno u katalogu skijališta.')])))))));
+          h('div', {class: 'rs-body'}, ...(r.a ? resortInfo(r.a, r.st) : [h('div', {class: 'na'}, 'Nije nađeno u katalogu skijališta.')]), riddenBlock(r.name, ridden.get(r.name))))))));
     document.querySelectorAll('.rs-line[data-resort]').forEach((el) => {
       const a = M.get(el.dataset.resort); if (!a) return;
       el.replaceChildren(h('span', null, h('b', null, el.dataset.resort), ' · ' + zemlja(a.country) + ' · ' + nf(a.vmin) + '–' + nf(a.vmax) + ' m · ' + Math.round(a.km) + ' km staza '),
