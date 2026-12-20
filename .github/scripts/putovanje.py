@@ -276,9 +276,12 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
     for x in top:
         x['zicare'] = sorted(lf.get(x['id'], []), key=lambda q: (q['z'] if q['z'] is not None else 9999))
         title, mesto = SKINFO.get(x.get('skimap') or sid_of.get(x['id']), ('', ''))
-        nm = x['name'].lower()
-        dodatak = title if x.get('skimap_iz') else (mesto or (title if title and title.lower() not in nm and nm not in title.lower() else ''))
-        x['prikaz'] = x['name'] + (f' ({dodatak})' if dodatak and dodatak.lower() not in nm else '')
+        ime = x['name'].split(',')[0].strip()
+        # mesto uz ime samo kad je ime jedna reč (npr. Corviglia -> St. Moritz), i kad ne ponavlja reč iz imena
+        dodatak = title if x.get('skimap_iz') else (mesto if len(ime.split()) == 1 else '')
+        reci = set(re.findall(r'\w+', ime.lower()))
+        if dodatak and reci & set(re.findall(r'\w+', dodatak.lower())): dodatak = ''
+        x['prikaz'] = ime + (f' ({dodatak})' if dodatak else '')
         if x['zicare']:
             u = min(x['zicare'], key=lambda q: haversine(q['lat'], q['lon'], x['ulaz_lat'], x['ulaz_lon']))
             x['ulaz'] = u
