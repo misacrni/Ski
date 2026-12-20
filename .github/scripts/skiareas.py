@@ -9,8 +9,6 @@ SRC = sys.argv[1]
 data = json.load(open(SRC))
 feats = data.get('features', [])
 print('ukupno objekata:', len(feats))
-if feats:
-    json.dump(feats[0].get('properties', {}), open('katalog/primer-osobina.json', 'w'), ensure_ascii=False, indent=1)
 
 def centroid(g):
     if not g: return None, None
