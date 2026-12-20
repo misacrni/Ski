@@ -4,7 +4,7 @@
  "dana": 8,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T02:41Z",
+ "napravljeno": "2026-12-20T02:46Z",
  "izabrana": [
   {
    "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
@@ -87,6 +87,46 @@
    "web": "https://www.bormioski.eu/"
   },
   {
+   "id": "403c8d67ddd348bfa3f7d02c6c21163479964926",
+   "name": "Parsenn",
+   "country": "CH",
+   "lat": 46.85101,
+   "lon": 9.82449,
+   "ulaz_lat": 46.8084,
+   "ulaz_lon": 9.8384,
+   "km": 79.2,
+   "rb": 62.5,
+   "vmin": 1000,
+   "vmax": 2811,
+   "spust": 198,
+   "suma": 55,
+   "voznja_min": 66,
+   "voznja_km": 60,
+   "napomena": null,
+   "ocena_staticka": 92,
+   "ocena_putovanja": 56,
+   "opis": "Dobro",
+   "bodovi": {
+    "vertikala": 100,
+    "dovoljno": 50,
+    "vrh": 100,
+    "spust": 0,
+    "suma": 100,
+    "voznja": 0,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1811,
+    "dovoljno": 0.99,
+    "vrh": 2811,
+    "spust": 198,
+    "suma": 55,
+    "voznja": 66
+   },
+   "popunjeno": 0.94,
+   "web": ""
+  },
+  {
    "id": "c9f7bd1feef91e49dbdae4831ed347243b5dfa33",
    "name": "Scuol Motta Naluns",
    "country": "CH",
@@ -125,16 +165,144 @@
    },
    "popunjeno": 0.94,
    "web": "https://www.bergbahnen-scuol.ch/"
+  },
+  {
+   "id": "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f",
+   "name": "Nauders Bergkastel",
+   "country": "AT",
+   "lat": 46.86714,
+   "lon": 10.5318,
+   "ulaz_lat": 46.8889,
+   "ulaz_lon": 10.4962,
+   "km": 43.6,
+   "rb": 31.1,
+   "vmin": 1342,
+   "vmax": 2734,
+   "spust": 457,
+   "suma": 47,
+   "voznja_min": 84,
+   "voznja_km": 79,
+   "napomena": null,
+   "ocena_staticka": 88,
+   "ocena_putovanja": 49,
+   "opis": "Prosečno",
+   "bodovi": {
+    "vertikala": 75,
+    "dovoljno": 25,
+    "vrh": 75,
+    "spust": 100,
+    "suma": 100,
+    "voznja": 0,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1392,
+    "dovoljno": 0.55,
+    "vrh": 2734,
+    "spust": 457,
+    "suma": 47,
+    "voznja": 84
+   },
+   "popunjeno": 0.94,
+   "web": "https://www.nauders.com/"
+  },
+  {
+   "id": "c880b001fe8a065af66fca1a93ea7ce3d62e546a",
+   "name": "Jakobshorn",
+   "country": "CH",
+   "lat": 46.78105,
+   "lon": 9.83533,
+   "ulaz_lat": 46.8075,
+   "ulaz_lon": 9.8447,
+   "km": 30.7,
+   "rb": 8.8,
+   "vmin": 1531,
+   "vmax": 2562,
+   "spust": 388,
+   "suma": 45,
+   "voznja_min": 67,
+   "voznja_km": 60,
+   "napomena": null,
+   "ocena_staticka": 79,
+   "ocena_putovanja": 38,
+   "opis": "Slabo",
+   "bodovi": {
+    "vertikala": 50,
+    "dovoljno": 0,
+    "vrh": 75,
+    "spust": 75,
+    "suma": 100,
+    "voznja": 0,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1031,
+    "dovoljno": 0.38,
+    "vrh": 2562,
+    "spust": 388,
+    "suma": 45,
+    "voznja": 67
+   },
+   "popunjeno": 0.94,
+   "web": "https://www.davosklostersmountains.ch/"
+  },
+  {
+   "id": "45625a91e8f6714ebecb456492ca9e39b1bc677b",
+   "name": "Sulden",
+   "country": "IT",
+   "lat": 46.5067,
+   "lon": 10.59972,
+   "ulaz_lat": 46.5261,
+   "ulaz_lon": 10.5856,
+   "km": 32.1,
+   "rb": 18.1,
+   "vmin": 1843,
+   "vmax": 3212,
+   "spust": 375,
+   "suma": 11,
+   "voznja_min": 88,
+   "voznja_km": 76,
+   "napomena": null,
+   "ocena_staticka": 77,
+   "ocena_putovanja": 37,
+   "opis": "Slabo",
+   "bodovi": {
+    "vertikala": 75,
+    "dovoljno": 0,
+    "vrh": 100,
+    "spust": 50,
+    "suma": 25,
+    "voznja": 0,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1369,
+    "dovoljno": 0.4,
+    "vrh": 3212,
+    "spust": 375,
+    "suma": 11,
+    "voznja": 88
+   },
+   "popunjeno": 0.94,
+   "web": "https://seilbahnensulden.it/"
   }
  ],
  "odbacena": [
+  {
+   "id": "e7e3d13c43352fdc607042da471a26e824b7a195",
+   "name": "Dolomiti Superski",
+   "country": "IT",
+   "km": 947.9,
+   "voznja_min": 169,
+   "razlog": "vožnja 169 min, više od 90"
+  },
   {
    "id": "0eb3f505504a5f672bc64284d65ed75802b3de95",
    "name": "Ski Arlberg",
    "country": "AT",
    "km": 275.4,
    "voznja_min": 137,
-   "razlog": "vožnja 137 min, više od 60"
+   "razlog": "vožnja 137 min, više od 90"
   },
   {
    "id": "4ae9b0cba5454d6f0921bf413c33a267f1d63cca",
@@ -150,7 +318,7 @@
    "country": "AT",
    "km": 154.1,
    "voznja_min": 93,
-   "razlog": "vožnja 93 min, više od 60"
+   "razlog": "vožnja 93 min, više od 90"
   },
   {
    "id": "e587928ea763f20b3232a5069c5d2438d09b6908",
@@ -158,7 +326,7 @@
    "country": "AT",
    "km": 149.3,
    "voznja_min": 105,
-   "razlog": "vožnja 105 min, više od 60"
+   "razlog": "vožnja 105 min, više od 90"
   },
   {
    "id": "e61adbd637839187e907618f82887995b324f482",
@@ -166,7 +334,7 @@
    "country": "AT",
    "km": 125.6,
    "voznja_min": 174,
-   "razlog": "vožnja 174 min, više od 60"
+   "razlog": "vožnja 174 min, više od 90"
   },
   {
    "id": "d5ff708ce6a4ab382afaeb81310e7317494b6fbb",
@@ -174,7 +342,7 @@
    "country": "CH",
    "km": 122.5,
    "voznja_min": 143,
-   "razlog": "vožnja 143 min, više od 60"
+   "razlog": "vožnja 143 min, više od 90"
   },
   {
    "id": "c5107fc2eb3f59b23211a3251a229b06d36f765c",
@@ -182,7 +350,7 @@
    "country": "AT",
    "km": 119.5,
    "voznja_min": 156,
-   "razlog": "vožnja 156 min, više od 60"
+   "razlog": "vožnja 156 min, više od 90"
   },
   {
    "id": "95d07bbe7b52066bdd3653541ed114ac6d24ca93",
@@ -190,7 +358,15 @@
    "country": "AT",
    "km": 107.8,
    "voznja_min": 214,
-   "razlog": "vožnja 214 min, više od 60"
+   "razlog": "vožnja 214 min, više od 90"
+  },
+  {
+   "id": "fca6e2a27977f0cdca3016e8e9c4a9a643d53f2b",
+   "name": "Val Gardena, Gröden, Gherdëina",
+   "country": "IT",
+   "km": 106.2,
+   "voznja_min": 182,
+   "razlog": "vožnja 182 min, više od 90"
   },
   {
    "id": "78e5f98d8527df7216b08962f372659abcd4f711",
@@ -198,7 +374,7 @@
    "country": "AT",
    "km": 105.1,
    "voznja_min": 166,
-   "razlog": "vožnja 166 min, više od 60"
+   "razlog": "vožnja 166 min, više od 90"
   },
   {
    "id": "66e672470add74c3e6a2bd8d4c1bb07cc4721728",
@@ -206,7 +382,15 @@
    "country": "AT",
    "km": 99.0,
    "voznja_min": 137,
-   "razlog": "vožnja 137 min, više od 60"
+   "razlog": "vožnja 137 min, više od 90"
+  },
+  {
+   "id": "60bf2e0677cb20240633a22d4f82730130629872",
+   "name": "Stubai",
+   "country": "AT",
+   "km": 94.1,
+   "voznja_min": 167,
+   "razlog": "vožnja 167 min, više od 90"
   },
   {
    "id": "df4c0541e78ace196a344e169cb23e9464c26224",
@@ -214,7 +398,7 @@
    "country": "CH",
    "km": 91.5,
    "voznja_min": 161,
-   "razlog": "vožnja 161 min, više od 60"
+   "razlog": "vožnja 161 min, više od 90"
   },
   {
    "id": "da710e6cc602f54dfb5e724d4758c5fb5384c8d6",
@@ -222,15 +406,7 @@
    "country": "AT",
    "km": 89.1,
    "voznja_min": 182,
-   "razlog": "vožnja 182 min, više od 60"
-  },
-  {
-   "id": "403c8d67ddd348bfa3f7d02c6c21163479964926",
-   "name": "Parsenn",
-   "country": "CH",
-   "km": 79.2,
-   "voznja_min": 66,
-   "razlog": "vožnja 66 min, više od 60"
+   "razlog": "vožnja 182 min, više od 90"
   },
   {
    "id": "f83cb97ace9308e949a7638a1922ba589f5cc40d",
@@ -238,7 +414,15 @@
    "country": "AT",
    "km": 75.8,
    "voznja_min": 182,
-   "razlog": "vožnja 182 min, više od 60"
+   "razlog": "vožnja 182 min, više od 90"
+  },
+  {
+   "id": "9b2093b6f51e5451ed93006189f00a937cefc2c6",
+   "name": "Val di Fassa",
+   "country": "IT",
+   "km": 71.2,
+   "voznja_min": 198,
+   "razlog": "vožnja 198 min, više od 90"
   },
   {
    "id": "f94a892361e284e65c670fa761f010ba207ff189",
@@ -246,7 +430,7 @@
    "country": "AT",
    "km": 66.3,
    "voznja_min": 177,
-   "razlog": "vožnja 177 min, više od 60"
+   "razlog": "vožnja 177 min, više od 90"
   },
   {
    "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
@@ -257,12 +441,20 @@
    "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
   },
   {
+   "id": "dcb15d6d8592e307e3cf6da3bc1dd4e759d75d90",
+   "name": "Seiser Alm - Mont de Sëuc - Alpe di Siusi, Seiser Alm, Alpe di Siusi, Mont de Sëuc",
+   "country": "IT",
+   "km": 63.0,
+   "voznja_min": 169,
+   "razlog": "vožnja 169 min, više od 90"
+  },
+  {
    "id": "4f8cc7c822ff08fe15a457cfd10dacbe603a16cf",
    "name": "Damüls",
    "country": "AT",
    "km": 59.5,
    "voznja_min": 182,
-   "razlog": "vožnja 182 min, više od 60"
+   "razlog": "vožnja 182 min, više od 90"
   },
   {
    "id": "fd830ae87b04dcc7ab252d9b7f21cb21029dd61f",
@@ -278,7 +470,7 @@
    "country": "AT",
    "km": 57.1,
    "voznja_min": 136,
-   "razlog": "vožnja 136 min, više od 60"
+   "razlog": "vožnja 136 min, više od 90"
   },
   {
    "id": "bffad13dcc96a8c292c819dc670726b0be3a7f5d",
@@ -294,7 +486,7 @@
    "country": "AT",
    "km": 55.0,
    "voznja_min": 198,
-   "razlog": "vožnja 198 min, više od 60"
+   "razlog": "vožnja 198 min, više od 90"
   },
   {
    "id": "f9d49079770850663f3c200a1956a203489c57ac",
@@ -302,7 +494,23 @@
    "country": "CH",
    "km": 53.4,
    "voznja_min": 131,
-   "razlog": "vožnja 131 min, više od 60"
+   "razlog": "vožnja 131 min, više od 90"
+  },
+  {
+   "id": "26affab63c6efa3eb88812bf68e50db4ff988dbe",
+   "name": "Ski Area San Pellegrino - Falcade",
+   "country": "IT",
+   "km": 52.6,
+   "voznja_min": 214,
+   "razlog": "vožnja 214 min, više od 90"
+  },
+  {
+   "id": "712f8e147bed9e60894d62fb3dad2619ac81966a",
+   "name": "Folgaria, Area sciistica Folgaria",
+   "country": "IT",
+   "km": 50.4,
+   "voznja_min": 208,
+   "razlog": "vožnja 208 min, više od 90"
   },
   {
    "id": "8209eb8445fb31f73b7de8b2a3c022ea8d2cdf3b",
@@ -310,7 +518,7 @@
    "country": "AT",
    "km": 49.5,
    "voznja_min": 159,
-   "razlog": "vožnja 159 min, više od 60"
+   "razlog": "vožnja 159 min, više od 90"
   },
   {
    "id": "29248afecbb89253d31145bb08025956c1bfb71a",
@@ -318,7 +526,15 @@
    "country": "AT",
    "km": 48.9,
    "voznja_min": 170,
-   "razlog": "vožnja 170 min, više od 60"
+   "razlog": "vožnja 170 min, više od 90"
+  },
+  {
+   "id": "41a3d206c05cc02a76b6de6325ca161b1762cb2d",
+   "name": "Skiarena Andermatt-Sedrun",
+   "country": "CH",
+   "km": 44.3,
+   "voznja_min": 194,
+   "razlog": "vožnja 194 min, više od 90"
   },
   {
    "id": "2cbe407409b5340a8a35266314043918b4f7526f",
@@ -329,12 +545,20 @@
    "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
   },
   {
-   "id": "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f",
-   "name": "Nauders Bergkastel",
-   "country": "AT",
-   "km": 43.6,
-   "voznja_min": 84,
-   "razlog": "vožnja 84 min, više od 60"
+   "id": "11b4273361f22eb084db41a3270d66fe1db2e7c1",
+   "name": "San Martino di Castrozza - Passo Rolle",
+   "country": "IT",
+   "km": 42.8,
+   "voznja_min": 217,
+   "razlog": "vožnja 217 min, više od 90"
+  },
+  {
+   "id": "748fee00e468b5d11016d8f9dab6e2e214ea78f5",
+   "name": "Latemar Dolomites",
+   "country": "IT",
+   "km": 42.2,
+   "voznja_min": 172,
+   "razlog": "vožnja 172 min, više od 90"
   },
   {
    "id": "29b30f99e12f6399919a7bbd34ab3ad948bf6ede",
@@ -353,6 +577,14 @@
    "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
   },
   {
+   "id": "fa473fa12ab6059b9e93af8498afa0efdea2cff6",
+   "name": "Skigebiet Garmisch-Classic",
+   "country": "DE",
+   "km": 37.8,
+   "voznja_min": 180,
+   "razlog": "vožnja 180 min, više od 90"
+  },
+  {
    "id": "fe93095197fc1a4226c781072a9ce1c877bc18b2",
    "name": "Aprica",
    "country": "IT",
@@ -366,7 +598,7 @@
    "country": "CH",
    "km": 36.7,
    "voznja_min": 116,
-   "razlog": "vožnja 116 min, više od 60"
+   "razlog": "vožnja 116 min, više od 90"
   },
   {
    "id": "f3b4e79c767462bfb7b253fd94d2840cc52d7e1a",
@@ -374,7 +606,7 @@
    "country": "AT",
    "km": 36.7,
    "voznja_min": 140,
-   "razlog": "vožnja 140 min, više od 60"
+   "razlog": "vožnja 140 min, više od 90"
   },
   {
    "id": "fb20868f99b43dbfe8cf7195c47619680ac21f37",
@@ -382,7 +614,7 @@
    "country": "AT",
    "km": 36.5,
    "voznja_min": 129,
-   "razlog": "vožnja 129 min, više od 60"
+   "razlog": "vožnja 129 min, više od 90"
   },
   {
    "id": "9159a8a28bc8accd268e8eeb330ae53c379b1391",
@@ -390,7 +622,23 @@
    "country": "AT",
    "km": 36.0,
    "voznja_min": 189,
-   "razlog": "vožnja 189 min, više od 60"
+   "razlog": "vožnja 189 min, više od 90"
+  },
+  {
+   "id": "4d065e674fc26a1c1142f9449bee9528e741468b",
+   "name": "Axamer Lizum - Muttereralm",
+   "country": "AT",
+   "km": 35.6,
+   "voznja_min": 161,
+   "razlog": "vožnja 161 min, više od 90"
+  },
+  {
+   "id": "a12bb085d8e841022904dbed3e471f4088c8caff",
+   "name": "Kühtai",
+   "country": "AT",
+   "km": 34.7,
+   "voznja_min": 149,
+   "razlog": "vožnja 149 min, više od 90"
   },
   {
    "id": "64aee63c9ac051c8e37df33f4bc3e5549876880d",
@@ -398,7 +646,7 @@
    "country": "IT",
    "km": 33.9,
    "voznja_min": 185,
-   "razlog": "vožnja 185 min, više od 60"
+   "razlog": "vožnja 185 min, više od 90"
   },
   {
    "id": "696bb1ffa7c5cbea2123abdb0821791dfaaad100",
@@ -406,7 +654,23 @@
    "country": "CH",
    "km": 33.2,
    "voznja_min": 147,
-   "razlog": "vožnja 147 min, više od 60"
+   "razlog": "vožnja 147 min, više od 90"
+  },
+  {
+   "id": "ab7961704073ef3c88692eee6638c6622112defc",
+   "name": "Arabba",
+   "country": "IT",
+   "km": 33.2,
+   "voznja_min": 223,
+   "razlog": "vožnja 223 min, više od 90"
+  },
+  {
+   "id": "ae637e469a9c9b8ecc7ed8724f9d5a29abcbf99c",
+   "name": "Belvedere - Col Rodella - Passo Pordoi",
+   "country": "IT",
+   "km": 32.8,
+   "voznja_min": 207,
+   "razlog": "vožnja 207 min, više od 90"
   },
   {
    "id": "a69a57ca1f64eda684455dfe6c096108b9b5dee7",
@@ -414,7 +678,7 @@
    "country": "IT",
    "km": 32.6,
    "voznja_min": 131,
-   "razlog": "vožnja 131 min, više od 60"
+   "razlog": "vožnja 131 min, više od 90"
   },
   {
    "id": "5b89c3ba88e8c1263685a34ee3ddeea390a37874",
@@ -422,7 +686,7 @@
    "country": "AT",
    "km": 32.5,
    "voznja_min": 138,
-   "razlog": "vožnja 138 min, više od 60"
+   "razlog": "vožnja 138 min, više od 90"
   },
   {
    "id": "3fe9a6b2c3b2fddc054259af7b561d7d91f7b9f0",
@@ -433,12 +697,12 @@
    "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
   },
   {
-   "id": "45625a91e8f6714ebecb456492ca9e39b1bc677b",
-   "name": "Sulden",
+   "id": "6ff57b9fc9073c238cb59e44b5b24b6b0aba269d",
+   "name": "Gitschberg Jochtal, Rio Pusteria",
    "country": "IT",
-   "km": 32.1,
-   "voznja_min": 88,
-   "razlog": "vožnja 88 min, više od 60"
+   "km": 31.7,
+   "voznja_min": 183,
+   "razlog": "vožnja 183 min, više od 90"
   },
   {
    "id": "8a5063e32476ab3ab529dd524a0debe563e08f28",
@@ -446,7 +710,7 @@
    "country": "DE",
    "km": 31.5,
    "voznja_min": 223,
-   "razlog": "vožnja 223 min, više od 60"
+   "razlog": "vožnja 223 min, više od 90"
   },
   {
    "id": "2826e74d5f33a0bd943b7353dcda7e1419c36ace",
@@ -454,7 +718,7 @@
    "country": "CH",
    "km": 30.9,
    "voznja_min": 164,
-   "razlog": "vožnja 164 min, više od 60"
+   "razlog": "vožnja 164 min, više od 90"
   },
   {
    "id": "f1ae030e9b17ac258bb0eb30a0f769106518dfcd",
@@ -462,7 +726,7 @@
    "country": "AT",
    "km": 30.8,
    "voznja_min": 159,
-   "razlog": "vožnja 159 min, više od 60"
+   "razlog": "vožnja 159 min, više od 90"
   },
   {
    "id": "1bba0722fca7212bd8f83bb2be93a17087299287",
@@ -470,15 +734,7 @@
    "country": "IT",
    "km": 30.7,
    "voznja_min": 163,
-   "razlog": "vožnja 163 min, više od 60"
-  },
-  {
-   "id": "c880b001fe8a065af66fca1a93ea7ce3d62e546a",
-   "name": "Jakobshorn",
-   "country": "CH",
-   "km": 30.7,
-   "voznja_min": 67,
-   "razlog": "vožnja 67 min, više od 60"
+   "razlog": "vožnja 163 min, više od 90"
   },
   {
    "id": "3ab1f00071a8139f49182b9e7e68ecd37c35ecfc",
@@ -486,7 +742,23 @@
    "country": "AT",
    "km": 30.5,
    "voznja_min": 152,
-   "razlog": "vožnja 152 min, više od 60"
+   "razlog": "vožnja 152 min, više od 90"
+  },
+  {
+   "id": "4984dcad2a0d405ed69fa07204fa4e4398f3bdaa",
+   "name": "Ski Area Alpe Lusia",
+   "country": "IT",
+   "km": 30.4,
+   "voznja_min": 203,
+   "razlog": "vožnja 203 min, više od 90"
+  },
+  {
+   "id": "46148538bc746b16fb6cfe32916026c23e16d738",
+   "name": "San Martino di Castrozza",
+   "country": "IT",
+   "km": 30.3,
+   "voznja_min": 224,
+   "razlog": "vožnja 224 min, više od 90"
   },
   {
    "id": "0f17e89de28821511c59e184dd520b7d6aea6a51",
@@ -494,7 +766,7 @@
    "country": "AT",
    "km": 30.3,
    "voznja_min": 161,
-   "razlog": "vožnja 161 min, više od 60"
+   "razlog": "vožnja 161 min, više od 90"
   },
   {
    "id": "21def33c68a75c001d3342fc3e711e0f1e997637",
@@ -502,7 +774,15 @@
    "country": "AT",
    "km": 30.3,
    "voznja_min": 224,
-   "razlog": "vožnja 224 min, više od 60"
+   "razlog": "vožnja 224 min, više od 90"
+  },
+  {
+   "id": "f5f2c00bd39ea5b35e0c6a65ce696b312c94e0c6",
+   "name": "Bergbahnen Disentis",
+   "country": "CH",
+   "km": 30.2,
+   "voznja_min": 184,
+   "razlog": "vožnja 184 min, više od 90"
   }
  ]
 }
