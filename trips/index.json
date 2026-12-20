@@ -16,5 +16,14 @@
   "to": "2027-01-15",
   "v": 2,
   "active": true
+ },
+ {
+  "id": "2027-02-kopaonik",
+  "name": "Kopaonik s klincima",
+  "region": "Kopaonik",
+  "from": "2027-02-06",
+  "to": "2027-02-07",
+  "v": 2,
+  "active": false
  }
 ]
