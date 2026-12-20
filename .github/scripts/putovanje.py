@@ -62,6 +62,20 @@ def location(url):
         print('greška', url, e)
     return None
 
+def proveri(url):
+    """Da li se fajl mape stvarno otvara: status, vrsta i veličina (HEAD, pa GET prvih bajtova ako HEAD nije dozvoljen)."""
+    for metod in ('HEAD', 'GET'):
+        try:
+            req = urllib.request.Request(url, headers=dict(UA, Range='bytes=0-1023') if metod == 'GET' else UA, method=metod)
+            with urllib.request.urlopen(req, timeout=40) as r:
+                vel = r.headers.get('Content-Range', '').split('/')[-1] if metod == 'GET' else r.headers.get('Content-Length')
+                return {'ok': True, 'tip': r.headers.get('Content-Type', ''), 'mb': round(int(vel) / 1e6, 1) if vel and vel.isdigit() else None, 'url': r.geturl()}
+        except urllib.error.HTTPError as e:
+            if metod == 'GET' or e.code not in (403, 405): return {'ok': False, 'kod': e.code}
+        except Exception as e:
+            if metod == 'GET': return {'ok': False, 'kod': str(e)[:60]}
+    return {'ok': False}
+
 LETO = re.compile(r'bik|summer|sommer|été|estate|mtb|trek', re.I)  # zimske mape imaju i "hiking / snowshoeing" (zimsko pešačenje), to nije leto
 PESKE = re.compile(r'hik|snowshoe|wander', re.I)
 import html as _html
@@ -102,12 +116,15 @@ def mape(sid, ime=''):
     imaju = lambda L: [m for m, t in L if any(w.lower() in t.lower() for w in reci)]
     ids = imaju(ski) or [m for m, _ in ski] or imaju(ostale) or [m for m, _ in ostale]
     out, slika = [], None
-    for mid in ids[:4]:
+    for mid in ids[:6]:
         loc = location(f'https://skimap.org/skimaps/view/{mid}'); time.sleep(0.5)
         if not loc: continue
-        if loc.lower().split('?')[0].endswith('.pdf'):
-            out.append({'url': loc, 'tip': 'pdf', 'skimap': mid}); break
-        if not slika: slika = {'url': loc, 'tip': 'slika', 'skimap': mid}
+        if loc.startswith('/'): loc = 'https://skimap.org' + loc
+        pr = proveri(loc); print('mapa', mid, loc, pr)
+        if not pr.get('ok') or 'html' in pr.get('tip', ''): continue  # fajl se ne otvara: sledeća mapa
+        if loc.lower().split('?')[0].endswith('.pdf') or 'pdf' in pr.get('tip', ''):
+            out.append({'url': loc, 'tip': 'pdf', 'skimap': mid, 'mb': pr.get('mb')}); break
+        if not slika and (pr.get('mb') is None or pr['mb'] <= 25): slika = {'url': loc, 'tip': 'slika', 'skimap': mid, 'mb': pr.get('mb')}
     if not out and slika: out.append(slika)
     print('mape', sid, ids[:4], out)
     return out
