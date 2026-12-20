@@ -3,8 +3,8 @@
  "naziv": "Livigno 2027",
  "smestaj": {
   "naziv": "Livigno",
-  "lat": 46.54,
-  "lon": 10.14
+  "lat": 46.53,
+  "lon": 10.13
  },
  "dolazak": "2027-01-09",
  "odlazak": "2027-01-16",
@@ -14,8 +14,7 @@
  "skola": "deca 10–15.1, 9:00–13:30",
  "voznja_max_min": 90,
  "min_km": 30,
- "krug_km": 130,
+ "krug_km": 131,
  "max_skijalista": 5,
- "ntfy": "ski-livigno-dm5cba",
- "osvezavanje_od": "2027-01-03"
+ "ntfy": "ski-livigno-dm5cba"
 }
