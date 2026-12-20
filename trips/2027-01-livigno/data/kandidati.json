@@ -5,7 +5,7 @@
  "max": 5,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T03:52Z",
+ "napravljeno": "2026-12-20T04:05Z",
  "izabrana": [
   {
    "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
@@ -286,7 +286,8 @@
      "lon": 10.0874,
      "z": 2698
     }
-   ]
+   ],
+   "glavno": true
   },
   {
    "id": "d45b83e0e69c153a4880dd640f9e6c00a53401a7",
@@ -427,7 +428,8 @@
      "lon": 10.4053,
      "z": 2532
     }
-   ]
+   ],
+   "glavno": null
   },
   {
    "id": "403c8d67ddd348bfa3f7d02c6c21163479964926",
@@ -750,7 +752,8 @@
      "lon": 9.80501,
      "z": 2664
     }
-   ]
+   ],
+   "glavno": null
   },
   {
    "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
@@ -1129,7 +1132,8 @@
      "lon": 9.77581,
      "z": 2744
     }
-   ]
+   ],
+   "glavno": null
   },
   {
    "id": "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f",
@@ -1277,7 +1281,8 @@
      "lon": 10.57358,
      "z": 2600
     }
-   ]
+   ],
+   "glavno": null
   }
  ],
  "odbacena": [
