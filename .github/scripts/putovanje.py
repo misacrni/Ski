@@ -22,6 +22,14 @@ PREVOJI = {
     'Col de l\'Iseran': (45.4170, 7.0306), 'Galibier': (45.0640, 6.4078), 'Passo Manghen': (46.1747, 11.4397),
     'Passo Croce Domini': (45.9086, 10.4142), 'Passo San Marco': (46.0447, 9.6253)}
 
+# Prelazi koji su zimi otvoreni (prevoji i tuneli). Kad najbrža ruta ide preko zatvorenog prevoja, probaju se rute kroz njih.
+OTVORENI = {
+    'tunel Munt la Schera': (46.6330, 10.1660), 'Ofenpass': (46.6394, 10.2917), 'Foscagno': (46.4897, 10.2180),
+    'Bernina': (46.4106, 10.0225), 'Julier': (46.4719, 9.7289), 'Maloja': (46.4019, 9.6942), 'Flüela': (46.7500, 9.9469),
+    'Reschen': (46.8329, 10.5103), 'Tonale': (46.2589, 10.5833), 'Aprica': (46.1525, 10.1508), 'Brenner': (47.0025, 11.5056),
+    'Arlberg tunel': (47.1300, 10.2100), 'Gotthard tunel': (46.5600, 8.5900), 'San Bernardino tunel': (46.4920, 9.1820),
+    'Simplon': (46.2503, 8.0322), 'Lukmanier': (46.5636, 8.8011), 'Jaufen': (46.8392, 11.3203)}
+
 def get(url):
     for i in range(4):
         try:
@@ -76,6 +84,12 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
             rts = r['routes']; p0 = preko(rts[0])
             if p0:
                 ok = [rt for rt in rts[1:] if not preko(rt)]
+                d0 = haversine(sl, so, p[0], p[1])
+                for wn, (wa, wo) in OTVORENI.items():
+                    if haversine(sl, so, wa, wo) + haversine(wa, wo, p[0], p[1]) > 1.5 * d0 + 20: continue
+                    rw = get(f'{OSRM}/route/v1/driving/{so},{sl};{wo},{wa};{p[1]},{p[0]}?overview=full&geometries=geojson')
+                    if rw and not preko(rw['routes'][0]):
+                        ok.append(rw['routes'][0])
                 if ok:
                     rt = min(ok, key=lambda x: x['duration'])
                     mins = round(rt['duration'] / 60); kmv = round(rt['distance'] / 1000)

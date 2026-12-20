@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['trips/*/putovanje.json']
+    paths: ['trips/*/putovanje.json', '.github/scripts/putovanje.py', '.github/scripts/ocena.py']
 
 permissions:
   contents: write
