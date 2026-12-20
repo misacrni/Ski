@@ -1,5 +1,5 @@
 {
- "izdato": "2026-12-20T11:12Z",
+ "izdato": "2026-12-20T11:21Z",
  "izvor": "Open-Meteo (CC BY 4.0)",
  "visine": {
   "4c87ad2b81e6af13513c56907fa5850c59fa5e32": 2301,
@@ -21,7 +21,7 @@
    "udari": 49,
    "sneg_cm": 8,
    "sunce_h": 0.0,
-   "sneg_dno_cm": 42,
+   "sneg_dno_cm": 0,
    "sneg_vrh_cm": 64
   },
   {
@@ -37,7 +37,7 @@
    "sneg_cm": 27,
    "sunce_h": 0.0,
    "sneg_dno_cm": 47,
-   "sneg_vrh_cm": 76
+   "sneg_vrh_cm": 72
   },
   {
    "id": "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f",
@@ -51,8 +51,8 @@
    "udari": 41,
    "sneg_cm": 7,
    "sunce_h": 0.0,
-   "sneg_dno_cm": 26,
-   "sneg_vrh_cm": 77
+   "sneg_dno_cm": 20,
+   "sneg_vrh_cm": 78
   },
   {
    "id": "d45b83e0e69c153a4880dd640f9e6c00a53401a7",
@@ -66,8 +66,8 @@
    "udari": 34,
    "sneg_cm": 24,
    "sunce_h": 0.0,
-   "sneg_dno_cm": 14,
-   "sneg_vrh_cm": 76
+   "sneg_dno_cm": 13,
+   "sneg_vrh_cm": 90
   },
   {
    "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
@@ -82,7 +82,7 @@
    "sneg_cm": 31,
    "sunce_h": 0.0,
    "sneg_dno_cm": 41,
-   "sneg_vrh_cm": 76
+   "sneg_vrh_cm": 82
   },
   {
    "id": "403c8d67ddd348bfa3f7d02c6c21163479964926",
@@ -96,7 +96,7 @@
    "udari": 22,
    "sneg_cm": 8,
    "sunce_h": 0.1,
-   "sneg_dno_cm": 49,
+   "sneg_dno_cm": 1,
    "sneg_vrh_cm": 80
   },
   {
@@ -126,7 +126,7 @@
    "udari": 14,
    "sneg_cm": 4,
    "sunce_h": 1.2,
-   "sneg_dno_cm": 29,
+   "sneg_dno_cm": 22,
    "sneg_vrh_cm": 84
   },
   {
@@ -141,8 +141,8 @@
    "udari": 11,
    "sneg_cm": 8,
    "sunce_h": 0.4,
-   "sneg_dno_cm": 19,
-   "sneg_vrh_cm": 90
+   "sneg_dno_cm": 17,
+   "sneg_vrh_cm": 108
   },
   {
    "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
@@ -157,7 +157,7 @@
    "sneg_cm": 8,
    "sunce_h": 0.0,
    "sneg_dno_cm": 48,
-   "sneg_vrh_cm": 94
+   "sneg_vrh_cm": 102
   },
   {
    "id": "403c8d67ddd348bfa3f7d02c6c21163479964926",
@@ -217,7 +217,7 @@
    "sneg_cm": 0,
    "sunce_h": 7.3,
    "sneg_dno_cm": 54,
-   "sneg_vrh_cm": 80
+   "sneg_vrh_cm": 82
   },
   {
    "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
@@ -292,7 +292,7 @@
    "sneg_cm": 0,
    "sunce_h": 3.7,
    "sneg_dno_cm": 54,
-   "sneg_vrh_cm": 80
+   "sneg_vrh_cm": 82
   },
   {
    "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
@@ -367,7 +367,7 @@
    "sneg_cm": 0,
    "sunce_h": 7.6,
    "sneg_dno_cm": 54,
-   "sneg_vrh_cm": 78
+   "sneg_vrh_cm": 80
   },
   {
    "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
@@ -441,7 +441,7 @@
    "udari": 52,
    "sneg_cm": 0,
    "sunce_h": 6.9,
-   "sneg_dno_cm": 70,
+   "sneg_dno_cm": 61,
    "sneg_vrh_cm": 83
   },
   {
@@ -516,7 +516,7 @@
    "udari": 43,
    "sneg_cm": 0,
    "sunce_h": 7.6,
-   "sneg_dno_cm": 61,
+   "sneg_dno_cm": 53,
    "sneg_vrh_cm": 73
   },
   {

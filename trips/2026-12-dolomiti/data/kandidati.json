@@ -1,0 +1,2843 @@
+{
+ "putovanje": "Dolomiti 2026",
+ "profil": "drustvo",
+ "dana": 5,
+ "max": 8,
+ "kriterijumi": "2026-12-20",
+ "katalog": "2026-12-20",
+ "napravljeno": "2026-12-20T11:21Z",
+ "izabrana": [
+  {
+   "id": "56ced770e47a5aac3bdafb41d79e72cee854d586",
+   "name": "Cortina d'Ampezzo",
+   "prikaz": "Cortina d'Ampezzo (Misurina)",
+   "country": "IT",
+   "lat": 46.53776,
+   "lon": 12.14344,
+   "bbox": [
+    46.4567,
+    11.9657,
+    46.5983,
+    12.4233
+   ],
+   "ulaz_lat": 46.5194,
+   "ulaz_lon": 12.0708,
+   "ulaz": {
+    "n": "Cortina Skyline (Cianzopè - Bai de Dones)",
+    "t": "gondola",
+    "lat": 46.51935,
+    "lon": 12.0708,
+    "z": 1725
+   },
+   "km": 67.5,
+   "rb": 49.0,
+   "vmin": 859,
+   "vmax": 2727,
+   "spust": 338,
+   "suma": 61,
+   "voznja_min": 26,
+   "voznja_km": 28,
+   "napomena": null,
+   "ocena_staticka": 88,
+   "ocena_putovanja": 56,
+   "opis": "Dobro",
+   "bodovi": {
+    "vertikala": 100,
+    "dovoljno": 0,
+    "vrh": 75,
+    "spust": 50,
+    "suma": 100,
+    "voznja": 50,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1868,
+    "dovoljno": 0.49,
+    "vrh": 2727,
+    "spust": 338,
+    "suma": 61,
+    "voznja": 26
+   },
+   "popunjeno": 0.84,
+   "web": "http://www.cortinadolomiti.eu/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/pdbbkn4hctzz1xp1fc19gk8wxbtv.jpg",
+     "tip": "slika",
+     "skimap": "34152"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Ansiei",
+     "t": "drag_lift",
+     "lat": 46.55892,
+     "lon": 12.4193,
+     "z": 859
+    },
+    {
+     "n": "Taiarezze - Malón",
+     "t": "chair_lift",
+     "lat": 46.55879,
+     "lon": 12.4193,
+     "z": 859
+    },
+    {
+     "n": "Donarié",
+     "t": "platter",
+     "lat": 46.46395,
+     "lon": 12.20735,
+     "z": 1047
+    },
+    {
+     "n": "Tambres",
+     "t": "chair_lift",
+     "lat": 46.45944,
+     "lon": 12.21595,
+     "z": 1096
+    },
+    {
+     "n": "Cortina – Mandres – Faloria",
+     "t": "cable_car",
+     "lat": 46.538,
+     "lon": 12.14068,
+     "z": 1228
+    },
+    {
+     "n": "San Marco",
+     "t": "chair_lift",
+     "lat": 46.46547,
+     "lon": 12.22404,
+     "z": 1236
+    },
+    {
+     "n": "Malón - Monte Agudo",
+     "t": "chair_lift",
+     "lat": 46.55419,
+     "lon": 12.40121,
+     "z": 1351
+    },
+    {
+     "n": "Rio Gere - Son Forca",
+     "t": "chair_lift",
+     "lat": 46.55178,
+     "lon": 12.18937,
+     "z": 1688
+    },
+    {
+     "n": "Rio Gere - Pian de Ra Bigontina",
+     "t": "chair_lift",
+     "lat": 46.55091,
+     "lon": 12.19009,
+     "z": 1689
+    },
+    {
+     "n": "Cortina Skyline (Cianzopè - Bai de Dones)",
+     "t": "gondola",
+     "lat": 46.51935,
+     "lon": 12.0708,
+     "z": 1725
+    },
+    {
+     "n": "Col de Varda",
+     "t": "chair_lift",
+     "lat": 46.57831,
+     "lon": 12.25369,
+     "z": 1752
+    },
+    {
+     "n": "Pian de Ra Bigontina",
+     "t": "chair_lift",
+     "lat": 46.5462,
+     "lon": 12.18513,
+     "z": 1753
+    },
+    {
+     "n": "La Loita",
+     "t": "platter",
+     "lat": 46.58915,
+     "lon": 12.25774,
+     "z": 1759
+    },
+    {
+     "n": "5 Torri",
+     "t": "chair_lift",
+     "lat": 46.51852,
+     "lon": 12.0385,
+     "z": 1879
+    },
+    {
+     "n": "Fedare - Nuvolao",
+     "t": "chair_lift",
+     "lat": 46.48786,
+     "lon": 12.03415,
+     "z": 2001
+    },
+    {
+     "n": "Padeon",
+     "t": "chair_lift",
+     "lat": 46.5669,
+     "lon": 12.17602,
+     "z": 2005
+    },
+    {
+     "n": "Vitelli",
+     "t": "chair_lift",
+     "lat": 46.53529,
+     "lon": 12.1792,
+     "z": 2019
+    },
+    {
+     "n": "Falzarego",
+     "t": "chair_lift",
+     "lat": 46.51932,
+     "lon": 12.01834,
+     "z": 2052
+    },
+    {
+     "n": "Falzarego - Lagazuoi",
+     "t": "cable_car",
+     "lat": 46.51911,
+     "lon": 12.00845,
+     "z": 2107
+    },
+    {
+     "n": "Tondi di Faloria",
+     "t": "platter",
+     "lat": 46.53206,
+     "lon": 12.17313,
+     "z": 2112
+    },
+    {
+     "n": "Col Gallina",
+     "t": "platter",
+     "lat": 46.5138,
+     "lon": 12.0146,
+     "z": 2155
+    },
+    {
+     "n": "Alpe Potor - Nuvolao",
+     "t": "chair_lift",
+     "lat": 46.50853,
+     "lon": 12.04247,
+     "z": 2179
+    },
+    {
+     "n": "Croda Negra",
+     "t": "chair_lift",
+     "lat": 46.49777,
+     "lon": 12.0323,
+     "z": 2244
+    }
+   ],
+   "glavno": null,
+   "dno": {
+    "lat": 46.55892,
+    "lon": 12.4193,
+    "z": 859
+   },
+   "vrh": {
+    "lat": 46.52751,
+    "lon": 12.00892,
+    "z": 2727
+   }
+  },
+  {
+   "id": "9b2093b6f51e5451ed93006189f00a937cefc2c6",
+   "name": "Val di Fassa",
+   "prikaz": "Val di Fassa (Alba di Canazei - Ciampac)",
+   "country": "IT",
+   "lat": 46.45545,
+   "lon": 11.73029,
+   "bbox": [
+    46.4146,
+    11.6461,
+    46.5071,
+    11.8259
+   ],
+   "ulaz_lat": 46.4924,
+   "ulaz_lon": 11.781,
+   "ulaz": {
+    "n": "Pradel - Rodella",
+    "t": "gondola",
+    "lat": 46.49237,
+    "lon": 11.78104,
+    "z": 1725
+   },
+   "km": 71.2,
+   "rb": 57.8,
+   "vmin": 1331,
+   "vmax": 2435,
+   "spust": 358,
+   "suma": 61,
+   "voznja_min": 19,
+   "voznja_km": 18,
+   "napomena": null,
+   "ocena_staticka": 73,
+   "ocena_putovanja": 50,
+   "opis": "Prosečno",
+   "bodovi": {
+    "vertikala": 50,
+    "dovoljno": 25,
+    "vrh": 75,
+    "spust": 50,
+    "suma": 100,
+    "voznja": 50,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1104,
+    "dovoljno": 0.58,
+    "vrh": 2435,
+    "spust": 358,
+    "suma": 61,
+    "voznja": 19
+   },
+   "popunjeno": 0.84,
+   "web": "https://www.fassa.com/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/128qdn73ojwbagn5gin7eh8jjthi.pdf",
+     "tip": "pdf",
+     "skimap": "37720"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Vajolet I",
+     "t": "chair_lift",
+     "lat": 46.43834,
+     "lon": 11.69362,
+     "z": 1318
+    },
+    {
+     "n": "Aloch",
+     "t": "chair_lift",
+     "lat": 46.42898,
+     "lon": 11.6944,
+     "z": 1332
+    },
+    {
+     "n": "Pozza - Buffaure",
+     "t": "gondola",
+     "lat": 46.42782,
+     "lon": 11.69835,
+     "z": 1344
+    },
+    {
+     "n": "Campitello - Col Rodella",
+     "t": "gondola",
+     "lat": 46.47449,
+     "lon": 11.7467,
+     "z": 1412
+    },
+    {
+     "n": "Avisio",
+     "t": "platter",
+     "lat": 46.47449,
+     "lon": 11.76926,
+     "z": 1440
+    },
+    {
+     "n": "Canazei - Pecol",
+     "t": "gondola",
+     "lat": 46.47436,
+     "lon": 11.77479,
+     "z": 1447
+    },
+    {
+     "n": "Alba – Ciampac",
+     "t": "gondola",
+     "lat": 46.45794,
+     "lon": 11.78869,
+     "z": 1492
+    },
+    {
+     "n": "Alba - Col dei Rossi (Dolèda)",
+     "t": "cable_car",
+     "lat": 46.45765,
+     "lon": 11.78895,
+     "z": 1494
+    },
+    {
+     "n": "Vajolet II",
+     "t": "chair_lift",
+     "lat": 46.44325,
+     "lon": 11.68151,
+     "z": 1573
+    },
+    {
+     "n": "Pradel - Rodella",
+     "t": "gondola",
+     "lat": 46.49237,
+     "lon": 11.78104,
+     "z": 1725
+    },
+    {
+     "n": "Pian Frataces - Gherdecia",
+     "t": "gondola",
+     "lat": 46.49065,
+     "lon": 11.78294,
+     "z": 1729
+    },
+    {
+     "n": "Pian Peccei - Pramartin",
+     "t": "chair_lift",
+     "lat": 46.43886,
+     "lon": 11.66264,
+     "z": 1802
+    },
+    {
+     "n": "Pian Peccei - Ciampedie",
+     "t": "chair_lift",
+     "lat": 46.43816,
+     "lon": 11.66346,
+     "z": 1802
+    },
+    {
+     "n": "Pecol - Col dei Rossi",
+     "t": "cable_car",
+     "lat": 46.48093,
+     "lon": 11.78843,
+     "z": 1923
+    },
+    {
+     "n": "Toè",
+     "t": "gondola",
+     "lat": 46.48036,
+     "lon": 11.78959,
+     "z": 1930
+    },
+    {
+     "n": "Buffaure",
+     "t": "chair_lift",
+     "lat": 46.43174,
+     "lon": 11.71725,
+     "z": 1935
+    },
+    {
+     "n": "Camp Scuola Ciampediè",
+     "t": "chair_lift",
+     "lat": 46.43662,
+     "lon": 11.66907,
+     "z": 1949
+    },
+    {
+     "n": "Col de Valvacin",
+     "t": "gondola",
+     "lat": 46.42892,
+     "lon": 11.72277,
+     "z": 2060
+    },
+    {
+     "n": "Kristiania",
+     "t": "chair_lift",
+     "lat": 46.48519,
+     "lon": 11.79555,
+     "z": 2062
+    },
+    {
+     "n": "Lezuo",
+     "t": "gondola",
+     "lat": 46.48661,
+     "lon": 11.8251,
+     "z": 2075
+    },
+    {
+     "n": "Saletei (Maria)",
+     "t": "chair_lift",
+     "lat": 46.48673,
+     "lon": 11.82378,
+     "z": 2088
+    },
+    {
+     "n": "Pala del Gheiger",
+     "t": "chair_lift",
+     "lat": 46.43983,
+     "lon": 11.73399,
+     "z": 2110
+    },
+    {
+     "n": "Orsa Maggiore",
+     "t": "chair_lift",
+     "lat": 46.43931,
+     "lon": 11.73504,
+     "z": 2111
+    },
+    {
+     "n": "Gonzaga",
+     "t": "platter",
+     "lat": 46.48532,
+     "lon": 11.80059,
+     "z": 2112
+    },
+    {
+     "n": "Salei",
+     "t": "chair_lift",
+     "lat": 46.50159,
+     "lon": 11.75779,
+     "z": 2124
+    },
+    {
+     "n": "Norei - 5 Dita",
+     "t": "chair_lift",
+     "lat": 46.50212,
+     "lon": 11.75762,
+     "z": 2125
+    },
+    {
+     "n": "Sella Brunech",
+     "t": "chair_lift",
+     "lat": 46.44527,
+     "lon": 11.77226,
+     "z": 2141
+    },
+    {
+     "n": "Sass Becè",
+     "t": "chair_lift",
+     "lat": 46.48229,
+     "lon": 11.80143,
+     "z": 2148
+    },
+    {
+     "n": "Belvedere",
+     "t": "chair_lift",
+     "lat": 46.48217,
+     "lon": 11.80131,
+     "z": 2148
+    },
+    {
+     "n": "Delle Baite",
+     "t": "platter",
+     "lat": 46.4461,
+     "lon": 11.77019,
+     "z": 2150
+    },
+    {
+     "n": "Furcela de Saslonch - Langkofelschartenbahn - Forcella del Sassolungo, Langkofelschartenbahn, Cabinovia Forcella del Sassolungo, Cablecar Furcela de Saslonch",
+     "t": "gondola",
+     "lat": 46.50889,
+     "lon": 11.75593,
+     "z": 2185
+    },
+    {
+     "n": "Roseal - Giumela",
+     "t": "chair_lift",
+     "lat": 46.44019,
+     "lon": 11.76931,
+     "z": 2187
+    },
+    {
+     "n": "Sasso di Rocca",
+     "t": "platter",
+     "lat": 46.43946,
+     "lon": 11.76927,
+     "z": 2188
+    },
+    {
+     "n": "Ciavazes - Grohmann",
+     "t": "chair_lift",
+     "lat": 46.50424,
+     "lon": 11.75379,
+     "z": 2208
+    },
+    {
+     "n": "Rodella des Alpes",
+     "t": "chair_lift",
+     "lat": 46.50171,
+     "lon": 11.75273,
+     "z": 2224
+    },
+    {
+     "n": "Sass Pordoi",
+     "t": "cable_car",
+     "lat": 46.48873,
+     "lon": 11.81059,
+     "z": 2242
+    },
+    {
+     "n": "Gabia",
+     "t": "platter",
+     "lat": 46.50117,
+     "lon": 11.74512,
+     "z": 2289
+    }
+   ],
+   "glavno": true,
+   "dno": {
+    "lat": 46.43834,
+    "lon": 11.69362,
+    "z": 1318
+   },
+   "vrh": {
+    "lat": 46.50028,
+    "lon": 11.80775,
+    "z": 2947
+   }
+  },
+  {
+   "id": "d68b7ce7be8a7b5b3a0e020eeb9dce4770f0da6b",
+   "name": "Klausberg Skiarena",
+   "prikaz": "Klausberg Skiarena (Speikboden - Klausberg)",
+   "country": "IT",
+   "lat": 46.95723,
+   "lon": 11.9431,
+   "bbox": [
+    46.9142,
+    11.8582,
+    46.9948,
+    12.0679
+   ],
+   "ulaz_lat": 46.9326,
+   "ulaz_lon": 11.9375,
+   "ulaz": {
+    "n": "Speikboden - Monte Spico, Speikboden, Monte Spico",
+    "t": "gondola",
+    "lat": 46.93264,
+    "lon": 11.93748,
+    "z": 942
+   },
+   "km": 60.4,
+   "rb": 30.1,
+   "vmin": 938,
+   "vmax": 2473,
+   "spust": 379,
+   "suma": 69,
+   "voznja_min": 73,
+   "voznja_km": 64,
+   "napomena": null,
+   "ocena_staticka": 88,
+   "ocena_putovanja": 47,
+   "opis": "Prosečno",
+   "bodovi": {
+    "vertikala": 100,
+    "dovoljno": 0,
+    "vrh": 75,
+    "spust": 50,
+    "suma": 100,
+    "voznja": 0,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1535,
+    "dovoljno": 0.3,
+    "vrh": 2473,
+    "spust": 379,
+    "suma": 69,
+    "voznja": 73
+   },
+   "popunjeno": 0.84,
+   "web": "https://www.kronplatz.com/de/klausberg",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/qky5oz2d2wiagxhmof457hmwmk5y.pdf",
+     "tip": "pdf",
+     "skimap": "50099"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Speikboden - Monte Spico, Speikboden, Monte Spico",
+     "t": "gondola",
+     "lat": 46.93264,
+     "lon": 11.93748,
+     "z": 942
+    },
+    {
+     "n": "Steinhaus",
+     "t": "chair_lift",
+     "lat": 46.99269,
+     "lon": 11.97202,
+     "z": 1035
+    },
+    {
+     "n": "Brugger",
+     "t": "chair_lift",
+     "lat": 46.99379,
+     "lon": 11.97262,
+     "z": 1036
+    },
+    {
+     "n": "K-Express",
+     "t": "gondola",
+     "lat": 46.99362,
+     "lon": 11.97831,
+     "z": 1046
+    },
+    {
+     "n": "Alpinwellt Family Skilift Weißenbach",
+     "t": "platter",
+     "lat": 46.94612,
+     "lon": 11.86094,
+     "z": 1368
+    },
+    {
+     "n": "Sonnen",
+     "t": "gondola",
+     "lat": 46.98951,
+     "lon": 11.98442,
+     "z": 1428
+    },
+    {
+     "n": "Panorama",
+     "t": "gondola",
+     "lat": 46.98274,
+     "lon": 11.98248,
+     "z": 1558
+    },
+    {
+     "n": "Almboden",
+     "t": "chair_lift",
+     "lat": 46.98253,
+     "lon": 11.98281,
+     "z": 1558
+    },
+    {
+     "n": "Klaussee 1",
+     "t": "chair_lift",
+     "lat": 46.98157,
+     "lon": 11.98394,
+     "z": 1569
+    },
+    {
+     "n": "Pichler",
+     "t": "chair_lift",
+     "lat": 46.95043,
+     "lon": 12.06639,
+     "z": 1581
+    },
+    {
+     "n": "Berger",
+     "t": "platter",
+     "lat": 46.949,
+     "lon": 12.06113,
+     "z": 1614
+    },
+    {
+     "n": "Bernhard Glück",
+     "t": "chair_lift",
+     "lat": 46.92878,
+     "lon": 11.91081,
+     "z": 1821
+    },
+    {
+     "n": "Alm-Express",
+     "t": "gondola",
+     "lat": 46.92829,
+     "lon": 11.90749,
+     "z": 1856
+    },
+    {
+     "n": "Klaussee 2",
+     "t": "gondola",
+     "lat": 46.97178,
+     "lon": 11.98955,
+     "z": 1889
+    },
+    {
+     "n": "Seenock",
+     "t": "chair_lift",
+     "lat": 46.92615,
+     "lon": 11.90398,
+     "z": 1958
+    },
+    {
+     "n": "Sonnklar",
+     "t": "chair_lift",
+     "lat": 46.92256,
+     "lon": 11.90508,
+     "z": 2004
+    }
+   ],
+   "glavno": null,
+   "dno": {
+    "lat": 46.93264,
+    "lon": 11.93748,
+    "z": 942
+   },
+   "vrh": {
+    "lat": 46.96372,
+    "lon": 12.00635,
+    "z": 2473
+   }
+  },
+  {
+   "id": "fca6e2a27977f0cdca3016e8e9c4a9a643d53f2b",
+   "name": "Val Gardena, Gröden, Gherdëina",
+   "prikaz": "Val Gardena, Gröden, Gherdëina (Dolomiti Superski)",
+   "country": "IT",
+   "lat": 46.56224,
+   "lon": 11.74726,
+   "bbox": [
+    46.506,
+    11.6705,
+    46.6009,
+    11.809
+   ],
+   "ulaz_lat": 46.5573,
+   "ulaz_lon": 11.7314,
+   "ulaz": {
+    "n": "Gherdënia Ronda Express - Gardena Ronda Express, Gardena Ronda Express",
+    "t": "funicular",
+    "lat": 46.55728,
+    "lon": 11.73142,
+    "z": 1415
+   },
+   "km": 106.2,
+   "rb": 70.0,
+   "vmin": 1258,
+   "vmax": 2507,
+   "spust": 155,
+   "suma": 59,
+   "voznja_min": 42,
+   "voznja_km": 35,
+   "napomena": null,
+   "ocena_staticka": 73,
+   "ocena_putovanja": 45,
+   "opis": "Prosečno",
+   "bodovi": {
+    "vertikala": 75,
+    "dovoljno": 25,
+    "vrh": 75,
+    "spust": 0,
+    "suma": 100,
+    "voznja": 25,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1249,
+    "dovoljno": 0.7,
+    "vrh": 2507,
+    "spust": 155,
+    "suma": 59,
+    "voznja": 42
+   },
+   "popunjeno": 0.84,
+   "web": "https://www.valgardena.it/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/18mv0byq918wo9rbw4362uvi2w89.pdf",
+     "tip": "pdf",
+     "skimap": "47748"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Ortisei - Furnes, St. Ulrich - Furnes",
+     "t": "gondola",
+     "lat": 46.57642,
+     "lon": 11.67507,
+     "z": 1258
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.578,
+     "lon": 11.67216,
+     "z": 1275
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.57823,
+     "lon": 11.67226,
+     "z": 1278
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.5784,
+     "lon": 11.67233,
+     "z": 1288
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.57915,
+     "lon": 11.6726,
+     "z": 1326
+    },
+    {
+     "n": "Santa Cristina - Monte Pana",
+     "t": "chair_lift",
+     "lat": 46.55655,
+     "lon": 11.72336,
+     "z": 1389
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.58082,
+     "lon": 11.67321,
+     "z": 1401
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.58089,
+     "lon": 11.67323,
+     "z": 1404
+    },
+    {
+     "n": "Saslong",
+     "t": "gondola",
+     "lat": 46.55702,
+     "lon": 11.7294,
+     "z": 1413
+    },
+    {
+     "n": "Gherdënia Ronda Express - Gardena Ronda Express, Gardena Ronda Express",
+     "t": "funicular",
+     "lat": 46.55728,
+     "lon": 11.73142,
+     "z": 1415
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.58184,
+     "lon": 11.67358,
+     "z": 1453
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.58187,
+     "lon": 11.67359,
+     "z": 1455
+    },
+    {
+     "n": "Plan da Tieja",
+     "t": "platter",
+     "lat": 46.56044,
+     "lon": 11.73121,
+     "z": 1468
+    },
+    {
+     "n": "Col Raiser",
+     "t": "gondola",
+     "lat": 46.56507,
+     "lon": 11.7367,
+     "z": 1550
+    },
+    {
+     "n": "Ciampinoi",
+     "t": "gondola",
+     "lat": 46.55331,
+     "lon": 11.76174,
+     "z": 1563
+    },
+    {
+     "n": "Nives",
+     "t": "platter",
+     "lat": 46.55751,
+     "lon": 11.7595,
+     "z": 1565
+    },
+    {
+     "n": "Campo Freina",
+     "t": "platter",
+     "lat": 46.55162,
+     "lon": 11.7622,
+     "z": 1568
+    },
+    {
+     "n": "Costabella",
+     "t": "chair_lift",
+     "lat": 46.5525,
+     "lon": 11.76393,
+     "z": 1572
+    },
+    {
+     "n": "Terza Punta",
+     "t": "platter",
+     "lat": 46.55213,
+     "lon": 11.76156,
+     "z": 1574
+    },
+    {
+     "n": "Mickey Mouse",
+     "t": "rope_tow",
+     "lat": 46.55792,
+     "lon": 11.76258,
+     "z": 1586
+    },
+    {
+     "n": "Cadepunt",
+     "t": "platter",
+     "lat": 46.55918,
+     "lon": 11.76407,
+     "z": 1588
+    },
+    {
+     "n": "Fungeia",
+     "t": "chair_lift",
+     "lat": 46.54669,
+     "lon": 11.76689,
+     "z": 1589
+    },
+    {
+     "n": "Biancaneve",
+     "t": "platter",
+     "lat": 46.55753,
+     "lon": 11.76356,
+     "z": 1595
+    },
+    {
+     "n": "Larciunei",
+     "t": "platter",
+     "lat": 46.5577,
+     "lon": 11.76369,
+     "z": 1596
+    },
+    {
+     "n": "Val",
+     "t": "chair_lift",
+     "lat": 46.56185,
+     "lon": 11.77076,
+     "z": 1611
+    },
+    {
+     "n": "Tschucky",
+     "t": "platter",
+     "lat": 46.55069,
+     "lon": 11.71586,
+     "z": 1627
+    },
+    {
+     "n": "Monte Seura",
+     "t": "chair_lift",
+     "lat": 46.55061,
+     "lon": 11.71576,
+     "z": 1627
+    },
+    {
+     "n": "Parallel",
+     "t": "platter",
+     "lat": 46.55066,
+     "lon": 11.71399,
+     "z": 1633
+    },
+    {
+     "n": "Puntea",
+     "t": "platter",
+     "lat": 46.55123,
+     "lon": 11.71328,
+     "z": 1634
+    },
+    {
+     "n": "Cendevaves",
+     "t": "platter",
+     "lat": 46.55173,
+     "lon": 11.71283,
+     "z": 1634
+    },
+    {
+     "n": "Risaccia I",
+     "t": "platter",
+     "lat": 46.5571,
+     "lon": 11.76815,
+     "z": 1637
+    },
+    {
+     "n": "Risaccia II",
+     "t": "platter",
+     "lat": 46.55716,
+     "lon": 11.76815,
+     "z": 1637
+    },
+    {
+     "n": "Dantercëpies I",
+     "t": "gondola",
+     "lat": 46.55565,
+     "lon": 11.76798,
+     "z": 1649
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.58746,
+     "lon": 11.67562,
+     "z": 1686
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.58746,
+     "lon": 11.67562,
+     "z": 1686
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.58761,
+     "lon": 11.67564,
+     "z": 1691
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.5876,
+     "lon": 11.67569,
+     "z": 1691
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.5877,
+     "lon": 11.67574,
+     "z": 1696
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.58771,
+     "lon": 11.67567,
+     "z": 1696
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.58829,
+     "lon": 11.67592,
+     "z": 1717
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.58961,
+     "lon": 11.6764,
+     "z": 1748
+    },
+    {
+     "n": "Senoner",
+     "t": "platter",
+     "lat": 46.53445,
+     "lon": 11.77168,
+     "z": 1780
+    },
+    {
+     "n": "Piz Sella",
+     "t": "cable_car",
+     "lat": 46.5337,
+     "lon": 11.77198,
+     "z": 1783
+    },
+    {
+     "n": "Piz Seteur 1",
+     "t": "gondola",
+     "lat": 46.53246,
+     "lon": 11.77115,
+     "z": 1789
+    },
+    {
+     "n": "Pudra",
+     "t": "platter",
+     "lat": 46.53168,
+     "lon": 11.77442,
+     "z": 1801
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.59201,
+     "lon": 11.67727,
+     "z": 1833
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.59355,
+     "lon": 11.67783,
+     "z": 1911
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.59363,
+     "lon": 11.67785,
+     "z": 1915
+    },
+    {
+     "n": "Cisles",
+     "t": "chair_lift",
+     "lat": 46.58239,
+     "lon": 11.75104,
+     "z": 1930
+    },
+    {
+     "n": "Tramans",
+     "t": "chair_lift",
+     "lat": 46.53517,
+     "lon": 11.73709,
+     "z": 1931
+    },
+    {
+     "n": "Sochers",
+     "t": "chair_lift",
+     "lat": 46.5428,
+     "lon": 11.73918,
+     "z": 1935
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.59427,
+     "lon": 11.67808,
+     "z": 1944
+    },
+    {
+     "n": "Sochers - Ciampinoi",
+     "t": "chair_lift",
+     "lat": 46.54331,
+     "lon": 11.74181,
+     "z": 1947
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.59436,
+     "lon": 11.67812,
+     "z": 1948
+    },
+    {
+     "n": "Sole",
+     "t": "chair_lift",
+     "lat": 46.52289,
+     "lon": 11.76884,
+     "z": 1973
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.5953,
+     "lon": 11.67846,
+     "z": 1989
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.59533,
+     "lon": 11.67847,
+     "z": 1990
+    },
+    {
+     "n": "Piz Seteur 2",
+     "t": "gondola",
+     "lat": 46.52756,
+     "lon": 11.76028,
+     "z": 1995
+    },
+    {
+     "n": "Comici I",
+     "t": "chair_lift",
+     "lat": 46.52657,
+     "lon": 11.75877,
+     "z": 2008
+    },
+    {
+     "n": "Sotsaslong",
+     "t": "chair_lift",
+     "lat": 46.52611,
+     "lon": 11.7588,
+     "z": 2013
+    },
+    {
+     "n": "Città dei Sassi",
+     "t": "chair_lift",
+     "lat": 46.52337,
+     "lon": 11.76468,
+     "z": 2024
+    },
+    {
+     "n": "Gran Paradiso",
+     "t": "chair_lift",
+     "lat": 46.52488,
+     "lon": 11.75897,
+     "z": 2025
+    },
+    {
+     "n": "Piza Pranseies",
+     "t": "chair_lift",
+     "lat": 46.53401,
+     "lon": 11.75486,
+     "z": 2032
+    },
+    {
+     "n": "Fermeda",
+     "t": "chair_lift",
+     "lat": 46.58664,
+     "lon": 11.74007,
+     "z": 2036
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.59757,
+     "lon": 11.67927,
+     "z": 2087
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.59763,
+     "lon": 11.67929,
+     "z": 2090
+    },
+    {
+     "n": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+     "t": "funicular",
+     "lat": 46.59765,
+     "lon": 11.6793,
+     "z": 2090
+    },
+    {
+     "n": "Cir",
+     "t": "chair_lift",
+     "lat": 46.5501,
+     "lon": 11.80638,
+     "z": 2120
+    },
+    {
+     "n": "Panorama",
+     "t": "platter",
+     "lat": 46.55157,
+     "lon": 11.79375,
+     "z": 2123
+    },
+    {
+     "n": "Comici II",
+     "t": "chair_lift",
+     "lat": 46.52933,
+     "lon": 11.74789,
+     "z": 2150
+    },
+    {
+     "n": "Dantercëpies II",
+     "t": "gondola",
+     "lat": 46.55043,
+     "lon": 11.79467,
+     "z": 2165
+    },
+    {
+     "n": "Catores",
+     "t": "chair_lift",
+     "lat": 46.59384,
+     "lon": 11.72777,
+     "z": 2294
+    }
+   ],
+   "glavno": true,
+   "dno": {
+    "lat": 46.57642,
+    "lon": 11.67507,
+    "z": 1258
+   },
+   "vrh": {
+    "lat": 46.60054,
+    "lon": 11.72724,
+    "z": 2507
+   }
+  },
+  {
+   "id": "ab7961704073ef3c88692eee6638c6622112defc",
+   "name": "Arabba",
+   "prikaz": "Arabba",
+   "country": "IT",
+   "lat": 46.49133,
+   "lon": 11.85907,
+   "bbox": [
+    46.4632,
+    11.8122,
+    46.5197,
+    11.8998
+   ],
+   "ulaz_lat": 46.4972,
+   "ulaz_lon": 11.8719,
+   "ulaz": {
+    "n": "Arabba - Monte Burz",
+    "t": "chair_lift",
+    "lat": 46.49715,
+    "lon": 11.87188,
+    "z": 1615
+   },
+   "km": 33.2,
+   "rb": 20.0,
+   "vmin": 1609,
+   "vmax": 2485,
+   "spust": 302,
+   "suma": 45,
+   "voznja_min": 1,
+   "voznja_km": 1,
+   "napomena": null,
+   "ocena_staticka": 54,
+   "ocena_putovanja": 44,
+   "opis": "Prosečno",
+   "bodovi": {
+    "vertikala": 25,
+    "dovoljno": 0,
+    "vrh": 75,
+    "spust": 25,
+    "suma": 100,
+    "voznja": 100,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 876,
+    "dovoljno": 0.2,
+    "vrh": 2485,
+    "spust": 302,
+    "suma": 45,
+    "voznja": 1
+   },
+   "popunjeno": 0.84,
+   "web": "http://www.arabba.it",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/18mv0byq918wo9rbw4362uvi2w89.pdf",
+     "tip": "pdf",
+     "skimap": "47748"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Funifor Arabba - Portavescovo",
+     "t": "cable_car",
+     "lat": 46.49542,
+     "lon": 11.87444,
+     "z": 1610
+    },
+    {
+     "n": "Portados",
+     "t": "gondola",
+     "lat": 46.49539,
+     "lon": 11.87349,
+     "z": 1614
+    },
+    {
+     "n": "Arabba - Monte Burz",
+     "t": "chair_lift",
+     "lat": 46.49715,
+     "lon": 11.87188,
+     "z": 1615
+    },
+    {
+     "n": "Arabba Fly",
+     "t": "chair_lift",
+     "lat": 46.49434,
+     "lon": 11.87198,
+     "z": 1636
+    },
+    {
+     "n": "Le Pale",
+     "t": "chair_lift",
+     "lat": 46.50487,
+     "lon": 11.86068,
+     "z": 1800
+    },
+    {
+     "n": "Fodom (Vauz - Pordoi)",
+     "t": "gondola",
+     "lat": 46.48815,
+     "lon": 11.84434,
+     "z": 1854
+    },
+    {
+     "n": "Alpenrose (Vauz - La Viza)",
+     "t": "chair_lift",
+     "lat": 46.4884,
+     "lon": 11.84404,
+     "z": 1858
+    },
+    {
+     "n": "Carpazza",
+     "t": "chair_lift",
+     "lat": 46.48705,
+     "lon": 11.85886,
+     "z": 1930
+    },
+    {
+     "n": "Lezuo",
+     "t": "gondola",
+     "lat": 46.48661,
+     "lon": 11.8251,
+     "z": 2075
+    },
+    {
+     "n": "Saletei (Maria)",
+     "t": "chair_lift",
+     "lat": 46.48673,
+     "lon": 11.82378,
+     "z": 2088
+    },
+    {
+     "n": "Mesola",
+     "t": "chair_lift",
+     "lat": 46.4709,
+     "lon": 11.89815,
+     "z": 2115
+    },
+    {
+     "n": "Antercrëp",
+     "t": "chair_lift",
+     "lat": 46.4701,
+     "lon": 11.89838,
+     "z": 2122
+    },
+    {
+     "n": "Sass de la Vegla",
+     "t": "chair_lift",
+     "lat": 46.48124,
+     "lon": 11.87936,
+     "z": 2152
+    }
+   ],
+   "glavno": true,
+   "dno": {
+    "lat": 46.49542,
+    "lon": 11.87444,
+    "z": 1610
+   },
+   "vrh": {
+    "lat": 46.47311,
+    "lon": 11.86711,
+    "z": 2485
+   }
+  },
+  {
+   "id": "04d84a3789b94eba19ce3c951fece8117d931c03",
+   "name": "Alta Badia",
+   "prikaz": "Alta Badia",
+   "country": "IT",
+   "lat": 46.5641,
+   "lon": 11.89074,
+   "bbox": [
+    46.5149,
+    11.8033,
+    46.615,
+    11.981
+   ],
+   "ulaz_lat": 46.5499,
+   "ulaz_lon": 11.8703,
+   "ulaz": {
+    "n": "Abrusé",
+    "t": "platter",
+    "lat": 46.54989,
+    "lon": 11.87032,
+    "z": 1531
+   },
+   "km": 110.2,
+   "rb": 37.9,
+   "vmin": 1341,
+   "vmax": 2526,
+   "spust": 231,
+   "suma": 56,
+   "voznja_min": 13,
+   "voznja_km": 10,
+   "napomena": null,
+   "ocena_staticka": 65,
+   "ocena_putovanja": 42,
+   "opis": "Prosečno",
+   "bodovi": {
+    "vertikala": 50,
+    "dovoljno": 0,
+    "vrh": 75,
+    "spust": 0,
+    "suma": 100,
+    "voznja": 75,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1185,
+    "dovoljno": 0.38,
+    "vrh": 2526,
+    "spust": 231,
+    "suma": 56,
+    "voznja": 13
+   },
+   "popunjeno": 0.84,
+   "web": "https://www.altabadia.org/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/18mv0byq918wo9rbw4362uvi2w89.pdf",
+     "tip": "pdf",
+     "skimap": "47748"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "La Crusc 1",
+     "t": "gondola",
+     "lat": 46.6092,
+     "lon": 11.89655,
+     "z": 1342
+    },
+    {
+     "n": "Baby La Crusc",
+     "t": "platter",
+     "lat": 46.60843,
+     "lon": 11.89675,
+     "z": 1345
+    },
+    {
+     "n": "Pradüc",
+     "t": "chair_lift",
+     "lat": 46.60762,
+     "lon": 11.8974,
+     "z": 1351
+    },
+    {
+     "n": "Sponata",
+     "t": "chair_lift",
+     "lat": 46.59907,
+     "lon": 11.90013,
+     "z": 1353
+    },
+    {
+     "n": "La Rüa",
+     "t": "chair_lift",
+     "lat": 46.58171,
+     "lon": 11.90542,
+     "z": 1398
+    },
+    {
+     "n": "Col d'Altin",
+     "t": "platter",
+     "lat": 46.58399,
+     "lon": 11.9067,
+     "z": 1404
+    },
+    {
+     "n": "Ferata Gran Risa",
+     "t": "funicular",
+     "lat": 46.58042,
+     "lon": 11.90103,
+     "z": 1407
+    },
+    {
+     "n": "Piz la Ila",
+     "t": "gondola",
+     "lat": 46.58095,
+     "lon": 11.90107,
+     "z": 1420
+    },
+    {
+     "n": "Colz",
+     "t": "chair_lift",
+     "lat": 46.58172,
+     "lon": 11.90233,
+     "z": 1428
+    },
+    {
+     "n": "Doninz",
+     "t": "chair_lift",
+     "lat": 46.58402,
+     "lon": 11.90282,
+     "z": 1430
+    },
+    {
+     "n": "Gardenaccia",
+     "t": "chair_lift",
+     "lat": 46.58548,
+     "lon": 11.90236,
+     "z": 1432
+    },
+    {
+     "n": "Abrusé",
+     "t": "platter",
+     "lat": 46.54989,
+     "lon": 11.87032,
+     "z": 1531
+    },
+    {
+     "n": "Boè",
+     "t": "gondola",
+     "lat": 46.54874,
+     "lon": 11.87151,
+     "z": 1537
+    },
+    {
+     "n": "Borest",
+     "t": "gondola",
+     "lat": 46.54816,
+     "lon": 11.87108,
+     "z": 1541
+    },
+    {
+     "n": "Costes da l'Ega",
+     "t": "chair_lift",
+     "lat": 46.54724,
+     "lon": 11.87268,
+     "z": 1545
+    },
+    {
+     "n": "Piz Sorega",
+     "t": "gondola",
+     "lat": 46.56755,
+     "lon": 11.93775,
+     "z": 1546
+    },
+    {
+     "n": "Col Alto",
+     "t": "gondola",
+     "lat": 46.54757,
+     "lon": 11.87643,
+     "z": 1562
+    },
+    {
+     "n": "Sodlisia",
+     "t": "chair_lift",
+     "lat": 46.54998,
+     "lon": 11.85566,
+     "z": 1571
+    },
+    {
+     "n": "Colfosco",
+     "t": "gondola",
+     "lat": 46.55021,
+     "lon": 11.85325,
+     "z": 1600
+    },
+    {
+     "n": "Pezzei",
+     "t": "platter",
+     "lat": 46.55048,
+     "lon": 11.85171,
+     "z": 1611
+    },
+    {
+     "n": "Capanna Nera",
+     "t": "platter",
+     "lat": 46.54419,
+     "lon": 11.87911,
+     "z": 1615
+    },
+    {
+     "n": "Armentarola",
+     "t": "platter",
+     "lat": 46.55906,
+     "lon": 11.95306,
+     "z": 1617
+    },
+    {
+     "n": "Plans",
+     "t": "gondola",
+     "lat": 46.54799,
+     "lon": 11.84311,
+     "z": 1663
+    },
+    {
+     "n": "Arlara",
+     "t": "chair_lift",
+     "lat": 46.54435,
+     "lon": 11.88406,
+     "z": 1673
+    },
+    {
+     "n": "Crep de Mont",
+     "t": "drag_lift",
+     "lat": 46.53604,
+     "lon": 11.88715,
+     "z": 1709
+    },
+    {
+     "n": "Pralongià",
+     "t": "chair_lift",
+     "lat": 46.53595,
+     "lon": 11.8897,
+     "z": 1714
+    },
+    {
+     "n": "Col Pradat",
+     "t": "gondola",
+     "lat": 46.55785,
+     "lon": 11.85475,
+     "z": 1720
+    },
+    {
+     "n": "Pralongià I",
+     "t": "platter",
+     "lat": 46.53985,
+     "lon": 11.88957,
+     "z": 1730
+    },
+    {
+     "n": "Masarei",
+     "t": "chair_lift",
+     "lat": 46.51705,
+     "lon": 11.90751,
+     "z": 1758
+    },
+    {
+     "n": "Vizza",
+     "t": "chair_lift",
+     "lat": 46.51637,
+     "lon": 11.90633,
+     "z": 1760
+    },
+    {
+     "n": "Bamby",
+     "t": "chair_lift",
+     "lat": 46.56144,
+     "lon": 11.91456,
+     "z": 1782
+    },
+    {
+     "n": "La Fraina",
+     "t": "chair_lift",
+     "lat": 46.56052,
+     "lon": 11.91432,
+     "z": 1791
+    },
+    {
+     "n": "Forcelles",
+     "t": "chair_lift",
+     "lat": 46.56239,
+     "lon": 11.8526,
+     "z": 1817
+    },
+    {
+     "n": "Stella Alpina",
+     "t": "chair_lift",
+     "lat": 46.56257,
+     "lon": 11.85244,
+     "z": 1817
+    },
+    {
+     "n": "Frara",
+     "t": "gondola",
+     "lat": 46.54819,
+     "lon": 11.8275,
+     "z": 1835
+    },
+    {
+     "n": "La Crusc 2",
+     "t": "gondola",
+     "lat": 46.61286,
+     "lon": 11.92426,
+     "z": 1838
+    },
+    {
+     "n": "Cherz I",
+     "t": "chair_lift",
+     "lat": 46.5202,
+     "lon": 11.87336,
+     "z": 1840
+    },
+    {
+     "n": "Costoratta",
+     "t": "chair_lift",
+     "lat": 46.52018,
+     "lon": 11.87267,
+     "z": 1841
+    },
+    {
+     "n": "Cherz II",
+     "t": "chair_lift",
+     "lat": 46.51996,
+     "lon": 11.87441,
+     "z": 1849
+    },
+    {
+     "n": "Pralongià II",
+     "t": "chair_lift",
+     "lat": 46.53914,
+     "lon": 11.90217,
+     "z": 1897
+    },
+    {
+     "n": "Braia Fraida",
+     "t": "chair_lift",
+     "lat": 46.5536,
+     "lon": 11.89082,
+     "z": 1899
+    },
+    {
+     "n": "La Brancia",
+     "t": "chair_lift",
+     "lat": 46.55503,
+     "lon": 11.91441,
+     "z": 1901
+    },
+    {
+     "n": "Biok",
+     "t": "chair_lift",
+     "lat": 46.55466,
+     "lon": 11.91491,
+     "z": 1902
+    },
+    {
+     "n": "Ciampai",
+     "t": "chair_lift",
+     "lat": 46.55555,
+     "lon": 11.91416,
+     "z": 1904
+    },
+    {
+     "n": "Prè dai Corf",
+     "t": "chair_lift",
+     "lat": 46.55618,
+     "lon": 11.89904,
+     "z": 1922
+    },
+    {
+     "n": "Roby",
+     "t": "chair_lift",
+     "lat": 46.55601,
+     "lon": 11.89986,
+     "z": 1926
+    },
+    {
+     "n": "Incisa",
+     "t": "platter",
+     "lat": 46.52853,
+     "lon": 11.90191,
+     "z": 1927
+    },
+    {
+     "n": "La Para",
+     "t": "platter",
+     "lat": 46.55316,
+     "lon": 11.91172,
+     "z": 1945
+    },
+    {
+     "n": "Prè Ciablun",
+     "t": "chair_lift",
+     "lat": 46.54964,
+     "lon": 11.89916,
+     "z": 2004
+    },
+    {
+     "n": "Val Setus",
+     "t": "chair_lift",
+     "lat": 46.55236,
+     "lon": 11.80909,
+     "z": 2149
+    },
+    {
+     "n": "Vallon",
+     "t": "chair_lift",
+     "lat": 46.52561,
+     "lon": 11.86222,
+     "z": 2196
+    }
+   ],
+   "glavno": true,
+   "dno": {
+    "lat": 46.6092,
+    "lon": 11.89655,
+    "z": 1342
+   },
+   "vrh": {
+    "lat": 46.5223,
+    "lon": 11.84966,
+    "z": 2526
+   }
+  },
+  {
+   "id": "4962137f680dfe1ca23f2daecde5b1de8883f32e",
+   "name": "Carezza",
+   "prikaz": "Carezza",
+   "country": "IT",
+   "lat": 46.42587,
+   "lon": 11.58581,
+   "bbox": [
+    46.3948,
+    11.5448,
+    46.4463,
+    11.6159
+   ],
+   "ulaz_lat": 46.4037,
+   "ulaz_lon": 11.6088,
+   "ulaz": {
+    "n": "Pra di Tori",
+    "t": "chair_lift",
+    "lat": 46.40365,
+    "lon": 11.60882,
+    "z": 1755
+   },
+   "km": 27.0,
+   "rb": 10.4,
+   "vmin": 1183,
+   "vmax": 2322,
+   "spust": 363,
+   "suma": 72,
+   "voznja_min": 52,
+   "voznja_km": 43,
+   "napomena": null,
+   "ocena_staticka": 46,
+   "ocena_putovanja": 36,
+   "opis": "Slabo",
+   "bodovi": {
+    "vertikala": 50,
+    "dovoljno": 0,
+    "vrh": 50,
+    "spust": 50,
+    "suma": 100,
+    "voznja": 25,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1139,
+    "dovoljno": 0.1,
+    "vrh": 2322,
+    "spust": 363,
+    "suma": 72,
+    "voznja": 52
+   },
+   "popunjeno": 0.84,
+   "web": "https://carezza.it/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/ev6c47u81sk8hyrp63uubfzm593u.pdf",
+     "tip": "pdf",
+     "skimap": "47443"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Tiers am Rosengarten - Frommeralm",
+     "t": "cable_car",
+     "lat": 46.47078,
+     "lon": 11.56039,
+     "z": 1129
+    },
+    {
+     "n": "Welschnofen Laurin 1 - Nova Levante Laurino 1, Welschnofen Laurin 1, Nova Levante Laurino 1",
+     "t": "gondola",
+     "lat": 46.43229,
+     "lon": 11.54584,
+     "z": 1183
+    },
+    {
+     "n": "Tschein",
+     "t": "chair_lift",
+     "lat": 46.42198,
+     "lon": 11.58684,
+     "z": 1576
+    },
+    {
+     "n": "Franzin",
+     "t": "gondola",
+     "lat": 46.42253,
+     "lon": 11.58756,
+     "z": 1581
+    },
+    {
+     "n": "Paolina",
+     "t": "chair_lift",
+     "lat": 46.40795,
+     "lon": 11.59189,
+     "z": 1633
+    },
+    {
+     "n": "Golf II",
+     "t": "platter",
+     "lat": 46.40844,
+     "lon": 11.59143,
+     "z": 1633
+    },
+    {
+     "n": "Golf I",
+     "t": "platter",
+     "lat": 46.40844,
+     "lon": 11.59143,
+     "z": 1633
+    },
+    {
+     "n": "Hubertus",
+     "t": "gondola",
+     "lat": 46.40756,
+     "lon": 11.59245,
+     "z": 1637
+    },
+    {
+     "n": "König Laurin I - Re Laurino I, König Laurin I, Re Laurino I",
+     "t": "gondola",
+     "lat": 46.44403,
+     "lon": 11.58936,
+     "z": 1750
+    },
+    {
+     "n": "Pra di Tori",
+     "t": "chair_lift",
+     "lat": 46.40365,
+     "lon": 11.60882,
+     "z": 1755
+    },
+    {
+     "n": "Le Pope",
+     "t": "platter",
+     "lat": 46.40329,
+     "lon": 11.60895,
+     "z": 1755
+    },
+    {
+     "n": "König Laurin II - Re Laurino II, König Laurin II, Re Laurino II",
+     "t": "gondola",
+     "lat": 46.44133,
+     "lon": 11.60008,
+     "z": 1999
+    }
+   ],
+   "glavno": true,
+   "dno": {
+    "lat": 46.47078,
+    "lon": 11.56039,
+    "z": 1129
+   },
+   "vrh": {
+    "lat": 46.44233,
+    "lon": 11.61202,
+    "z": 2322
+   }
+  },
+  {
+   "id": "748fee00e468b5d11016d8f9dab6e2e214ea78f5",
+   "name": "Latemar Dolomites",
+   "prikaz": "Latemar Dolomites (Val di Fiemme)",
+   "country": "IT",
+   "lat": 46.35309,
+   "lon": 11.5481,
+   "bbox": [
+    46.324,
+    11.5201,
+    46.387,
+    11.6026
+   ],
+   "ulaz_lat": 46.3277,
+   "ulaz_lon": 11.602,
+   "ulaz": {
+    "n": "Stalimen - Gardonè",
+    "t": "gondola",
+    "lat": 46.32772,
+    "lon": 11.60205,
+    "z": 1051
+   },
+   "km": 42.2,
+   "rb": 31.5,
+   "vmin": 1539,
+   "vmax": 2422,
+   "spust": 291,
+   "suma": 52,
+   "voznja_min": 54,
+   "voznja_km": 47,
+   "napomena": null,
+   "ocena_staticka": 62,
+   "ocena_putovanja": 30,
+   "opis": "Slabo",
+   "bodovi": {
+    "vertikala": 25,
+    "dovoljno": 0,
+    "vrh": 75,
+    "spust": 25,
+    "suma": 100,
+    "voznja": 25,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 883,
+    "dovoljno": 0.32,
+    "vrh": 2422,
+    "spust": 291,
+    "suma": 52,
+    "voznja": 54
+   },
+   "popunjeno": 0.84,
+   "web": "https://www.latemar.it/",
+   "mape": [
+    {
+     "url": "https://files.skimap.org/s0zwcwm99yyn91cbh56fwx1d8wdc.pdf",
+     "tip": "pdf",
+     "skimap": "44153"
+    }
+   ],
+   "skimap_iz": null,
+   "zicare": [
+    {
+     "n": "Stalimen - Gardonè",
+     "t": "gondola",
+     "lat": 46.32772,
+     "lon": 11.60205,
+     "z": 1051
+    },
+    {
+     "n": "Ochsenweide",
+     "t": "gondola",
+     "lat": 46.38291,
+     "lon": 11.52494,
+     "z": 1539
+    },
+    {
+     "n": "Obereggen - Oberholz",
+     "t": "chair_lift",
+     "lat": 46.38347,
+     "lon": 11.52699,
+     "z": 1546
+    },
+    {
+     "n": "Eben",
+     "t": "platter",
+     "lat": 46.38379,
+     "lon": 11.52721,
+     "z": 1553
+    },
+    {
+     "n": "Gardonè - Passo Feudo",
+     "t": "chair_lift",
+     "lat": 46.33943,
+     "lon": 11.57735,
+     "z": 1636
+    },
+    {
+     "n": "Campo Scuola Gardonè",
+     "t": "chair_lift",
+     "lat": 46.34093,
+     "lon": 11.57879,
+     "z": 1650
+    },
+    {
+     "n": "Absam - Maierl",
+     "t": "chair_lift",
+     "lat": 46.36672,
+     "lon": 11.531,
+     "z": 1729
+    },
+    {
+     "n": "Telemix Laner",
+     "t": "mixed_lift",
+     "lat": 46.36759,
+     "lon": 11.53106,
+     "z": 1732
+    },
+    {
+     "n": "Latemar",
+     "t": "gondola",
+     "lat": 46.34238,
+     "lon": 11.54086,
+     "z": 1762
+    },
+    {
+     "n": "Monte Agnello",
+     "t": "chair_lift",
+     "lat": 46.34191,
+     "lon": 11.54106,
+     "z": 1762
+    },
+    {
+     "n": "Reiterjoch",
+     "t": "chair_lift",
+     "lat": 46.35848,
+     "lon": 11.53324,
+     "z": 1855
+    },
+    {
+     "n": "Tresca",
+     "t": "chair_lift",
+     "lat": 46.34192,
+     "lon": 11.54868,
+     "z": 1860
+    },
+    {
+     "n": "La Residenza - Passo Feudo",
+     "t": "chair_lift",
+     "lat": 46.34288,
+     "lon": 11.55027,
+     "z": 1875
+    },
+    {
+     "n": "Pala di Santa",
+     "t": "chair_lift",
+     "lat": 46.34978,
+     "lon": 11.54186,
+     "z": 1935
+    },
+    {
+     "n": "Obereggen",
+     "t": "chair_lift",
+     "lat": 46.34994,
+     "lon": 11.54188,
+     "z": 1938
+    },
+    {
+     "n": "Campanil",
+     "t": "chair_lift",
+     "lat": 46.34943,
+     "lon": 11.5433,
+     "z": 1943
+    },
+    {
+     "n": "Campo Scuola Latemar",
+     "t": "chair_lift",
+     "lat": 46.34688,
+     "lon": 11.54509,
+     "z": 1963
+    },
+    {
+     "n": "Plateau",
+     "t": "platter",
+     "lat": 46.34787,
+     "lon": 11.53168,
+     "z": 2232
+    }
+   ],
+   "glavno": true,
+   "dno": {
+    "lat": 46.32772,
+    "lon": 11.60205,
+    "z": 1051
+   },
+   "vrh": {
+    "lat": 46.34567,
+    "lon": 11.52048,
+    "z": 2422
+   }
+  }
+ ],
+ "odbacena": [
+  {
+   "id": "e7e3d13c43352fdc607042da471a26e824b7a195",
+   "name": "Dolomiti Superski",
+   "country": "IT",
+   "km": 947.9,
+   "voznja_min": 26,
+   "razlog": "krovno skijalište, prikazani su njegovi delovi"
+  },
+  {
+   "id": "180faeea32aba7b22fbe1438b0a3a82f6a2a4ad8",
+   "name": "Skicircus Saalbach-Hinterglemm Leogang Fieberbrunn",
+   "country": "AT",
+   "km": 227.4,
+   "voznja_min": 201,
+   "razlog": "vožnja 201 min, više od 90"
+  },
+  {
+   "id": "37ee9c6ba5b44864ba844f804938a8b815f8b717",
+   "name": "SkiWelt Wilder Kaiser - Brixental",
+   "country": "AT",
+   "km": 226.9,
+   "voznja_min": 178,
+   "razlog": "vožnja 178 min, više od 90"
+  },
+  {
+   "id": "1eeb56a80185ff1dff644357f9f747842d0f620c",
+   "name": "KitzSki",
+   "country": "AT",
+   "km": 205.4,
+   "voznja_min": 173,
+   "razlog": "vožnja 173 min, više od 90"
+  },
+  {
+   "id": "7c2f2690d339d9df6f820e7c6e596a9b0ba3dce5",
+   "name": "Silvretta Arena Ischgl/Samnaun",
+   "country": "AT",
+   "km": 154.1,
+   "voznja_min": 204,
+   "razlog": "vožnja 204 min, više od 90"
+  },
+  {
+   "id": "e587928ea763f20b3232a5069c5d2438d09b6908",
+   "name": "Serfaus Fiss Ladis",
+   "country": "AT",
+   "km": 149.3,
+   "voznja_min": 188,
+   "razlog": "vožnja 188 min, više od 90"
+  },
+  {
+   "id": "bbbfaa27816f58cfdfecc5b692b0ee59dde891f5",
+   "name": "Zillertal Arena",
+   "country": "AT",
+   "km": 125.4,
+   "voznja_min": 174,
+   "razlog": "vožnja 174 min, više od 90"
+  },
+  {
+   "id": "0e7ba1fd10a2afbc6e188d1f9936f843cc665583",
+   "name": "Mayrhofen Hippach",
+   "country": "AT",
+   "km": 119.3,
+   "voznja_min": 181,
+   "razlog": "vožnja 181 min, više od 90"
+  },
+  {
+   "id": "78e5f98d8527df7216b08962f372659abcd4f711",
+   "name": "Sölden",
+   "country": "AT",
+   "km": 105.1,
+   "voznja_min": 168,
+   "razlog": "vožnja 168 min, više od 90"
+  },
+  {
+   "id": "60bf2e0677cb20240633a22d4f82730130629872",
+   "name": "Stubai",
+   "country": "AT",
+   "km": 94.1,
+   "voznja_min": 123,
+   "razlog": "vožnja 123 min, više od 90"
+  },
+  {
+   "id": "3768b8c925737d2bdad4ea978f036485c508a6b3",
+   "name": "Drei Zinnen - Tre Cime, Drei Zinnen, Tre Cime",
+   "country": "IT",
+   "km": 88.0,
+   "voznja_min": 68,
+   "razlog": "nije među 8 najbolje ocenjenih"
+  },
+  {
+   "id": "0295b1657f53d93d0eb1fd692993c0d2909d6d73",
+   "name": "Kronplatz - Plan de Corones, Kronplatz, Plan de Corones",
+   "country": "IT",
+   "km": 82.3,
+   "voznja_min": 32,
+   "razlog": "nije među 8 najbolje ocenjenih"
+  },
+  {
+   "id": "31ba9e7c28dd9574c86fa6e4c0ead48553e45ba7",
+   "name": "Hochkönig",
+   "country": "AT",
+   "km": 82.3,
+   "voznja_min": 211,
+   "razlog": "vožnja 211 min, više od 90"
+  },
+  {
+   "id": "99cef648d8c6f7231b60448092fb29de26069d0f",
+   "name": "Hochzillertal-Hochfügen",
+   "country": "AT",
+   "km": 81.2,
+   "voznja_min": 169,
+   "razlog": "vožnja 169 min, više od 90"
+  },
+  {
+   "id": "5dc251b4f21c4dba246f745b3d00859d183d5d06",
+   "name": "Nassfeld, Mokrine",
+   "country": "IT",
+   "km": 75.8,
+   "voznja_min": 162,
+   "razlog": "vožnja 162 min, više od 90"
+  },
+  {
+   "id": "8ebbe708c3f7b24aac9cd9d3293dc3b53d405f92",
+   "name": "Ski Gastein - Schlossalm/Angertal/Stubnerkogel",
+   "country": "AT",
+   "km": 72.1,
+   "voznja_min": 225,
+   "razlog": "vožnja 225 min, više od 90"
+  },
+  {
+   "id": "4ae8be1df66f9e30fd3ba0b03cd191cda44665bc",
+   "name": "Ski Juwel Alpbachtal-Wildschönau",
+   "country": "AT",
+   "km": 69.4,
+   "voznja_min": 168,
+   "razlog": "vožnja 168 min, više od 90"
+  },
+  {
+   "id": "df2bd5abc7c60af896261373af4d7b9d6085e5bf",
+   "name": "Wildkogel",
+   "country": "AT",
+   "km": 68.6,
+   "voznja_min": 175,
+   "razlog": "vožnja 175 min, više od 90"
+  },
+  {
+   "id": "f94a892361e284e65c670fa761f010ba207ff189",
+   "name": "Obergurgl-Hochgurgl",
+   "country": "AT",
+   "km": 66.3,
+   "voznja_min": 156,
+   "razlog": "vožnja 156 min, više od 90"
+  },
+  {
+   "id": "dcb15d6d8592e307e3cf6da3bc1dd4e759d75d90",
+   "name": "Seiser Alm - Mont de Sëuc - Alpe di Siusi, Seiser Alm, Alpe di Siusi, Mont de Sëuc",
+   "country": "IT",
+   "km": 63.0,
+   "voznja_min": 50,
+   "razlog": "nije među 8 najbolje ocenjenih"
+  },
+  {
+   "id": "6ecf3eac97891cee8e38aa2e836e878db6ebe5a3",
+   "name": "Schmittenhöhe Zell am See",
+   "country": "AT",
+   "km": 62.4,
+   "voznja_min": 188,
+   "razlog": "vožnja 188 min, više od 90"
+  },
+  {
+   "id": "fd830ae87b04dcc7ab252d9b7f21cb21029dd61f",
+   "name": "Campiglio Dolomiti di Brenta",
+   "country": "IT",
+   "km": 57.7,
+   "voznja_min": 179,
+   "razlog": "vožnja 179 min, više od 90"
+  },
+  {
+   "id": "ac19567d24dc4579c52d9eeef24309e3665dfa89",
+   "name": "Hochoetz-Kühtai",
+   "country": "AT",
+   "km": 57.1,
+   "voznja_min": 160,
+   "razlog": "vožnja 160 min, više od 90"
+  },
+  {
+   "id": "bffad13dcc96a8c292c819dc670726b0be3a7f5d",
+   "name": "Ponte di Legno - Passo Tonale",
+   "country": "IT",
+   "km": 56.4,
+   "voznja_min": 184,
+   "razlog": "vožnja 184 min, više od 90"
+  },
+  {
+   "id": "99f28adeace732787655c845a53fcce7ab4b8129",
+   "name": "Stubaier Gletscher",
+   "country": "AT",
+   "km": 55.0,
+   "voznja_min": 153,
+   "razlog": "vožnja 153 min, više od 90"
+  },
+  {
+   "id": "fd2502303c53c45c2a6c5dd332f5105bb3c95179",
+   "name": "Hintertuxer Gletscher",
+   "country": "AT",
+   "km": 54.0,
+   "voznja_min": 204,
+   "razlog": "vožnja 204 min, više od 90"
+  },
+  {
+   "id": "fc89413ef26e4479473070112eb1e72e15b3d23f",
+   "name": "Großarltal-Dorfgastein",
+   "country": "AT",
+   "km": 53.2,
+   "voznja_min": 216,
+   "razlog": "vožnja 216 min, više od 90"
+  },
+  {
+   "id": "00e3880c19b3ca1bb412d2274d3c15bf4a2598f9",
+   "name": "Ski Civetta",
+   "country": "IT",
+   "km": 53.1,
+   "voznja_min": 26,
+   "razlog": "nije među 8 najbolje ocenjenih"
+  },
+  {
+   "id": "26affab63c6efa3eb88812bf68e50db4ff988dbe",
+   "name": "Ski Area San Pellegrino - Falcade",
+   "country": "IT",
+   "km": 52.6,
+   "voznja_min": 49,
+   "razlog": "nije među 8 najbolje ocenjenih"
+  },
+  {
+   "id": "3669872cd370e40a419797142ee6045858777407",
+   "name": "Kals-Matrei",
+   "country": "AT",
+   "km": 51.6,
+   "voznja_min": 134,
+   "razlog": "vožnja 134 min, više od 90"
+  },
+  {
+   "id": "712f8e147bed9e60894d62fb3dad2619ac81966a",
+   "name": "Folgaria, Area sciistica Folgaria",
+   "country": "IT",
+   "km": 50.4,
+   "voznja_min": 150,
+   "razlog": "vožnja 150 min, više od 90"
+  },
+  {
+   "id": "c443cc1044843c9e8087e6c40fe118eb8d8fa18b",
+   "name": "3 Zinnen Dolomites (Dobbiaco - San Candido - Braies - Sesto - Alta Pusteria)",
+   "country": "IT",
+   "km": 47.0,
+   "voznja_min": 76,
+   "razlog": "deo skijališta Drei Zinnen - Tre Cime, Drei Zinnen, Tre Cime"
+  },
+  {
+   "id": "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f",
+   "name": "Nauders Bergkastel",
+   "country": "AT",
+   "km": 43.6,
+   "voznja_min": 193,
+   "razlog": "vožnja 193 min, više od 90"
+  },
+  {
+   "id": "c9f7bd1feef91e49dbdae4831ed347243b5dfa33",
+   "name": "Scuol Motta Naluns",
+   "country": "CH",
+   "km": 43.4,
+   "voznja_min": 220,
+   "razlog": "vožnja 220 min, više od 90"
+  },
+  {
+   "id": "11b4273361f22eb084db41a3270d66fe1db2e7c1",
+   "name": "San Martino di Castrozza - Passo Rolle",
+   "country": "IT",
+   "km": 42.8,
+   "voznja_min": 73,
+   "razlog": "nije među 8 najbolje ocenjenih"
+  },
+  {
+   "id": "29b30f99e12f6399919a7bbd34ab3ad948bf6ede",
+   "name": "Folgarida-Marilleva",
+   "country": "IT",
+   "km": 42.0,
+   "voznja_min": 161,
+   "razlog": "vožnja 161 min, više od 90"
+  },
+  {
+   "id": "135482104ba771c344b711ce9c334f15b626c99b",
+   "name": "Cortina Tofane",
+   "country": "IT",
+   "km": 39.2,
+   "voznja_min": 28,
+   "razlog": "deo skijališta Cortina d'Ampezzo"
+  },
+  {
+   "id": "bc0361849d0e6e33ef5d9cd035522200a3125df1",
+   "name": "Kaprun - Kitzsteinhorn/Maiskogel",
+   "country": "AT",
+   "km": 37.8,
+   "voznja_min": 187,
+   "razlog": "vožnja 187 min, više od 90"
+  },
+  {
+   "id": "fa473fa12ab6059b9e93af8498afa0efdea2cff6",
+   "name": "Skigebiet Garmisch-Classic",
+   "country": "DE",
+   "km": 37.8,
+   "voznja_min": 179,
+   "razlog": "vožnja 179 min, više od 90"
+  },
+  {
+   "id": "f3b4e79c767462bfb7b253fd94d2840cc52d7e1a",
+   "name": "Hochzeiger",
+   "country": "AT",
+   "km": 36.7,
+   "voznja_min": 180,
+   "razlog": "vožnja 180 min, više od 90"
+  },
+  {
+   "id": "fb20868f99b43dbfe8cf7195c47619680ac21f37",
+   "name": "See",
+   "country": "AT",
+   "km": 36.5,
+   "voznja_min": 185,
+   "razlog": "vožnja 185 min, više od 90"
+  },
+  {
+   "id": "4d065e674fc26a1c1142f9449bee9528e741468b",
+   "name": "Axamer Lizum - Muttereralm",
+   "country": "AT",
+   "km": 35.6,
+   "voznja_min": 130,
+   "razlog": "vožnja 130 min, više od 90"
+  },
+  {
+   "id": "a12bb085d8e841022904dbed3e471f4088c8caff",
+   "name": "Kühtai",
+   "country": "AT",
+   "km": 34.7,
+   "voznja_min": 158,
+   "razlog": "vožnja 158 min, više od 90"
+  },
+  {
+   "id": "7bbe4370de755694437795af4d89234c73ed73d4",
+   "name": "St Johann in Tirol",
+   "country": "AT",
+   "km": 34.4,
+   "voznja_min": 202,
+   "razlog": "vožnja 202 min, više od 90"
+  },
+  {
+   "id": "64aee63c9ac051c8e37df33f4bc3e5549876880d",
+   "name": "Paganella, Area sciistica Andalo Fai della Paganella",
+   "country": "IT",
+   "km": 33.9,
+   "voznja_min": 127,
+   "razlog": "vožnja 127 min, više od 90"
+  },
+  {
+   "id": "ae637e469a9c9b8ecc7ed8724f9d5a29abcbf99c",
+   "name": "Belvedere - Col Rodella - Passo Pordoi",
+   "country": "IT",
+   "km": 32.8,
+   "voznja_min": 7,
+   "razlog": "deo skijališta Val di Fassa"
+  },
+  {
+   "id": "a69a57ca1f64eda684455dfe6c096108b9b5dee7",
+   "name": "Schnalstal",
+   "country": "IT",
+   "km": 32.6,
+   "voznja_min": 151,
+   "razlog": "vožnja 151 min, više od 90"
+  },
+  {
+   "id": "45625a91e8f6714ebecb456492ca9e39b1bc677b",
+   "name": "Sulden",
+   "country": "IT",
+   "km": 32.1,
+   "voznja_min": 178,
+   "razlog": "vožnja 178 min, više od 90"
+  },
+  {
+   "id": "6ff57b9fc9073c238cb59e44b5b24b6b0aba269d",
+   "name": "Gitschberg Jochtal, Rio Pusteria",
+   "country": "IT",
+   "km": 31.7,
+   "voznja_min": 66,
+   "razlog": "nije među 8 najbolje ocenjenih"
+  },
+  {
+   "id": "65838d5e688d997892ba7e54d6b445d97294458b",
+   "name": "Speikboden",
+   "country": "IT",
+   "km": 30.9,
+   "voznja_min": 73,
+   "razlog": "deo skijališta Klausberg Skiarena"
+  },
+  {
+   "id": "d45b83e0e69c153a4880dd640f9e6c00a53401a7",
+   "name": "Bormio Ski",
+   "country": "IT",
+   "km": 30.8,
+   "voznja_min": 216,
+   "razlog": "vožnja 216 min, više od 90"
+  },
+  {
+   "id": "f1ae030e9b17ac258bb0eb30a0f769106518dfcd",
+   "name": "Pitztaler Gletscher",
+   "country": "AT",
+   "km": 30.8,
+   "voznja_min": 180,
+   "razlog": "vožnja 180 min, više od 90"
+  },
+  {
+   "id": "1bba0722fca7212bd8f83bb2be93a17087299287",
+   "name": "Kaunertaler Gletscher",
+   "country": "IT",
+   "km": 30.7,
+   "voznja_min": 241,
+   "razlog": "vožnja 241 min, više od 90"
+  },
+  {
+   "id": "4984dcad2a0d405ed69fa07204fa4e4398f3bdaa",
+   "name": "Ski Area Alpe Lusia",
+   "country": "IT",
+   "km": 30.4,
+   "voznja_min": 48,
+   "razlog": "nije među 8 najbolje ocenjenih"
+  },
+  {
+   "id": "46148538bc746b16fb6cfe32916026c23e16d738",
+   "name": "San Martino di Castrozza",
+   "country": "IT",
+   "km": 30.3,
+   "voznja_min": 81,
+   "razlog": "deo skijališta San Martino di Castrozza - Passo Rolle"
+  },
+  {
+   "id": "90012468db553ab22f972280531633ec1ca8a948",
+   "name": "Lienzer Bergbahnen",
+   "country": "AT",
+   "km": 28.7,
+   "voznja_min": 113,
+   "razlog": "vožnja 113 min, više od 90"
+  },
+  {
+   "id": "2d05530b7aa5658d531c06a0d6db9fb749b208bd",
+   "name": "Lagazuoi - 5 Torri",
+   "country": "IT",
+   "km": 27.9,
+   "voznja_min": 20,
+   "razlog": "deo skijališta Cortina d'Ampezzo"
+  },
+  {
+   "id": "80d2dac29be01f073bfc3882ff3b2acc4b4602f6",
+   "name": "Sudelfeld - Bayrischzell",
+   "country": "DE",
+   "km": 27.0,
+   "voznja_min": 208,
+   "razlog": "vožnja 208 min, više od 90"
+  },
+  {
+   "id": "7671147d78933eab52cb426f7b13a3246ac334b2",
+   "name": "Zoncolan, Çoncolan",
+   "country": "IT",
+   "km": 26.6,
+   "voznja_min": 135,
+   "razlog": "vožnja 135 min, više od 90"
+  },
+  {
+   "id": "7ac48fc0dbac27e15b38832f1f0df58bfe60e84e",
+   "name": "Tarvisio, Tarvis",
+   "country": "IT",
+   "km": 26.6,
+   "voznja_min": 183,
+   "razlog": "vožnja 183 min, više od 90"
+  },
+  {
+   "id": "d54a7899a76181e766fba54c7b3ef6d4c1b783e3",
+   "name": "Klausberg - Monte Chiusetta, Klausberg, Monte Chiusetta",
+   "country": "IT",
+   "km": 26.5,
+   "voznja_min": 84,
+   "razlog": "deo skijališta Klausberg Skiarena"
+  },
+  {
+   "id": "8ba91e97233bc526702e679b13a0ce110bad3f6a",
+   "name": "Schöneben - Belpiano, Schöneben",
+   "country": "IT",
+   "km": 26.1,
+   "voznja_min": 180,
+   "razlog": "vožnja 180 min, više od 90"
+  },
+  {
+   "id": "3bfbf3fc95f82938cf30b2e4dcb3ffa5e5c0287c",
+   "name": "Buffaure - Ciampac",
+   "country": "IT",
+   "km": 25.9,
+   "voznja_min": 28,
+   "razlog": "deo skijališta Val di Fassa"
+  },
+  {
+   "id": "3eb5b182edb85657752ccb4f91dcfd07bff2b122",
+   "name": "Hochoetz",
+   "country": "AT",
+   "km": 25.5,
+   "voznja_min": 162,
+   "razlog": "vožnja 162 min, više od 90"
+  },
+  {
+   "id": "0e26601b28e950ea854b8e85adb5aa0a51ecc97f",
+   "name": "Großglockner Heiligenblut",
+   "country": "AT",
+   "km": 25.3,
+   "voznja_min": 150,
+   "razlog": "vožnja 150 min, više od 90"
+  },
+  {
+   "id": "82faebb76e68b9d8589b9cb4f305e739d959c261",
+   "name": "Santa Caterina",
+   "country": "IT",
+   "km": 25.2,
+   "voznja_min": 228,
+   "razlog": "vožnja 228 min, više od 90"
+  },
+  {
+   "id": "87ac1b90bf35c1cd881dce0db26cad761aa90d13",
+   "name": "Sillian - Hochpustertal",
+   "country": "AT",
+   "km": 25.0,
+   "voznja_min": 87,
+   "razlog": "nije među 8 najbolje ocenjenih"
+  }
+ ]
+}
