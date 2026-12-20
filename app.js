@@ -355,7 +355,8 @@ function wirePicker() {
 /* ---------- katalog: sva skijališta za istraživanje i sledeći put ---------- */
 const KCOL = [{k: 'name', t: 'Skijalište'}, {k: 'country', t: 'Zemlja'}, {k: 'ocena_d', t: 'Ocena društvo'}, {k: 'ocena_p', t: 'Ocena porodica'},
   {k: 'km', t: 'Staze km'}, {k: 'rb', t: 'Crvene i crne km'}, {k: 'vert', t: 'Vertikala m'}, {k: 'vmax', t: 'Vrh m'}, {k: 'lifts', t: 'Žičare'}, {k: 'dana', t: 'Moji dani'}];
-const KS = {sort: 'ocena_d', dir: -1, min: {}, zem: '', q: '', mine: false, n: 20, open: null, cat: null, my: new Map(), started: false};
+const KAT_KM = 30; // podrazumevani filter: bar 30 km staza
+const KS = {sort: 'ocena_d', dir: -1, min: {km: KAT_KM}, zem: '', q: '', mine: false, n: 20, open: null, cat: null, my: new Map(), started: false};
 /* Moji dani po skijalištu: imena iz istorije vezuju se za katalog (journal.js: resortMatch). */
 async function katMine() {
   if (!S.ist || !S.ist.days || typeof resortMatch !== 'function') return;
@@ -372,7 +373,7 @@ async function katMine() {
 }
 function katRows() {
   const n = norm(KS.q);
-  let r = KS.cat.filter((a) => a.km > 0);
+  let r = KS.cat.filter((a) => a.km > 0 && (a.name || a.locality));
   r.forEach((a) => { const m = KS.my.get(a.id); a.dana = m ? m.days : 0; });
   if (n) r = r.filter((a) => a.q.includes(n));
   if (KS.zem) r = r.filter((a) => a.country === KS.zem || String(a.zemlje || '').split('/').includes(KS.zem));
@@ -409,11 +410,16 @@ function renderKatalog() {
   rows.slice(0, KS.n).forEach((a) => {
     const on = KS.open === a.id, v = (x) => (x == null ? '–' : nf(Math.round(x)));
     body.push(h('tr', {class: 'kat-r' + (on ? ' open' : '') + (a.dana ? ' mine' : ''), onclick: () => { KS.open = on ? null : a.id; renderKatalog(); }},
-      h('th', {scope: 'row'}, a.name.split(',')[0], a.locality && !norm(a.name).includes(norm(a.locality)) ? h('small', null, a.locality) : null),
+      h('th', {scope: 'row'}, (a.name || a.locality).split(',')[0], a.name && a.locality && !norm(a.name).includes(norm(a.locality)) ? h('small', null, a.locality) : a.name ? null : h('small', null, 'bez naziva u OpenSkiMap-u')),
       h('td', {title: a.zemlje || ''}, a.country || '–'), h('td', null, v(a.ocena_d)), h('td', null, v(a.ocena_p)), h('td', null, v(a.km)), h('td', null, v(a.rb)),
       h('td', null, v(a.vert)), h('td', null, v(a.vmax)), h('td', null, v(a.lifts)), h('td', null, a.dana ? String(a.dana) : '')));
     if (on) body.push(h('tr', {class: 'kat-dr'}, h('td', {colspan: String(KCOL.length)}, katDetail(a))));
   });
+  if (!rows.length) {
+    const km = KS.min.km !== '' && KS.min.km != null;
+    body.push(h('tr', null, h('td', {colspan: String(KCOL.length), class: 'kat-empty'}, km ? 'Nema skijališta sa bar ' + KS.min.km + ' km staza za ove filtere. ' : 'Nema skijališta za ove filtere. ',
+      km ? h('button', {type: 'button', class: 'linkbtn', onclick: () => { KS.min.km = ''; KS.n = 20; renderKatalog(); }}, 'Prikaži i manja') : null)));
+  }
   t.replaceChildren(h('thead', null, head, filt), h('tbody', null, ...body));
   $('#kat-more').hidden = rows.length <= KS.n;
 }
@@ -425,7 +431,7 @@ async function startKatalog() {
   renderKatalog();
 }
 function openInKatalog(id, name) {
-  KS.q = name ? name.split(',')[0] : ''; KS.open = id; KS.zem = ''; KS.mine = false; KS.min = {};
+  KS.q = name ? name.split(',')[0] : ''; KS.open = id; KS.zem = ''; KS.mine = false; KS.min = {}; // traženo skijalište se vidi i ako ima manje od 30 km
   $('#kat-q').value = KS.q; $('#kat-mine').checked = false;
   startKatalog().then(renderKatalog);
   document.getElementById('katalog').scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -439,6 +445,8 @@ function wireKatalog() {
   const sec = document.getElementById('katalog');
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); startKatalog(); } }, {rootMargin: '300px'}); io.observe(sec); }
   else startKatalog();
+  document.querySelectorAll('a[href="#katalog"]').forEach((a) => a.addEventListener('click', startKatalog));
+  if (location.hash === '#katalog') startKatalog();
   renderKatalog();
 }
 
