@@ -1,9 +1,12 @@
 {
  "naziv": "Livigno 2027",
- "smestaj": {"naziv": "Livigno (centar)", "lat": 46.5385, "lon": 10.1356},
- "od": "2027-01-09",
- "do": "2027-01-16",
+ "smestaj": {"naziv": "smeštaj u Livignu", "lat": 46.54, "lon": 10.14},
+ "dolazak": "2027-01-09",
+ "odlazak": "2027-01-16",
+ "od": "2027-01-10",
+ "do": "2027-01-15",
  "profil": "porodica",
+ "skola": "deca u ski školi 6 dana od 10.1, 9:00–13:30",
  "voznja_max_min": 90,
  "min_km": 30,
  "krug_km": 130
