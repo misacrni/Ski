@@ -66,17 +66,25 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
         if not best:
             odbacena.append({**a, 'razlog': 'nema rute'}); continue
         p = pts[best[1]]
-        r = get(f'{OSRM}/route/v1/driving/{so},{sl};{p[1]},{p[0]}?overview=full&geometries=geojson')
-        prevoj = None
-        if r:
-            line = r['routes'][0]['geometry']['coordinates']
-            for n, (la, lo) in PREVOJI.items():
-                if any(haversine(la, lo, q[1], q[0]) < 1.0 for q in line):
-                    prevoj = n; break
+        r = get(f'{OSRM}/route/v1/driving/{so},{sl};{p[1]},{p[0]}?overview=full&geometries=geojson&alternatives=3')
         mins = round(best[0] / 60); kmv = round(dist[best[1]] / 1000) if dist[best[1]] else None
-        row = {**a, 'voznja_min': mins, 'voznja_km': kmv, 'ulaz_lat': p[0], 'ulaz_lon': p[1]}
+        prevoj = napomena = None
+        if r:
+            def preko(rt):
+                line = rt['geometry']['coordinates']
+                return next((n for n, (la, lo) in PREVOJI.items() if any(haversine(la, lo, q[1], q[0]) < 1.0 for q in line)), None)
+            rts = r['routes']; p0 = preko(rts[0])
+            if p0:
+                ok = [rt for rt in rts[1:] if not preko(rt)]
+                if ok:
+                    rt = min(ok, key=lambda x: x['duration'])
+                    mins = round(rt['duration'] / 60); kmv = round(rt['distance'] / 1000)
+                    napomena = f'zaobilazno, jer je {p0} zimi zatvoren'
+                else:
+                    prevoj = p0
+        row = {**a, 'voznja_min': mins, 'voznja_km': kmv, 'ulaz_lat': p[0], 'ulaz_lon': p[1], 'napomena': napomena}
         if prevoj:
-            odbacena.append({**row, 'razlog': f'ruta ide preko prevoja {prevoj}, zatvorenog zimi'}); continue
+            odbacena.append({**row, 'razlog': f'najbrža ruta ide preko prevoja {prevoj}, zatvorenog zimi, a zaobilaznu OSRM nije našao'}); continue
         if mins > maxmin:
             odbacena.append({**row, 'razlog': f'vožnja {mins} min, više od {maxmin}'}); continue
         vals = vrednosti(a, prof, dana); vals['voznja'] = mins
@@ -89,7 +97,7 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
     print('izabrano:', [(x['name'], x['voznja_min'], x['ocena_putovanja']) for x in izabrana])
     os.makedirs(tdir + '/data', exist_ok=True)
     keep = ['id', 'name', 'country', 'lat', 'lon', 'ulaz_lat', 'ulaz_lon', 'km', 'rb', 'vmin', 'vmax', 'spust', 'suma',
-            'voznja_min', 'voznja_km', 'ocena_staticka', 'ocena_putovanja', 'opis', 'bodovi', 'vals', 'popunjeno', 'web']
+            'voznja_min', 'voznja_km', 'napomena', 'ocena_staticka', 'ocena_putovanja', 'opis', 'bodovi', 'vals', 'popunjeno', 'web']
     json.dump({'putovanje': T.get('naziv'), 'profil': prof, 'dana': dana, 'kriterijumi': K['verzija'],
                'katalog': cat['date'], 'napravljeno': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                'izabrana': [{k: x.get(k) for k in keep} for x in izabrana],
@@ -100,15 +108,15 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
     kr_all = K['staticki'] + K['putovanje']
     ws.append([f"{T.get('naziv', '')}: {od} – {do} ({dana} dana), profil {prof}, smeštaj {s.get('naziv', '')}, vožnja do {maxmin} min, bar {minkm} km staza"])
     ws.append([])
-    hdr = ['Skijalište', 'Ocena za putovanje', 'Opis', 'Statička ocena', 'Popunjeno', 'Vožnja (min)', 'Vožnja (km)', 'Staze (km)',
+    hdr = ['Skijalište', 'Ocena za putovanje', 'Opis', 'Statička ocena', 'Popunjeno', 'Vožnja (min)', 'Vožnja (km)', 'Napomena o ruti', 'Staze (km)',
            'Crvene i crne (km)'] + [k['naziv'] for k in kr_all] + ['Bodovi: ' + k['naziv'] for k in kr_all]
     ws.append(hdr)
     for x in izabrana:
         ws.append([x['name'], x['ocena_putovanja'], x['opis'], x['ocena_staticka'], x['popunjeno'], x['voznja_min'], x['voznja_km'],
-                   x['km'], x['rb']] + [x['vals'].get(k['id']) for k in kr_all] + [x['bodovi'].get(k['id']) for k in kr_all])
+                   x.get('napomena') or '', x['km'], x['rb']] + [x['vals'].get(k['id']) for k in kr_all] + [x['bodovi'].get(k['id']) for k in kr_all])
     ws.append([])
     ws.append(['Nove staze računa aplikacija iz tvoje istorije, pa ovde nisu; ocena je prosek kriterijuma koji imaju podatak.'])
-    ws.append(['Vožnja je OSRM procena po OpenStreetMap putevima do najbliže ivice skijališta, bez zimskih uslova i gužve.'])
+    ws.append(['Vožnja je OSRM procena po OpenStreetMap putevima do najbliže donje stanice žičare, bez zimskih uslova i gužve.'])
     fill = PatternFill('solid', fgColor='F3F3F3')
     for i in range(1, len(hdr) + 1):
         ws.column_dimensions[get_column_letter(i)].width = 30 if i == 1 else 11

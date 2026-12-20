@@ -32,9 +32,10 @@ jobs:
             if curl -sSfL --retry 3 -o /tmp/ski_areas.geojson "$url"; then echo "preuzeto: $url"; break; fi
           done
           test -s /tmp/ski_areas.geojson
-          ls -la /tmp/ski_areas.geojson
+          curl -sSfL --retry 3 -o /tmp/lifts.geojson https://tiles.openskimap.org/geojson/lifts.geojson || echo "žičare nisu preuzete"
+          ls -la /tmp/*.geojson
       - name: Napravi katalog
-        run: python3 .github/scripts/skiareas.py /tmp/ski_areas.geojson
+        run: python3 .github/scripts/skiareas.py /tmp/ski_areas.geojson /tmp/lifts.geojson
       - name: Osveži skijališta za putovanja
         run: python3 .github/scripts/putovanje.py
       - name: Sačuvaj u repo

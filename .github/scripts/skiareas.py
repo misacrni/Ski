@@ -13,6 +13,27 @@ data = json.load(open(sys.argv[1]))
 feats = data.get('features', [])
 print('ukupno objekata:', len(feats))
 
+# Donje stanice žičara po skijalištu (pristupne tačke za vožnju), iz lifts.geojson ako postoji.
+bottoms = {}
+if len(sys.argv) > 2 and os.path.exists(sys.argv[2]):
+    lifts_all = json.load(open(sys.argv[2])).get('features', [])
+    print('žičara:', len(lifts_all))
+    if lifts_all: print('primer osobina žičare:', sorted((lifts_all[0].get('properties') or {}).keys()))
+    for lf in lifts_all:
+        lp = lf.get('properties') or {}
+        if lp.get('liftType') in ('magic_carpet', 'zip_line'): continue
+        geo = lf.get('geometry') or {}
+        c = geo.get('coordinates') or []
+        if geo.get('type') == 'MultiLineString': c = c[0] if c else []
+        if geo.get('type') not in ('LineString', 'MultiLineString') or len(c) < 2: continue
+        a0, a1 = c[0], c[-1]
+        if len(a0) > 2 and len(a1) > 2 and a1[2] < a0[2]: a0 = a1
+        z = a0[2] if len(a0) > 2 else None
+        for sa in lp.get('skiAreas') or []:
+            sid = sa.get('properties', {}).get('id') if isinstance(sa, dict) else sa
+            if sid: bottoms.setdefault(sid, []).append((z if z is not None else 9999, round(a0[1], 4), round(a0[0], 4)))
+    print('skijališta sa donjim stanicama:', len(bottoms))
+
 def coords_of(g):
     pts = []
     def walk(x):
@@ -92,8 +113,12 @@ for f in feats:
     r['opis'] = oznaka(r['ocena_d'])
     rows.append(r)
     if r['km'] >= 10:
-        step = max(1, len(pts) // 12)
-        access[r['id']] = [[lat, lon]] + [[round(q[1], 4), round(q[0], 4)] for q in pts[::step][:12]]
+        b = sorted(set(bottoms.get(r['id'], [])))
+        if b:
+            access[r['id']] = [[q[1], q[2]] for q in b[:12]]
+        else:
+            step = max(1, len(pts) // 12)
+            access[r['id']] = [[lat, lon]] + [[round(q[1], 4), round(q[0], 4)] for q in pts[::step][:12]]
 
 rows.sort(key=lambda r: (-(r['ocena_d'] if r['ocena_d'] is not None else -1), -r['km']))
 print('Evropa, spust:', len(rows), '| sa stazama:', sum(1 for r in rows if r['km'] > 0), '| ocenjeno:', sum(1 for r in rows if r['ocena_d'] is not None))
