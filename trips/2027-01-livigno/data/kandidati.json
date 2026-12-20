@@ -5,7 +5,7 @@
  "max": 5,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T11:21Z",
+ "napravljeno": "2026-12-20T11:22Z",
  "izabrana": [
   {
    "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
@@ -1178,7 +1178,7 @@
   {
    "id": "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f",
    "name": "Nauders Bergkastel",
-   "prikaz": "Nauders Bergkastel (Reschenpass)",
+   "prikaz": "Nauders Bergkastel",
    "country": "AT",
    "lat": 46.86714,
    "lon": 10.5318,
