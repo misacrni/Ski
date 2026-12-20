@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: osvezavanje
+  group: podaci
   cancel-in-progress: false
 
 jobs:
@@ -31,5 +31,5 @@ jobs:
           for f in trips/*/data/vreme.json; do [ -f "$f" ] && git add "$f"; done; true
           if git diff --cached --quiet; then echo "Nema promena."; exit 0; fi
           git commit -m "Prognoza: osveženo"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main
           git push
