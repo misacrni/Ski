@@ -4,7 +4,7 @@
  "dana": 8,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T02:46Z",
+ "napravljeno": "2026-12-20T02:55Z",
  "izabrana": [
   {
    "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
@@ -207,6 +207,86 @@
    "web": "https://www.nauders.com/"
   },
   {
+   "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
+   "name": "Corviglia",
+   "country": "CH",
+   "lat": 46.50757,
+   "lon": 9.81853,
+   "ulaz_lat": 46.5131,
+   "ulaz_lon": 9.8542,
+   "km": 65.9,
+   "rb": 41.5,
+   "vmin": 1733,
+   "vmax": 3021,
+   "spust": 166,
+   "suma": 21,
+   "voznja_min": 67,
+   "voznja_km": 59,
+   "napomena": "zaobilazno, jer je Forcola di Livigno zimi zatvoren",
+   "ocena_staticka": 77,
+   "ocena_putovanja": 46,
+   "opis": "Prosečno",
+   "bodovi": {
+    "vertikala": 75,
+    "dovoljno": 50,
+    "vrh": 100,
+    "spust": 0,
+    "suma": 50,
+    "voznja": 0,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1288,
+    "dovoljno": 0.82,
+    "vrh": 3021,
+    "spust": 166,
+    "suma": 21,
+    "voznja": 67
+   },
+   "popunjeno": 0.94,
+   "web": "https://www.mountains.ch/"
+  },
+  {
+   "id": "13756027a3c85c2f3e1b8742865baa4f2469a277",
+   "name": "Corvatsch-Furtschellas",
+   "country": "CH",
+   "lat": 46.43268,
+   "lon": 9.81459,
+   "ulaz_lat": 46.4569,
+   "ulaz_lon": 9.8121,
+   "km": 39.6,
+   "rb": 33.9,
+   "vmin": 1799,
+   "vmax": 3296,
+   "spust": 449,
+   "suma": 13,
+   "voznja_min": 75,
+   "voznja_km": 67,
+   "napomena": "zaobilazno, jer je Forcola di Livigno zimi zatvoren",
+   "ocena_staticka": 81,
+   "ocena_putovanja": 40,
+   "opis": "Prosečno",
+   "bodovi": {
+    "vertikala": 75,
+    "dovoljno": 0,
+    "vrh": 100,
+    "spust": 100,
+    "suma": 25,
+    "voznja": 0,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1497,
+    "dovoljno": 0.49,
+    "vrh": 3296,
+    "spust": 449,
+    "suma": 13,
+    "voznja": 75
+   },
+   "popunjeno": 0.94,
+   "web": "https://www.engadin.ch/de/langlauf"
+  },
+  {
    "id": "c880b001fe8a065af66fca1a93ea7ce3d62e546a",
    "name": "Jakobshorn",
    "country": "CH",
@@ -309,8 +389,8 @@
    "name": "Arosa Lenzerheide",
    "country": "CH",
    "km": 159.3,
-   "voznja_min": 107,
-   "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
+   "voznja_min": 115,
+   "razlog": "vožnja 115 min, više od 90"
   },
   {
    "id": "7c2f2690d339d9df6f820e7c6e596a9b0ba3dce5",
@@ -341,8 +421,8 @@
    "name": "Laax",
    "country": "CH",
    "km": 122.5,
-   "voznja_min": 143,
-   "razlog": "vožnja 143 min, više od 90"
+   "voznja_min": 135,
+   "razlog": "vožnja 135 min, više od 90"
   },
   {
    "id": "c5107fc2eb3f59b23211a3251a229b06d36f765c",
@@ -397,8 +477,8 @@
    "name": "Obersaxen",
    "country": "CH",
    "km": 91.5,
-   "voznja_min": 161,
-   "razlog": "vožnja 161 min, više od 90"
+   "voznja_min": 153,
+   "razlog": "vožnja 153 min, više od 90"
   },
   {
    "id": "da710e6cc602f54dfb5e724d4758c5fb5384c8d6",
@@ -433,14 +513,6 @@
    "razlog": "vožnja 177 min, više od 90"
   },
   {
-   "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
-   "name": "Corviglia",
-   "country": "CH",
-   "km": 65.9,
-   "voznja_min": 49,
-   "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
-  },
-  {
    "id": "dcb15d6d8592e307e3cf6da3bc1dd4e759d75d90",
    "name": "Seiser Alm - Mont de Sëuc - Alpe di Siusi, Seiser Alm, Alpe di Siusi, Mont de Sëuc",
    "country": "IT",
@@ -461,8 +533,8 @@
    "name": "Campiglio Dolomiti di Brenta",
    "country": "IT",
    "km": 57.7,
-   "voznja_min": 176,
-   "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
+   "voznja_min": 217,
+   "razlog": "vožnja 217 min, više od 90"
   },
   {
    "id": "ac19567d24dc4579c52d9eeef24309e3665dfa89",
@@ -533,16 +605,16 @@
    "name": "Skiarena Andermatt-Sedrun",
    "country": "CH",
    "km": 44.3,
-   "voznja_min": 194,
-   "razlog": "vožnja 194 min, više od 90"
+   "voznja_min": 186,
+   "razlog": "vožnja 186 min, više od 90"
   },
   {
    "id": "2cbe407409b5340a8a35266314043918b4f7526f",
    "name": "Savognin",
    "country": "CH",
    "km": 44.1,
-   "voznja_min": 102,
-   "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
+   "voznja_min": 120,
+   "razlog": "vožnja 120 min, više od 90"
   },
   {
    "id": "11b4273361f22eb084db41a3270d66fe1db2e7c1",
@@ -565,16 +637,8 @@
    "name": "Folgarida-Marilleva",
    "country": "IT",
    "km": 42.0,
-   "voznja_min": 150,
-   "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
-  },
-  {
-   "id": "13756027a3c85c2f3e1b8742865baa4f2469a277",
-   "name": "Corvatsch-Furtschellas",
-   "country": "CH",
-   "km": 39.6,
-   "voznja_min": 58,
-   "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
+   "voznja_min": 241,
+   "razlog": "vožnja 241 min, više od 90"
   },
   {
    "id": "fa473fa12ab6059b9e93af8498afa0efdea2cff6",
@@ -589,8 +653,8 @@
    "name": "Aprica",
    "country": "IT",
    "km": 37.8,
-   "voznja_min": 79,
-   "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
+   "voznja_min": 99,
+   "razlog": "vožnja 99 min, više od 90"
   },
   {
    "id": "3c30eddac708122c98a1ad904d7a67fc8499b342",
@@ -693,8 +757,8 @@
    "name": "Skiarea Valchiavenna Madesimo/Campodolcino",
    "country": "IT",
    "km": 32.3,
-   "voznja_min": 122,
-   "razlog": "najbrža ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi, a zaobilaznu OSRM nije našao"
+   "voznja_min": 139,
+   "razlog": "vožnja 139 min, više od 90"
   },
   {
    "id": "6ff57b9fc9073c238cb59e44b5b24b6b0aba269d",
@@ -717,8 +781,8 @@
    "name": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast",
    "country": "CH",
    "km": 30.9,
-   "voznja_min": 164,
-   "razlog": "vožnja 164 min, više od 90"
+   "voznja_min": 156,
+   "razlog": "vožnja 156 min, više od 90"
   },
   {
    "id": "f1ae030e9b17ac258bb0eb30a0f769106518dfcd",
@@ -781,8 +845,8 @@
    "name": "Bergbahnen Disentis",
    "country": "CH",
    "km": 30.2,
-   "voznja_min": 184,
-   "razlog": "vožnja 184 min, više od 90"
+   "voznja_min": 176,
+   "razlog": "vožnja 176 min, više od 90"
   }
  ]
 }
