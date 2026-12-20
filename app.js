@@ -160,12 +160,13 @@ function renderHeader() {
   let line = '';
   const pt = planOf(t), ps = planOf(addDays(t, 1));
   if (S.st && S.st.naslov && S.st.za >= addDays(t, -1) && t <= P.do) line = S.st.naslov;
-  else if (!S.k) line = 'Skijališta se računaju. Proveri ponovo za nekoliko minuta.';
+  else if (!S.k) line = 'Skijališta se računaju, stižu za par minuta.';
   else if (pt) line = 'Danas: ' + planAreas(pt).map((x) => (x.label && x.label !== 'Ceo dan' ? x.label.toLowerCase() + ' ' : '') + x.naziv).join(', ') + '.';
   else if (ps) line = 'Sutra: ' + planAreas(ps).map((x) => (x.label && x.label !== 'Ceo dan' ? x.label.toLowerCase() + ' ' : '') + x.naziv).join(', ') + '.';
   else if (t < P.od) { const n = Math.round((Date.parse(P.od) - Date.parse(t)) / 864e5); line = 'Do skijanja ' + pl(n, 'dan', 'dana', 'dana') + '.'; }
   else if (t > P.do) line = 'Put je završen.';
   if (isAdmin() && S.dk && !(S.trip.base && S.trip.base.lat != null) && t <= P.do) line = (line ? line + ' ' : '') + 'Upiši koordinate smeštaja (Putovanja, Izmeni).';
+  if (S.pending) line = 'Novi put se objavljuje i pojaviće se ovde za minut-dva; stranica se sama osvežava.';
   $('#headline').textContent = line;
   $('#stale').textContent = '';
   const ts = $('#trip-select');
@@ -229,7 +230,7 @@ function bigCard(a, d, label) {
 function renderPlanDay() {
   const el = $('#plan-day'), d = sel();
   if (!d) { el.replaceChildren(); return; }
-  if (!S.k) { el.replaceChildren(h('p', {class: 'card na'}, 'Skijališta se računaju (oko 10 minuta posle upisa puta).')); return; }
+  if (!S.k) { el.replaceChildren(h('p', {class: 'card na'}, 'Skijališta se računaju, stižu za par minuta. Stranica se sama osvežava.')); return; }
   const p = planOf(d), pa = planAreas(p), admin = isAdmin();
   const kids = [h('div', {class: 'pd-head'}, h('h2', null, dayLabel(d)),
     admin ? h('button', {type: 'button', class: 'btn small', onclick: () => openPlan(d)}, p ? 'Promeni plan' : 'Izaberi plan') : null)];
@@ -518,7 +519,7 @@ function wireTrip() {
   $('#trip-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = $('#trip-save'); btn.disabled = true; btn.textContent = 'Čuvam…';
-    try { const id = await saveTrip(); closeDlg('#trip-dialog'); toast('Put je sačuvan. Skijališta stižu za oko 10 minuta.'); setTimeout(() => { location.href = '?trip=' + encodeURIComponent(id); }, 1800); }
+    try { const id = await saveTrip(); closeDlg('#trip-dialog'); toast('Put je sačuvan. Skijališta stižu za par minuta.'); setTimeout(() => { location.href = '?trip=' + encodeURIComponent(id); }, 1800); }
     catch (x) { toast('Nije sačuvano: ' + (x.message || x)); }
     finally { btn.disabled = false; btn.textContent = 'Sačuvaj put'; }
   });
@@ -689,6 +690,7 @@ async function load() {
     S.trips = await getJSON('trips/index.json');
     const want = new URLSearchParams(location.search).get('trip'), t0 = today();
     const all = S.trips.slice();
+    S.pending = want && !all.some((x) => x.id === want) ? want : null; // tek sačuvan put, objava na sajtu kasni minut-dva
     const t = all.find((x) => x.id === want) || all.filter((x) => x.to >= t0).sort((a, b) => (a.from < b.from ? -1 : 1))[0] || all.sort((a, b) => (a.from < b.from ? 1 : -1))[0];
     if (!t) throw new Error('Nema upisanih putovanja.');
     S.base = 'trips/' + t.id + '/';
@@ -706,6 +708,9 @@ async function load() {
   wireJournal(); wireTrip(); wirePlan(); wireKatalog(); wireAdmin(); renderAll(); renderAdmin(); initMap(); tabs();
   if (typeof autoRepair === 'function') autoRepair().then(() => (typeof autoRenovo === 'function' ? autoRenovo() : null));
   $('#refresh').hidden = false;
+  // Novi put: čekaj da se pojavi na sajtu, pa da akcija izračuna skijališta.
+  if (S.pending) { const iv = setInterval(async () => { const l = await getJSON('trips/index.json').catch(() => null); if (l && l.some((x) => x.id === S.pending)) { clearInterval(iv); location.reload(); } }, 20000); }
+  else if (!S.k && today() <= S.P.do) { const iv = setInterval(async () => { await refresh(false); if (S.k) clearInterval(iv); }, 30000); }
   $('#refresh').addEventListener('click', () => refresh(true));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - (S.checked || 0) > 6e5) refresh(false); });
 }
