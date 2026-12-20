@@ -1,25 +1,139 @@
 {
  "verzija": "2026-12-20",
- "nivoi": [100, 75, 50, 25, 0],
- "oznake": [[85, "Odlično"], [70, "Vrlo dobro"], [55, "Dobro"], [40, "Prosečno"], [0, "Slabo"]],
+ "nivoi": [
+  100,
+  75,
+  50,
+  25,
+  0
+ ],
+ "oznake": [
+  [
+   85,
+   "Odlično"
+  ],
+  [
+   70,
+   "Vrlo dobro"
+  ],
+  [
+   55,
+   "Dobro"
+  ],
+  [
+   40,
+   "Prosečno"
+  ],
+  [
+   0,
+   "Slabo"
+  ]
+ ],
  "staticki": [
-  {"id": "vertikala", "naziv": "Vertikala (m)", "drustvo": 20, "porodica": 15, "pragovi": [1500, 1200, 900, 600], "vise_je_bolje": true,
-   "opis": "Najviša minus najniža tačka staza i žičara (OpenSkiMap)."},
-  {"id": "dovoljno", "naziv": "Dovoljno za dana", "drustvo": 20, "porodica": 15, "pragovi": [1.5, 1, 0.75, 0.5], "vise_je_bolje": true,
-   "km_po_danu": {"drustvo": 20, "porodica": 10},
-   "opis": "Društvo: crvene i crne km ÷ 20 ÷ broj dana. Porodica: sve označene staze ÷ 10 ÷ broj dana. Bez datuma računa se 1 dan. Delioci su 30 i 15 umanjeni za odnos OSM i zvaničnih km (oko 0,64)."},
-  {"id": "vrh", "naziv": "Visina vrha (m)", "drustvo": 10, "porodica": 15, "pragovi": [2800, 2400, 2000, 1700], "vise_je_bolje": true,
-   "opis": "Najviša tačka (OpenSkiMap)."},
-  {"id": "spust", "naziv": "Dužina spusta (m)", "drustvo": 10, "porodica": 5, "pragovi": [400, 325, 250, 175], "vise_je_bolje": true,
-   "opis": "Prosečan uspon sedežnica i kabina. Zamenjuje km po žičari, jer su OSM km manji od zvaničnih. U tvojoj istoriji prosečan spust je 270–300 m."},
-  {"id": "suma", "naziv": "Šuma (% vertikale ispod 2000 m)", "drustvo": 5, "porodica": 10, "pragovi": [40, 30, 20, 10], "vise_je_bolje": true,
-   "opis": "Deo vertikale ispod 2000 m, zamena za staze u šumi (vidljivost po lošem vremenu)."}
+  {
+   "id": "vertikala",
+   "naziv": "Vertikala (m)",
+   "drustvo": 20,
+   "porodica": 15,
+   "pragovi": [
+    1500,
+    1200,
+    900,
+    600
+   ],
+   "vise_je_bolje": true,
+   "opis": "Najviša minus najniža tačka staza i žičara (OpenSkiMap)."
+  },
+  {
+   "id": "dovoljno",
+   "naziv": "Dovoljno za dana",
+   "drustvo": 20,
+   "porodica": 15,
+   "pragovi": [
+    1.5,
+    1,
+    0.75,
+    0.5
+   ],
+   "vise_je_bolje": true,
+   "km_po_danu": {
+    "drustvo": 20,
+    "porodica": 10
+   },
+   "opis": "Društvo: crvene i crne km ÷ 20 ÷ broj dana. Porodica: sve označene staze ÷ 10 ÷ broj dana. Bez datuma računa se 1 dan. Delioci su 30 i 15 umanjeni za odnos OSM i zvaničnih km (oko 0,64)."
+  },
+  {
+   "id": "vrh",
+   "naziv": "Visina vrha (m)",
+   "drustvo": 10,
+   "porodica": 15,
+   "pragovi": [
+    2800,
+    2400,
+    2000,
+    1700
+   ],
+   "vise_je_bolje": true,
+   "opis": "Najviša tačka (OpenSkiMap)."
+  },
+  {
+   "id": "spust",
+   "naziv": "Dužina spusta (m)",
+   "drustvo": 10,
+   "porodica": 5,
+   "pragovi": [
+    430,
+    380,
+    330,
+    280
+   ],
+   "vise_je_bolje": true,
+   "opis": "Prosečan uspon sedežnica i kabina. Pragovi su četvrtine skijališta sa bar 30 km staza u Evropi (gornjih 25% je A, iznad medijane B). Zamenjuje km po žičari, jer su OSM km manji od zvaničnih."
+  },
+  {
+   "id": "suma",
+   "naziv": "Šuma (% vertikale ispod 2000 m)",
+   "drustvo": 5,
+   "porodica": 10,
+   "pragovi": [
+    40,
+    30,
+    20,
+    10
+   ],
+   "vise_je_bolje": true,
+   "opis": "Deo vertikale ispod 2000 m, zamena za staze u šumi (vidljivost po lošem vremenu)."
+  }
  ],
  "putovanje": [
-  {"id": "voznja", "naziv": "Vožnja od smeštaja (min)", "drustvo": 15, "porodica": 25, "pragovi": [5, 15, 30, 60], "vise_je_bolje": false,
-   "opis": "Najkraća vožnja kolima od smeštaja do ivice skijališta (OSRM). Računa se samo kad je smeštaj upisan."},
-  {"id": "nove", "naziv": "Nove staze (%)", "drustvo": 15, "porodica": 5, "pragovi": [80, 60, 40, 20], "vise_je_bolje": true,
-   "opis": "Računa aplikacija iz tvoje istorije posle otključavanja. Ne upisuje se u javne fajlove."}
+  {
+   "id": "voznja",
+   "naziv": "Vožnja od smeštaja (min)",
+   "drustvo": 15,
+   "porodica": 25,
+   "pragovi": [
+    5,
+    15,
+    30,
+    60
+   ],
+   "vise_je_bolje": false,
+   "opis": "Najkraća vožnja kolima od smeštaja do ivice skijališta (OSRM). Računa se samo kad je smeštaj upisan."
+  },
+  {
+   "id": "nove",
+   "naziv": "Nove staze (%)",
+   "drustvo": 15,
+   "porodica": 5,
+   "pragovi": [
+    80,
+    60,
+    40,
+    20
+   ],
+   "vise_je_bolje": true,
+   "opis": "Računa aplikacija iz tvoje istorije posle otključavanja. Ne upisuje se u javne fajlove."
+  }
  ],
  "izbacieno": "Veštački sneg (u OSM-u ucrtan za oko 1% skijališta), priprema staza, gužva, tip žičara i ostali kriterijumi bez pouzdanog izvora."
 }
