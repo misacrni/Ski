@@ -62,7 +62,7 @@ def location(url):
         print('greška', url, e)
     return None
 
-LETO = re.compile(r'bik|summer|hik|sommer|été|estate|mtb', re.I)
+LETO = re.compile(r'bik|summer|hik|sommer|été|estate|mtb|trek|snowshoe|wander', re.I)
 import html as _html
 def skimap_ime(page):
     """Naziv i mesto sa skimap.org stranice: <title> je "X ski maps", a <h1> je "X" uz mesto (npr. "Corviglia St. Moritz, Engadin")."""
@@ -92,8 +92,8 @@ def mape(sid):
         if mid in ski or mid in ostale: continue
         e = seg.find('/skimaps/edit/' + mid)
         txt = re.sub(r'<[^>]+>', ' ', seg[:e] if e > 0 else seg[:2500])
-        if re.search(r'downhill|alpine|piste', txt, re.I): ski.append(mid)
-        elif not LETO.search(txt) and not NIJE_SKI.search(txt): ostale.append(mid)
+        if LETO.search(txt) or NIJE_SKI.search(txt): continue  # letnja mapa, i kad opis pominje "downhill" (npr. MTB)
+        (ski if re.search(r'downhill|alpine|piste', txt, re.I) else ostale).append(mid)
     ids = ski or ostale
     out, slika = [], None
     for mid in ids[:4]:
