@@ -1,7 +1,8 @@
 """OpenSkiMap ski_areas.geojson -> katalog/skijalista-evropa.xlsx, katalog/skijalista-evropa.json, katalog/pristupne-tacke.json.
 Statička ocena po katalog/kriterijumi.json (bez smeštaja, datuma i lične istorije).
 Podaci: © OpenSkiMap.org, © OpenStreetMap contributors, licenca ODbL."""
-import json, sys, os, datetime
+import json, sys, os, re, datetime
+from collections import Counter
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
@@ -87,13 +88,19 @@ for f in feats:
     vmin = num(st.get('minElevation')) or num(g(st, 'runs', 'minElevation'))
     vmax = num(st.get('maxElevation')) or num(g(st, 'runs', 'maxElevation'))
     pl = p.get('places') or ([p['location']] if p.get('location') else [])
-    loc = pl[0] if pl else {}
+    # Država: najčešća među mestima skijališta; kod skijališta na granici odlučuje domen sajta (npr. Nassfeld: .at), pa prvo mesto.
+    ccs = [q.get('iso3166_1Alpha2') for q in pl if q.get('iso3166_1Alpha2')]
+    w0 = ((p.get('websites') or [''])[0] or '').lower()
+    tld = (re.search(r'https?://[^/]*\.([a-z]{2})(?:[/:]|$)', w0) or [None, ''])[1]
+    rank = sorted(Counter(ccs).items(), key=lambda kv: (-kv[1], 0 if kv[0].lower() == tld else 1, ccs.index(kv[0])))
+    cc = rank[0][0] if rank else ''
+    loc = next((q for q in pl if q.get('iso3166_1Alpha2') == cc), pl[0] if pl else {})
     en = g(loc, 'localized', 'en') or {}
     skimap = next((s.get('id') for s in (p.get('sources') or []) if s.get('type') == 'skimap.org'), None)
     total = km['easy'] + km['red'] + km['black']
     lons = [q[0] for q in pts]; lats = [q[1] for q in pts]
     r = {
-        'id': p.get('id') or f.get('id'), 'name': p.get('name') or '', 'country': loc.get('iso3166_1Alpha2') or '',
+        'id': p.get('id') or f.get('id'), 'name': p.get('name') or '', 'country': cc, 'zemlje': '/'.join(dict.fromkeys(ccs)),
         'region': en.get('region') or '', 'locality': en.get('locality') or '', 'lat': lat, 'lon': lon,
         'bbox': [round(min(lats), 4), round(min(lons), 4), round(max(lats), 4), round(max(lons), 4)],
         'status': p.get('status') or '', 'km': round(total, 1), 'easy': round(km['easy'], 1), 'red': round(km['red'], 1),
@@ -176,7 +183,7 @@ src.column_dimensions['A'].width = 16; src.column_dimensions['B'].width = 110
 wb.save('katalog/skijalista-evropa.xlsx')
 
 keys = ['id', 'name', 'country', 'lat', 'lon', 'bbox', 'km', 'easy', 'red', 'black', 'rb', 'lifts', 'avg_rise', 'spust',
-        'vmin', 'vmax', 'suma', 'ocena_d', 'ocena_p', 'web', 'skimap', 'locality']
+        'vmin', 'vmax', 'suma', 'ocena_d', 'ocena_p', 'web', 'skimap', 'locality', 'zemlje']
 json.dump({'source': 'OpenSkiMap.org, © OpenStreetMap contributors, ODbL', 'date': today, 'kriterijumi': K['verzija'], 'fields': keys,
            'areas': [[r[k] for k in keys] for r in rows]}, open('katalog/skijalista-evropa.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(access, open('katalog/pristupne-tacke.json', 'w'), separators=(',', ':'))

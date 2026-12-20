@@ -518,3 +518,35 @@ details.more>summary h2{display:inline;margin:0}
 details.more>summary::after{content:" ▸";color:var(--muted)}
 details.more[open]>summary::after{content:" ▾"}
 #putovanja .trips{padding:4px 14px}
+
+/* katalog skijališta */
+.kat-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.kat-head h2{margin:0}
+.kat-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0}
+.kat-tools .txt{flex:1 1 220px;margin:0}
+.kat-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px;-webkit-overflow-scrolling:touch}
+.kat-t{border-collapse:separate;border-spacing:0;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:780px;width:100%}
+.kat-t th,.kat-t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.kat-t th:first-child,.kat-t td:first-child,.kat-t tbody th{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1;max-width:170px;white-space:normal}
+.kat-t thead th{position:sticky;top:0;background:var(--panel);z-index:2}
+.kat-t thead th:first-child{z-index:3}
+.kat-t thead button{border:0;background:none;padding:0;font:600 12.5px var(--text);color:var(--muted);cursor:pointer;text-align:inherit;white-space:normal;line-height:1.2}
+.kat-t thead th.on button{color:var(--ink)}
+.kat-f td{padding:4px 4px 8px}
+.kat-f input,.kat-f select{width:64px;min-height:32px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font:13px var(--text);color:var(--ink);text-align:right}
+.kat-f select{width:96px;text-align:left}
+.kat-r{cursor:pointer}
+.kat-r:hover td,.kat-r:hover th{background:var(--soft)}
+.kat-r.open th,.kat-r.open td{background:var(--soft);border-bottom-color:transparent}
+.kat-r.mine th{box-shadow:inset 3px 0 0 var(--good)}
+.kat-r th small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.kat-r td:last-child{font-weight:700;color:var(--good)}
+.kat-dr td{text-align:left;white-space:normal;background:var(--soft);position:static}
+.kat-det{display:grid;gap:4px;font-size:14px;max-width:640px;position:sticky;left:16px}
+#kat-more{margin-top:10px}
+/* istorija: dan sa stazama */
+.tb-dd>summary{cursor:pointer;list-style:none}
+.tb-dd>summary::-webkit-details-marker{display:none}
+.tb-day .dd-n{grid-column:1/-1;font-size:12px;color:var(--glacier);font-weight:600}
+.tb-dd .pistes{padding:4px 0 8px}
+.grp-det{margin:6px 0}

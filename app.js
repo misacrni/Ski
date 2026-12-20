@@ -327,7 +327,7 @@ function updateMap() {
 let CAT = null;
 const norm = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 function loadCatalog() {
-  if (!CAT) CAT = getJSON('katalog/skijalista-evropa.json').then((j) => j.areas.map((r) => { const o = Object.fromEntries(j.fields.map((f, i) => [f, r[i]])); o.q = norm(o.name + ' ' + (o.locality || '')); return o; })).catch(() => { CAT = null; return []; });
+  if (!CAT) CAT = getJSON('katalog/skijalista-evropa.json').then((j) => j.areas.map((r) => { const o = Object.fromEntries(j.fields.map((f, i) => [f, r[i]])); o.q = norm(o.name + ' ' + (o.locality || '')); o.vert = o.vmin != null && o.vmax != null ? o.vmax - o.vmin : null; return o; })).catch(() => { CAT = null; return []; });
   return CAT;
 }
 const ZEMLJA = {IT: 'Italija', AT: 'Austrija', FR: 'Francuska', CH: 'Švajcarska', DE: 'Nemačka', SI: 'Slovenija', RS: 'Srbija', BA: 'Bosna i Hercegovina', ME: 'Crna Gora', MK: 'Severna Makedonija', BG: 'Bugarska', RO: 'Rumunija', GR: 'Grčka', AD: 'Andora', ES: 'Španija', SK: 'Slovačka', CZ: 'Češka', PL: 'Poljska', NO: 'Norveška', SE: 'Švedska', FI: 'Finska', HR: 'Hrvatska', LI: 'Lihtenštajn'};
@@ -350,6 +350,96 @@ function wirePicker() {
     list.hidden = !res.length; inp.setAttribute('aria-expanded', res.length ? 'true' : 'false');
   });
   inp.addEventListener('blur', () => setTimeout(close, 200));
+}
+
+/* ---------- katalog: sva skijališta za istraživanje i sledeći put ---------- */
+const KCOL = [{k: 'name', t: 'Skijalište'}, {k: 'country', t: 'Zemlja'}, {k: 'ocena_d', t: 'Ocena društvo'}, {k: 'ocena_p', t: 'Ocena porodica'},
+  {k: 'km', t: 'Staze km'}, {k: 'rb', t: 'Crvene i crne km'}, {k: 'vert', t: 'Vertikala m'}, {k: 'vmax', t: 'Vrh m'}, {k: 'lifts', t: 'Žičare'}, {k: 'dana', t: 'Moji dani'}];
+const KS = {sort: 'ocena_d', dir: -1, min: {}, zem: '', q: '', mine: false, n: 20, open: null, cat: null, my: new Map(), started: false};
+/* Moji dani po skijalištu: imena iz istorije vezuju se za katalog (journal.js: resortMatch). */
+async function katMine() {
+  if (!S.ist || !S.ist.days || typeof resortMatch !== 'function') return;
+  const stat = new Map();
+  S.ist.days.forEach((d) => { if (!d.resort) return; const x = stat.get(d.resort) || stat.set(d.resort, {days: 0, fam: 0, first: d.date, last: d.date}).get(d.resort); x.days++; if (d.group === 'porodica') x.fam++; if (d.date < x.first) x.first = d.date; if (d.date > x.last) x.last = d.date; });
+  const M = await resortMatch([...stat.keys()]), my = new Map();
+  for (const [name, st] of stat) {
+    const a = M.get(name); if (!a) continue;
+    const m = my.get(a.id) || my.set(a.id, {days: 0, fam: 0, first: st.first, last: st.last, names: []}).get(a.id);
+    m.days += st.days; m.fam += st.fam; m.names.push(name); if (st.first < m.first) m.first = st.first; if (st.last > m.last) m.last = st.last;
+  }
+  KS.my = my; S.resortMap = M;
+  if (KS.cat) renderKatalog();
+}
+function katRows() {
+  const n = norm(KS.q);
+  let r = KS.cat.filter((a) => a.km > 0);
+  r.forEach((a) => { const m = KS.my.get(a.id); a.dana = m ? m.days : 0; });
+  if (n) r = r.filter((a) => a.q.includes(n));
+  if (KS.zem) r = r.filter((a) => a.country === KS.zem || String(a.zemlje || '').split('/').includes(KS.zem));
+  if (KS.mine) r = r.filter((a) => a.dana > 0);
+  for (const [k, v] of Object.entries(KS.min)) if (v !== '' && v != null && !isNaN(v)) r = r.filter((a) => a[k] != null && a[k] >= Number(v));
+  const k = KS.sort, d = KS.dir;
+  return r.sort((x, y) => (k === 'name' || k === 'country' ? String(x[k] || '').localeCompare(String(y[k] || ''), 'sr') * -d : ((x[k] == null ? -1e9 : x[k]) - (y[k] == null ? -1e9 : y[k]))) * d || y.km - x.km);
+}
+function katDetail(a) {
+  const m = KS.my.get(a.id), box = h('div', {class: 'kat-det'}, ...(typeof resortInfo === 'function' ? resortInfo(a, m) : []));
+  box.append(h('div', {class: 'rs-links'}, ext('https://www.google.com/maps/search/?api=1&query=' + a.lat + ',' + a.lon, 'Na mapi')));
+  if (m && typeof riddenBlock === 'function' && S.ist) {
+    const nm = Object.values(S.ist.named || {}).filter((r) => m.names.includes(r.resort || 'Dolomiti Superski'));
+    box.append(riddenBlock(m.names[0], nm.map((r) => ({name: r.name, diff: r.diff, passes: r.passes, days: r.days, resort: r.resort}))));
+  }
+  return box;
+}
+function renderKatalog() {
+  const t = $('#kat-t');
+  if (!KS.cat) { t.replaceChildren(h('tbody', null, h('tr', null, h('td', {class: 'na'}, 'Učitavam katalog…')))); return; }
+  const rows = katRows();
+  $('#kat-count').textContent = nf(rows.length) + ' skijališta';
+  const zemlje = [...new Set(KS.cat.filter((a) => a.km > 0).map((a) => a.country).filter(Boolean))].sort((x, y) => zemlja(x).localeCompare(zemlja(y), 'sr'));
+  const head = h('tr', null, ...KCOL.map((c) => h('th', {scope: 'col', class: c.k === KS.sort ? 'on' : null},
+    h('button', {type: 'button', onclick: () => { if (KS.sort === c.k) KS.dir = -KS.dir; else { KS.sort = c.k; KS.dir = c.k === 'name' || c.k === 'country' ? 1 : -1; } renderKatalog(); }}, c.t + (c.k === KS.sort ? (KS.dir < 0 ? ' ▼' : ' ▲') : '')))));
+  const filt = h('tr', {class: 'kat-f'}, ...KCOL.map((c) => {
+    if (c.k === 'name') return h('td');
+    if (c.k === 'country') { const sel = h('select', {'aria-label': 'Zemlja'}, h('option', {value: ''}, 'sve'), ...zemlje.map((z) => h('option', {value: z, selected: KS.zem === z ? '' : null}, zemlja(z)))); sel.onchange = () => { KS.zem = sel.value; KS.n = 20; renderKatalog(); }; return h('td', null, sel); }
+    const inp = h('input', {type: 'number', inputmode: 'numeric', placeholder: '≥', 'aria-label': c.t + ' najmanje', value: KS.min[c.k] != null ? KS.min[c.k] : null});
+    inp.onchange = () => { KS.min[c.k] = inp.value; KS.n = 20; renderKatalog(); };
+    return h('td', null, inp);
+  }));
+  const body = [];
+  rows.slice(0, KS.n).forEach((a) => {
+    const on = KS.open === a.id, v = (x) => (x == null ? '–' : nf(Math.round(x)));
+    body.push(h('tr', {class: 'kat-r' + (on ? ' open' : '') + (a.dana ? ' mine' : ''), onclick: () => { KS.open = on ? null : a.id; renderKatalog(); }},
+      h('th', {scope: 'row'}, a.name.split(',')[0], a.locality && !norm(a.name).includes(norm(a.locality)) ? h('small', null, a.locality) : null),
+      h('td', {title: a.zemlje || ''}, a.country || '–'), h('td', null, v(a.ocena_d)), h('td', null, v(a.ocena_p)), h('td', null, v(a.km)), h('td', null, v(a.rb)),
+      h('td', null, v(a.vert)), h('td', null, v(a.vmax)), h('td', null, v(a.lifts)), h('td', null, a.dana ? String(a.dana) : '')));
+    if (on) body.push(h('tr', {class: 'kat-dr'}, h('td', {colspan: String(KCOL.length)}, katDetail(a))));
+  });
+  t.replaceChildren(h('thead', null, head, filt), h('tbody', null, ...body));
+  $('#kat-more').hidden = rows.length <= KS.n;
+}
+async function startKatalog() {
+  if (KS.started) return; KS.started = true;
+  renderKatalog();
+  KS.cat = await loadCatalog();
+  if (S.ist) await katMine();
+  renderKatalog();
+}
+function openInKatalog(id, name) {
+  KS.q = name ? name.split(',')[0] : ''; KS.open = id; KS.zem = ''; KS.mine = false; KS.min = {};
+  $('#kat-q').value = KS.q; $('#kat-mine').checked = false;
+  startKatalog().then(renderKatalog);
+  document.getElementById('katalog').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function wireKatalog() {
+  let tm = null;
+  $('#kat-q').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { KS.q = $('#kat-q').value; KS.n = 20; startKatalog(); renderKatalog(); }, 200); });
+  $('#kat-q').addEventListener('focus', startKatalog);
+  $('#kat-mine').addEventListener('change', () => { KS.mine = $('#kat-mine').checked; KS.n = 20; startKatalog(); renderKatalog(); });
+  $('#kat-more').addEventListener('click', () => { KS.n += 20; renderKatalog(); });
+  const sec = document.getElementById('katalog');
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); startKatalog(); } }, {rootMargin: '300px'}); io.observe(sec); }
+  else startKatalog();
+  renderKatalog();
 }
 
 /* ---------- putovanja ---------- */
@@ -518,7 +608,7 @@ function renderNotify() {
   $('#ntfy-topic').textContent = t;
   $('#ntfy-copy').onclick = async () => { try { await navigator.clipboard.writeText(t); toast('Tema je kopirana.'); } catch (e) { toast('Kopiraj temu ručno.'); } };
 }
-function renderProfile() { /* istorija se promenila */ }
+function renderProfile() { /* istorija se promenila: dani u katalogu */ if (KS.cat) katMine(); }
 function renderAll() { renderHeader(); renderStrip(); renderPlanDay(); renderCards(); renderFormula(); renderTrips(); renderSources(); renderNotify(); renderJournal(); }
 
 /* ---------- organizator ---------- */
@@ -605,7 +695,7 @@ async function load() {
     $('#headline').textContent = String(e.message || e);
     return;
   }
-  wireJournal(); wireTrip(); wirePlan(); wireAdmin(); renderAll(); renderAdmin(); initMap(); tabs();
+  wireJournal(); wireTrip(); wirePlan(); wireKatalog(); wireAdmin(); renderAll(); renderAdmin(); initMap(); tabs();
   if (typeof autoRepair === 'function') autoRepair().then(() => (typeof autoRenovo === 'function' ? autoRenovo() : null));
   $('#refresh').hidden = false;
   $('#refresh').addEventListener('click', () => refresh(true));

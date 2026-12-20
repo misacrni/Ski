@@ -745,7 +745,8 @@ async function showPiste(p, ctx, btn) {
 function renderJournal() {
   const locked = !!S.lock, admin = isAdmin(), open = !!S.dk;
   const show = open || admin;
-  $('#dnevnik').hidden = !show; $('#moja-istorija').hidden = !show;
+  const nlog = ((S.log && S.log.days) || []).length, early = S.trip && S.trip.dates && today() < (S.trip.dates.travel || S.trip.dates.from);
+  $('#dnevnik').hidden = !show || (!nlog && (!admin || early)); $('#moja-istorija').hidden = !show;
   if (!show) return;
   renderLog(open, admin); renderHistory(open, admin);
   renderLockBox(locked, admin);
@@ -784,14 +785,26 @@ function renderHistory(open, admin) {
   const big = (n, l) => h('div', {class: 'big'}, h('strong', null, n), h('small', null, l));
   const parts = [
     h('div', {class: 'bigs'}, big(nf(nDays), 'dana na snegu'), big(String(nSeasons), 'sezona'), big(nf(nKm), 'km'), big(T.vmax ? T.vmax.kmh + ' km/h' : '—', 'najbrže')),
-    groupBlock(I.days),
+    h('details', {class: 'sec-det grp-det'}, h('summary', null, 'Društvo i porodica'), groupBlock(I.days)),
     seasonTrips(I, admin),
     I.missing ? h('p', {class: 'small na'}, I.missing) : null,
-    resortBlock(I, new Map(resortGroups(nm))),
     nm.length ? null : h('p', {class: 'small na'}, 'Vožene staze još nisu prepoznate. Uvezi najnoviji Ski-istorija-uvoz.json.'),
     T.vmax ? h('p', {class: 'small na'}, 'Najveća brzina: ' + T.vmax.resort + ', ' + day(T.vmax.date) + ' Vrednosti preko 110 km/h su izbačene kao GPS greške.') : null,
   ];
   el.replaceChildren(...kids(parts));
+  fillResortLines();
+}
+/* U putovanju: red sa podacima o skijalištu iz kataloga i vezom na njega. */
+function fillResortLines() {
+  const names = [...new Set([...document.querySelectorAll('.rs-line[data-resort]')].map((e) => e.dataset.resort))];
+  if (names.length) resortMatch(names).then((M) => {
+    document.querySelectorAll('.rs-line[data-resort]').forEach((el) => {
+      const a = M.get(el.dataset.resort); if (!a) return;
+      el.replaceChildren(h('span', null, h('b', null, el.dataset.resort), ' · ' + zemlja(a.country) + ' · ' + nf(a.vmin) + '–' + nf(a.vmax) + ' m · ' + Math.round(a.km) + ' km staza '),
+        h('button', {type: 'button', class: 'linkbtn', onclick: () => openInKatalog(a.id, a.name)}, 'U katalogu'));
+    });
+  }).catch(() => {});
+  if (typeof katMine === 'function') katMine();
 }
 
 /* Staze po skijalištu; skijališta poređana po broju prolaza. */
@@ -886,6 +899,15 @@ function resortBlock(I, ridden) {
   }).catch(() => box.replaceChildren(h('h4', null, 'Skijališta'), h('p', {class: 'small na'}, 'Katalog skijališta nije učitan.')));
   return box;
 }
+/* Dan u istoriji: red sa km i visinom; ako ima prepoznate staze, tap ih otvara. */
+function dayRow(d, one, val) {
+  const ps = d.ps && d.ps.length ? unpackPs(d.ps) : null, n = ps ? namedCount(ps) : 0;
+  const row = [h('span', null, day(d.date)), one ? null : h('span', {class: 'dr-res'}, d.resort || ''), val];
+  if (!n) return h('div', {class: 'tb-day' + (one ? ' one' : '')}, ...row);
+  const det = h('details', {class: 'tb-dd'}, h('summary', {class: 'tb-day' + (one ? ' one' : '')}, ...row, h('span', {class: 'dd-n'}, pl(n, 'staza', 'staze', 'staza'))));
+  det.addEventListener('toggle', () => { if (det.open && !det.dataset.done) { det.dataset.done = '1'; det.append(pisteList(ps, false, {resort: d.resort})); } });
+  return det;
+}
 /* Istorija po sezonama (najnovija prva); u sezoni putovanja idu po datumu, svako se otvara na dane. */
 const MES = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'];
 const dm = (d) => +d.slice(8, 10) + '.' + +d.slice(5, 7) + '.';
@@ -919,7 +941,7 @@ function seasonTrips(I, admin) {
           h('span', {class: 'tb-name'}, name, h('small', null, pl(t.days.length, 'dan', 'dana', 'dana') + ', ' + nf(tkm) + ' km, ' + nf(round100(t.vert)) + ' m')),
           togg(t)),
         h('div', {class: 'tb-info'}, ...t.resorts.map((r) => h('div', {class: 'rs-line', 'data-resort': r}))),
-        h('div', {class: 'tb-days'}, ...t.days.map((d) => h('div', {class: 'tb-day' + (t.resorts.length === 1 ? ' one' : '')}, h('span', null, day(d.date)), t.resorts.length === 1 ? null : h('span', {class: 'dr-res'}, d.resort || ''), h('span', {class: 'dr-v'}, nf(Math.round(d.km || 0)) + ' km' + (d.vert ? ', ' + nf(round100(d.vert)) + ' m' : '') + (d.vmax ? ', ' + d.vmax + ' km/h' : ''))))));
+        h('div', {class: 'tb-days'}, ...t.days.map((d) => dayRow(d, t.resorts.length === 1, h('span', {class: 'dr-v'}, nf(Math.round(d.km || 0)) + ' km' + (d.vert ? ', ' + nf(round100(d.vert)) + ' m' : '') + (d.vmax ? ', ' + d.vmax + ' km/h' : ''))))));
       box.append(det);
     });
     out.push(box);
