@@ -96,8 +96,9 @@ def mape(sid, ime=''):
         if LETO.search(txt) or NIJE_SKI.search(txt): continue  # letnja mapa, i kad opis pominje "downhill" (npr. MTB)
         if re.search(r'downhill|alpine|piste', txt, re.I): ski.append((mid, txt))
         elif not PESKE.search(txt): ostale.append((mid, txt))
-    # Kad skimap.org vodi više delova zajedno (npr. Davos: Parsenn, Jakobshorn...), prvo mape koje pominju ime skijališta.
+    # Kad skimap.org vodi više delova zajedno pod drugim imenom (npr. Davos Klosters: Parsenn, Jakobshorn...), prvo mape koje pominju ime skijališta.
     reci = [w for w in re.findall(r'[\w-]{5,}', ime) if w.lower() not in ('arena', 'resort', 'skigebiet', 'comprensorio', 'domaine', 'skiarena', 'dolomiti')]
+    if any(w.lower() in SKINFO[sid][0].lower() for w in reci): reci = []  # stranica je baš za ovo skijalište: najnovija mapa
     imaju = lambda L: [m for m, t in L if any(w.lower() in t.lower() for w in reci)]
     ids = imaju(ski) or [m for m, _ in ski] or imaju(ostale) or [m for m, _ in ostale]
     out, slika = [], None
