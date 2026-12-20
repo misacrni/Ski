@@ -62,7 +62,8 @@ def location(url):
         print('greška', url, e)
     return None
 
-LETO = re.compile(r'bik|summer|hik|sommer|été|estate|mtb|trek|snowshoe|wander', re.I)
+LETO = re.compile(r'bik|summer|sommer|été|estate|mtb|trek', re.I)  # zimske mape imaju i "hiking / snowshoeing" (zimsko pešačenje), to nije leto
+PESKE = re.compile(r'hik|snowshoe|wander', re.I)
 import html as _html
 def skimap_ime(page):
     """Naziv i mesto sa skimap.org stranice: <title> je "X ski maps", a <h1> je "X" uz mesto (npr. "Corviglia St. Moritz, Engadin")."""
@@ -76,7 +77,7 @@ def skimap_ime(page):
 
 SKINFO = {}
 NIJE_SKI = re.compile(r'master ?plan|village|base area|real estate|lodging|nordic only', re.I)
-def mape(sid):
+def mape(sid, ime=''):
     """Najnovije mape za skijanje (tip "downhill") sa skimap.org: prvo PDF, inače slika.
     Na stranici skijališta posle linka /skimaps/view/ID idu autor, tip mape (npr. "summer", "downhill") i link /skimaps/edit/ID."""
     if not sid: return []
@@ -89,12 +90,16 @@ def mape(sid):
         m = re.match(r'/skimaps/view/(\d+)', seg)
         if not m: continue
         mid = m.group(1)
-        if mid in ski or mid in ostale: continue
+        if mid in [m for m, _ in ski + ostale]: continue
         e = seg.find('/skimaps/edit/' + mid)
         txt = re.sub(r'<[^>]+>', ' ', seg[:e] if e > 0 else seg[:2500])
         if LETO.search(txt) or NIJE_SKI.search(txt): continue  # letnja mapa, i kad opis pominje "downhill" (npr. MTB)
-        (ski if re.search(r'downhill|alpine|piste', txt, re.I) else ostale).append(mid)
-    ids = ski or ostale
+        if re.search(r'downhill|alpine|piste', txt, re.I): ski.append((mid, txt))
+        elif not PESKE.search(txt): ostale.append((mid, txt))
+    # Kad skimap.org vodi više delova zajedno (npr. Davos: Parsenn, Jakobshorn...), prvo mape koje pominju ime skijališta.
+    reci = [w for w in re.findall(r'[\w-]{5,}', ime) if w.lower() not in ('arena', 'resort', 'skigebiet', 'comprensorio', 'domaine', 'skiarena', 'dolomiti')]
+    imaju = lambda L: [m for m, t in L if any(w.lower() in t.lower() for w in reci)]
+    ids = imaju(ski) or [m for m, _ in ski] or imaju(ostale) or [m for m, _ in ostale]
     out, slika = [], None
     for mid in ids[:4]:
         loc = location(f'https://skimap.org/skimaps/view/{mid}'); time.sleep(0.5)
@@ -274,7 +279,7 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
             if near and min(haversine(near['lat'], near['lon'], q[0], q[1]) for q in pts) < 8:
                 sid = near['skimap']; x['skimap_iz'] = near['name']
         sid_of[x['id']] = sid
-        x['mape'] = mape(sid)
+        x['mape'] = mape(sid, x.get('name', ''))
         if not x['mape'] and not x.get('glavno'):
             ostala.append({**x, 'razlog': 'nema mape staza na skimap.org'}); continue
         top.append(x)
