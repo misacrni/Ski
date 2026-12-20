@@ -5,7 +5,7 @@
  "max": 5,
  "kriterijumi": "2026-12-20",
  "katalog": "2026-12-20",
- "napravljeno": "2026-12-20T11:22Z",
+ "napravljeno": "2026-12-20T11:41Z",
  "izabrana": [
   {
    "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
@@ -1763,7 +1763,7 @@
   {
    "id": "8a5063e32476ab3ab529dd524a0debe563e08f28",
    "name": "Skigebiet Fellhorn/Kanzelwand",
-   "country": "DE",
+   "country": "AT",
    "km": 31.5,
    "voznja_min": 224,
    "razlog": "vožnja 224 min, više od 90"
