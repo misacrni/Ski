@@ -1,0 +1,46 @@
+# Preuzima katalog skijališta iz OpenSkiMap-a (ski_areas.geojson) i pravi katalog/skijalista-evropa.xlsx i .json.
+# Pokreće se kad se promeni katalog/request.json, ručno, i jednom mesečno.
+name: Katalog skijališta
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['katalog/request.json']
+  schedule:
+    - cron: '17 3 1 * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: katalog
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Alati
+        run: pip install --quiet openpyxl
+      - name: Preuzmi OpenSkiMap skijališta
+        run: |
+          set -euo pipefail
+          for url in $(jq -r '.urls[]' katalog/request.json); do
+            if curl -sSfL --retry 3 -o /tmp/ski_areas.geojson "$url"; then echo "preuzeto: $url"; break; fi
+          done
+          test -s /tmp/ski_areas.geojson
+          ls -la /tmp/ski_areas.geojson
+      - name: Napravi katalog
+        run: python3 .github/scripts/skiareas.py /tmp/ski_areas.geojson
+      - name: Sačuvaj u repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add katalog/
+          if git diff --cached --quiet; then echo "Nema promena."; exit 0; fi
+          git commit -m "Katalog skijališta: osveženo iz OpenSkiMap-a"
+          git pull --rebase origin main
+          git push
