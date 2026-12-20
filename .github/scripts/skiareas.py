@@ -88,7 +88,7 @@ cols = [('Naziv', 'name', 34), ('Država', 'country', 8), ('Region', 'region', 2
         ('Ostale (km)', 'other', 9), ('Crvene i crne (km)', 'rb', 11), ('Žičare', 'lifts', 8), ('Kabinske', 'gondola', 9),
         ('Sedežnice', 'chair', 9), ('Vučnice', 'drag', 9), ('Trake', 'carpet', 7), ('Uspon žičara ukupno (m)', 'rise', 12),
         ('Prosečan uspon žičare (m)', 'avg_rise', 12), ('Najniža tačka (m)', 'vmin', 10), ('Najviša tačka (m)', 'vmax', 10),
-        ('Vertikala (m)', 'vert', 10), ('Veštački sneg (% staza)', 'snow_pct', 11), ('Alpe (približno)', 'alps', 9), ('Status', 'status', 11), ('Širina', 'lat', 9),
+        ('Vertikala (m)', 'vert', 10), ('Alpe (približno)', 'alps', 9), ('Status', 'status', 11), ('Širina', 'lat', 9),
         ('Dužina', 'lon', 9), ('Sajt', 'web', 30), ('OpenSkiMap ID', 'id', 44), ('skimap.org ID', 'skimap', 11)]
 wb = Workbook(); ws = wb.active; ws.title = 'Skijališta Evropa'
 ws.append([c[0] for c in cols])
@@ -105,12 +105,12 @@ for line in [
     ['Licenca', '© OpenSkiMap.org i OpenStreetMap contributors, Open Database License (ODbL)'],
     ['Napomena', 'Kilometri i žičare su iz ucrtanih staza i žičara u OpenStreetMap-u, pa se mogu razlikovati od zvaničnih brojki skijališta.'],
     ['Napomena', 'Visine i uspon žičara OpenSkiMap računa iz podataka o terenu. Prazno polje znači da podatak ne postoji.'],
-    ['Napomena', 'Veštački sneg je udeo ucrtanih staza označenih da imaju veštački sneg. Često nije ucrtan, pa 0 ne znači uvek da ga nema.'],
+    ['Napomena', 'Veštački sneg nije u tabeli: u OpenStreetMap-u je ucrtan za oko 1% skijališta, pa nije pouzdan.'],
     ['Napomena', 'Kolona Alpe je gruba podela po koordinatama (43,6–48,3° severno, 5–16,5° istočno).'],
     ['Broj skijališta', len(rows)]]:
     src.append(line)
 src.column_dimensions['A'].width = 16; src.column_dimensions['B'].width = 110
 wb.save('katalog/skijalista-evropa.xlsx')
-keys = ['id', 'name', 'country', 'lat', 'lon', 'km', 'easy', 'red', 'black', 'lifts', 'avg_rise', 'vmin', 'vmax', 'snow_pct', 'web']
+keys = ['id', 'name', 'country', 'lat', 'lon', 'km', 'easy', 'red', 'black', 'lifts', 'avg_rise', 'vmin', 'vmax', 'web']
 json.dump({'source': 'OpenSkiMap.org, © OpenStreetMap contributors, ODbL', 'date': today, 'fields': keys,
            'areas': [[r[k] for k in keys] for r in rows]}, open('katalog/skijalista-evropa.json', 'w'), ensure_ascii=False, separators=(',', ':'))
