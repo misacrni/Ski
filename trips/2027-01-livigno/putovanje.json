@@ -1,0 +1,10 @@
+{
+ "naziv": "Livigno 2027",
+ "smestaj": {"naziv": "Livigno (centar)", "lat": 46.5385, "lon": 10.1356},
+ "od": "2027-01-09",
+ "do": "2027-01-16",
+ "profil": "porodica",
+ "voznja_max_min": 60,
+ "min_km": 30,
+ "krug_km": 100
+}
