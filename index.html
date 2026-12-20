@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="app.css?v=20261220j">
+<link rel="stylesheet" href="app.css?v=20261220k">
 </head>
 <body>
 <div class="login" id="login" hidden>
@@ -147,11 +147,13 @@
       <input class="txt" id="t-sm-ll" type="text" required spellcheck="false" placeholder="Koordinate iz Google Maps, npr. 46.5321, 10.1287">
       <p class="small na">U Google Maps dugo pritisni smeštaj i kopiraj brojeve sa vrha.</p>
     </fieldset>
+    <span class="fld" id="t-rc-l">Dani skijanja</span>
+    <div class="rc" id="t-rc" role="group" aria-labelledby="t-rc-l"></div>
+    <p class="small na" id="t-rc-info" aria-live="polite">Tapni prvi, pa poslednji dan skijanja.</p>
+    <input type="hidden" id="t-od"><input type="hidden" id="t-do">
     <div class="grid2f">
       <div><label class="fld" for="t-dolazak">Dolazak</label><input class="txt" id="t-dolazak" type="date"></div>
       <div><label class="fld" for="t-odlazak">Odlazak</label><input class="txt" id="t-odlazak" type="date"></div>
-      <div><label class="fld" for="t-od">Prvi dan skijanja</label><input class="txt" id="t-od" type="date" required></div>
-      <div><label class="fld" for="t-do">Poslednji dan skijanja</label><input class="txt" id="t-do" type="date" required></div>
     </div>
     <fieldset>
       <legend>Ko ide</legend>
@@ -224,7 +226,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="crypto.js?v=20261218b"></script>
-<script src="journal.js?v=20261220j"></script>
-<script src="app.js?v=20261220j"></script>
+<script src="journal.js?v=20261220k"></script>
+<script src="app.js?v=20261220k"></script>
 </body>
 </html>

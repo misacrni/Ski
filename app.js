@@ -469,6 +469,34 @@ function renderTrips() {
 const slug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'dj').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30);
 const rnd = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => 'abcdefghijkmnopqrstuvwxyz23456789'[b % 33]).join('');
 let tripEdit = false;
+
+/* Kalendar za dane skijanja: tap na prvi, pa na poslednji dan. Dolazak i odlazak se sami popune (dan pre i dan posle), a mogu da se promene. */
+const MESEC = ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar'];
+const RC = {m: '', a: '', b: '', manual: false};
+function rcMonth(m, n) { const [y, mo] = m.split('-').map(Number), t = new Date(Date.UTC(y, mo - 1 + n, 1)); return t.toISOString().slice(0, 7); }
+function renderRC() {
+  const m = RC.m, [y, mo] = m.split('-').map(Number), first = m + '-01', t0 = today();
+  const lead = (new Date(first + 'T12:00:00Z').getUTCDay() + 6) % 7, nd = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  const cells = [];
+  for (let i = 0; i < lead; i++) cells.push(h('span', {class: 'rc-x', 'aria-hidden': 'true'}));
+  for (let i = 1; i <= nd; i++) {
+    const d = m + '-' + String(i).padStart(2, '0'), b = RC.b || RC.a;
+    const cls = ['rc-d', d === t0 ? 'now' : '', d < t0 ? 'past' : '', RC.a && d >= RC.a && d <= b ? 'in' : '', d === RC.a ? 'a' : '', d === b && RC.a ? 'b' : ''].filter(Boolean).join(' ');
+    cells.push(h('button', {type: 'button', class: cls, 'aria-pressed': RC.a && d >= RC.a && d <= b ? 'true' : 'false', 'aria-label': day(d), onclick: () => rcPick(d)}, String(i)));
+  }
+  $('#t-rc').replaceChildren(
+    h('div', {class: 'rc-h'}, h('button', {type: 'button', class: 'rc-nav', 'aria-label': 'Prethodni mesec', onclick: () => { RC.m = rcMonth(RC.m, -1); renderRC(); }}, '‹'),
+      h('b', null, MESEC[mo - 1] + ' ' + y), h('button', {type: 'button', class: 'rc-nav', 'aria-label': 'Sledeći mesec', onclick: () => { RC.m = rcMonth(RC.m, 1); renderRC(); }}, '›')),
+    h('div', {class: 'rc-g'}, ...['P', 'U', 'S', 'Č', 'P', 'S', 'N'].map((x) => h('span', {class: 'rc-w', 'aria-hidden': 'true'}, x)), ...cells));
+  const n = RC.a && RC.b ? Math.round((Date.parse(RC.b) - Date.parse(RC.a)) / 864e5) + 1 : 0;
+  $('#t-rc-info').textContent = !RC.a ? 'Tapni prvi, pa poslednji dan skijanja.' : !RC.b ? day(RC.a) + ' – tapni poslednji dan skijanja.' : day(RC.a) + ' – ' + day(RC.b) + ', ' + pl(n, 'dan', 'dana', 'dana') + ' skijanja';
+}
+function rcPick(d) {
+  if (!RC.a || RC.b || d < RC.a) { RC.a = d; RC.b = ''; } else RC.b = d;
+  $('#t-od').value = RC.a; $('#t-do').value = RC.b || '';
+  if (RC.b && !RC.manual) { $('#t-dolazak').value = addDays(RC.a, -1); $('#t-odlazak').value = addDays(RC.b, 1); }
+  renderRC();
+}
 function openTrip(edit) {
   if (!isAdmin()) { toast('Prvo se prijavi kao organizator.'); return; }
   tripEdit = !!edit;
@@ -479,6 +507,7 @@ function openTrip(edit) {
   loadCatalog();
   set('#t-sm-naziv', b.name); set('#t-sm-adresa', b.address); set('#t-sm-ll', b.lat != null ? b.lat + ', ' + b.lon : '');
   set('#t-dolazak', P && P.dolazak); set('#t-odlazak', P && P.odlazak); set('#t-od', P && P.od); set('#t-do', P && P.do);
+  RC.a = (P && P.od) || ''; RC.b = (P && P.do) || ''; RC.manual = !!edit; RC.m = (RC.a || rcMonth(today().slice(0, 7), 1)).slice(0, 7); renderRC();
   set('#t-skola', P && P.skola); set('#t-voznja', (P && P.voznja_max_min) || 90); set('#t-km', (P && P.min_km) || 30); set('#t-broj', (P && P.max_skijalista) || 5);
   (P && P.profil === 'drustvo' ? $('#t-p-dru') : $('#t-p-por')).checked = true;
   $('#t-deljen').checked = !!(P && P.deljen_dan);
@@ -490,7 +519,7 @@ async function saveTrip() {
   const f = {naziv: v('#t-naziv'), mesto: v('#t-mesto'), od: v('#t-od'), do: v('#t-do'), dolazak: v('#t-dolazak') || v('#t-od'), odlazak: v('#t-odlazak') || v('#t-do')};
   if (!f.naziv || !f.mesto) throw new Error('upiši naziv i mesto');
   if (!ll) throw new Error('koordinate smeštaja nisu prepoznate, upiši ih kao 46.5321, 10.1287');
-  if (!f.od || !f.do || f.do < f.od) throw new Error('proveri dane skijanja');
+  if (!f.od || !f.do || f.do < f.od) throw new Error('u kalendaru izaberi prvi i poslednji dan skijanja');
   if (f.dolazak > f.od || f.odlazak < f.do) throw new Error('dolazak mora biti pre prvog, a odlazak posle poslednjeg dana skijanja');
   const id = tripEdit ? S.trip.id : f.od.slice(0, 7) + '-' + slug(f.mesto), base = 'trips/' + id + '/', prev = tripEdit ? S.P : null;
   const voznja = Math.max(15, Math.min(180, num(v('#t-voznja')) || 90));
@@ -514,6 +543,7 @@ async function saveTrip() {
 }
 function wireTrip() {
   wirePicker();
+  ['#t-dolazak', '#t-odlazak'].forEach((id) => $(id).addEventListener('input', () => { RC.manual = true; }));
   $('#trip-new').addEventListener('click', () => openTrip(false));
   $('#trip-cancel').addEventListener('click', () => closeDlg('#trip-dialog'));
   $('#trip-form').addEventListener('submit', async (e) => {
