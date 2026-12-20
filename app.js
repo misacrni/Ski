@@ -511,7 +511,32 @@ function openTrip(edit) {
   set('#t-skola', P && P.skola); set('#t-voznja', (P && P.voznja_max_min) || 90); set('#t-km', (P && P.min_km) || 30); set('#t-broj', (P && P.max_skijalista) || 5);
   (P && P.profil === 'drustvo' ? $('#t-p-dru') : $('#t-p-por')).checked = true;
   $('#t-deljen').checked = !!(P && P.deljen_dan);
+  const del = $('#trip-del'); del.hidden = !(edit && P && P.od > today()); del.textContent = 'Obriši put'; delete del.dataset.arm;
   openDlg('#trip-dialog');
+}
+/* Brisanje budućeg puta: jedan commit briše ceo folder trips/<id>/ i uklanja put iz trips/index.json. */
+async function deleteTrip() {
+  const id = S.trip.id, c = repoCfg(), api = 'https://api.github.com/repos/' + c.owner + '/' + c.repo + '/git/';
+  if (!(S.P && S.P.od > today())) throw new Error('briše se samo put koji još nije počeo');
+  const gh = async (path, opt) => { const r = await fetch(api + path, Object.assign({headers: ghHeaders(), cache: 'no-store'}, opt || {})); const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.message || String(r.status)); e.status = r.status; throw e; } return j; };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const ref = await gh('ref/heads/' + c.branch), head = ref.object.sha, cm = await gh('commits/' + head);
+      const tree = await gh('trees/' + cm.tree.sha + '?recursive=1');
+      const files = tree.tree.filter((x) => x.type === 'blob' && x.path.startsWith('trips/' + id + '/')).map((x) => ({path: x.path, mode: '100644', type: 'blob', sha: null}));
+      const idx = (await getJSON('trips/index.json').catch(() => S.trips)).filter((x) => x.id !== id);
+      files.push({path: 'trips/index.json', mode: '100644', type: 'blob', content: JSON.stringify(idx, null, 1) + '\n'});
+      const nt = await gh('trees', {method: 'POST', body: JSON.stringify({base_tree: cm.tree.sha, tree: files})});
+      const nc = await gh('commits', {method: 'POST', body: JSON.stringify({message: 'Putovanja: obrisan ' + S.P.naziv, tree: nt.sha, parents: [head]})});
+      await gh('refs/heads/' + c.branch, {method: 'PATCH', body: JSON.stringify({sha: nc.sha})});
+      try { sessionStorage.setItem('ski-obrisan', id); } catch (e) { /* nije bitno */ }
+      return;
+    } catch (e) {
+      if (e.status === 401 || e.status === 403 || e.status === 404) throw new Error('GitHub token nema pravo upisa u repo (' + e.message + ')');
+      if (attempt === 2) throw e;
+      await new Promise((ok) => setTimeout(ok, 1500));
+    }
+  }
 }
 async function saveTrip() {
   if (!S.dk) throw new Error('aplikacija mora biti zaključana lozinkom i otključana na ovom uređaju');
@@ -546,6 +571,14 @@ function wireTrip() {
   ['#t-dolazak', '#t-odlazak'].forEach((id) => $(id).addEventListener('input', () => { RC.manual = true; }));
   $('#trip-new').addEventListener('click', () => openTrip(false));
   $('#trip-cancel').addEventListener('click', () => closeDlg('#trip-dialog'));
+  $('#trip-del').addEventListener('click', async () => {
+    const b = $('#trip-del');
+    if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = 'Tapni ponovo za brisanje'; setTimeout(() => { if (b.dataset.arm) { delete b.dataset.arm; b.textContent = 'Obriši put'; } }, 5000); return; }
+    b.disabled = true; b.textContent = 'Brišem…';
+    try { await deleteTrip(); closeDlg('#trip-dialog'); toast('Put je obrisan.'); setTimeout(() => { location.href = location.pathname; }, 1500); }
+    catch (x) { toast('Nije obrisano: ' + (x.message || x)); b.textContent = 'Obriši put'; delete b.dataset.arm; }
+    finally { b.disabled = false; }
+  });
   $('#trip-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = $('#trip-save'); btn.disabled = true; btn.textContent = 'Čuvam…';
@@ -718,6 +751,7 @@ async function refresh(manual) {
 async function load() {
   try {
     S.trips = await getJSON('trips/index.json');
+    try { const gone = sessionStorage.getItem('ski-obrisan'); if (gone) S.trips = S.trips.filter((x) => x.id !== gone); } catch (e) { /* nije bitno */ }
     const want = new URLSearchParams(location.search).get('trip'), t0 = today();
     const all = S.trips.slice();
     S.pending = want && !all.some((x) => x.id === want) ? want : null; // tek sačuvan put, objava na sajtu kasni minut-dva

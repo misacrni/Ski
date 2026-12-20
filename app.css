@@ -566,3 +566,4 @@ details.more[open]>summary::after{content:" ▾"}
 .rc-d.a{border-radius:var(--r-sm) 0 0 var(--r-sm)}
 .rc-d.b{border-radius:0 var(--r-sm) var(--r-sm) 0}
 .rc-d.a.b{border-radius:var(--r-sm)}
+.btn.del{color:var(--piste-red);border-color:color-mix(in srgb,var(--piste-red) 45%,var(--line))}

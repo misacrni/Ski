@@ -75,19 +75,26 @@ def skimap_ime(page):
     return title, rest.split(',')[0].strip()
 
 SKINFO = {}
+NIJE_SKI = re.compile(r'master ?plan|village|base area|real estate|lodging|nordic only', re.I)
 def mape(sid):
-    """Najnovije zimske mape sa skimap.org: prvo PDF, inače slika."""
+    """Najnovije mape za skijanje (tip "downhill") sa skimap.org: prvo PDF, inače slika.
+    Na stranici skijališta posle linka /skimaps/view/ID idu autor, tip mape (npr. "summer", "downhill") i link /skimaps/edit/ID."""
     if not sid: return []
     html = http_text(f'https://skimap.org/skiareas/view/{sid}')
     if not html: return []
     SKINFO[sid] = skimap_ime(html)
     parts = re.split(r'(?=/skimaps/view/\d+)', html)
-    ids = []
+    ski, ostale = [], []
     for seg in parts[1:]:
         m = re.match(r'/skimaps/view/(\d+)', seg)
-        if not m or m.group(1) in ids: continue
-        if LETO.search(seg[:600]): continue
-        ids.append(m.group(1))
+        if not m: continue
+        mid = m.group(1)
+        if mid in ski or mid in ostale: continue
+        e = seg.find('/skimaps/edit/' + mid)
+        txt = re.sub(r'<[^>]+>', ' ', seg[:e] if e > 0 else seg[:2500])
+        if re.search(r'downhill|alpine|piste', txt, re.I): ski.append(mid)
+        elif not LETO.search(txt) and not NIJE_SKI.search(txt): ostale.append(mid)
+    ids = ski or ostale
     out, slika = [], None
     for mid in ids[:4]:
         loc = location(f'https://skimap.org/skimaps/view/{mid}'); time.sleep(0.5)
