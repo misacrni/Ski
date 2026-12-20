@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="app.css?v=20261220c">
+<link rel="stylesheet" href="app.css?v=20261220d">
 </head>
 <body>
 <div class="login" id="login" hidden>
@@ -137,8 +137,10 @@
     <p class="note">Posle čuvanja akcija bira do 5 skijališta i računa ocene, za oko 10 minuta. Prognoza se osvežava svaki dan do kraja puta.</p>
     <label class="fld" for="t-naziv">Naziv</label>
     <input class="txt" id="t-naziv" type="text" required maxlength="60" placeholder="npr. Livigno 2027">
-    <label class="fld" for="t-mesto">Mesto</label>
-    <input class="txt" id="t-mesto" type="text" required maxlength="60" placeholder="npr. Livigno">
+    <label class="fld" for="t-mesto">Skijalište</label>
+    <div class="pick"><input class="txt" id="t-mesto" type="text" required maxlength="60" autocomplete="off" spellcheck="false" placeholder="Počni da kucaš, npr. Livigno" role="combobox" aria-controls="t-mesto-list" aria-expanded="false"><div class="pick-list" id="t-mesto-list" role="listbox" hidden></div></div>
+    <input type="hidden" id="t-sk-id">
+    <p class="small na" id="t-mesto-info">Izaberi iz liste od oko 3.000 skijališta u Evropi. Ono je uvek među prikazanima.</p>
     <fieldset>
       <legend>Smeštaj <span class="na">(šifrovano, vidi ga samo ko ima lozinku)</span></legend>
       <input class="txt" id="t-sm-naziv" type="text" maxlength="80" placeholder="Naziv smeštaja">
@@ -204,7 +206,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="crypto.js?v=20261218b"></script>
-<script src="journal.js?v=20261220c"></script>
-<script src="app.js?v=20261220c"></script>
+<script src="journal.js?v=20261220d"></script>
+<script src="app.js?v=20261220d"></script>
 </body>
 </html>

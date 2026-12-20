@@ -16,5 +16,9 @@
  "min_km": 30,
  "krug_km": 131,
  "max_skijalista": 5,
- "ntfy": "ski-livigno-dm5cba"
+ "ntfy": "ski-livigno-dm5cba",
+ "skijaliste": {
+  "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
+  "naziv": "Livigno"
+ }
 }

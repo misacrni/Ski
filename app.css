@@ -440,3 +440,25 @@ button.piste:disabled{opacity:.6;cursor:progress}
 .fc-t i{margin-left:0;font-size:13px}
 .area-name{overflow-wrap:anywhere}
 .tb-day.one{grid-template-columns:5.6em 1fr}
+
+/* skijališta iz istorije */
+.resorts{margin-top:8px}
+.rs-country{margin:10px 0 4px}
+.rs-ch{font:600 17px var(--display);padding:4px 0;border-bottom:1px solid var(--line)}
+.rs-ch small{font:400 13px var(--text);color:var(--muted)}
+.rs>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;padding:8px 2px;border-bottom:1px dashed var(--line);font-size:14.5px}
+.rs>summary::-webkit-details-marker{display:none}
+.rs-n{font-weight:600}
+.rs-e{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13.5px}
+.rs-d{color:var(--muted);font-size:13px;min-width:4.2em;text-align:right}
+.rs-body{display:grid;gap:3px;padding:8px 10px 10px;font-size:14px;background:var(--soft);border-radius:var(--r-sm);margin:6px 0}
+.rs-links{display:flex;gap:14px;margin-top:4px}
+.tb-info{padding:0 10px 6px;font-size:13.5px}
+.rs-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:2px 0}
+.linkbtn{border:0;background:none;color:var(--glacier);font:600 13.5px var(--text);padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+/* izbor skijališta u obrascu */
+.pick{position:relative}
+.pick-list{position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:4px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:0 8px 24px rgba(13,21,38,.18);max-height:300px;overflow:auto}
+.pick-it{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:15px var(--text);padding:10px 12px;cursor:pointer}
+.pick-it:hover,.pick-it:focus-visible{background:var(--soft)}
+.pick-it small{color:var(--muted)}

@@ -215,9 +215,26 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
         o_t, bod_t, pop = oceni(vals, prof, ('staticki', 'putovanje'))
         izabrana.append({**row, 'vals': vals, 'bodovi': bod_t, 'ocena_staticka': o_s, 'ocena_putovanja': o_t,
                          'popunjeno': pop, 'opis': oznaka(o_t)})
+    # Skijalište koje je organizator izabrao u obrascu uvek je među prikazanima, i kad ne ispunjava uslove.
+    home_id = (T.get('skijaliste') or {}).get('id')
+    if home_id:
+        izabrana = [x for x in izabrana if x['id'] != home_id]
+        odbacena = [x for x in odbacena if x['id'] != home_id]
+        a = next((x for x in areas if x['id'] == home_id), None)
+        if a:
+            pts = acc.get(a['id']) or [[a['lat'], a['lon']]]
+            ck = hashlib.sha1(json.dumps([round(sl, 4), round(so, 4), pts]).encode()).hexdigest()[:16]
+            if ck in CACHE: row = {**a, **CACHE[ck]['row']}; novi[ck] = CACHE[ck]
+            else:
+                row, razlog = ruta(a, pts, sl, so, 999)
+                novi[ck] = {'row': {k: row.get(k) for k in ('voznja_min', 'voznja_km', 'ulaz_lat', 'ulaz_lon', 'napomena')}, 'razlog': razlog}
+            vals = vrednosti(a, prof, dana); vals['voznja'] = row.get('voznja_min')
+            o_s, _, _ = oceni(vrednosti(a, prof, 1), prof)
+            o_t, bod_t, pop = oceni(vals, prof, ('staticki', 'putovanje'))
+            izabrana.append({**row, 'vals': vals, 'bodovi': bod_t, 'ocena_staticka': o_s, 'ocena_putovanja': o_t, 'popunjeno': pop, 'opis': oznaka(o_t), 'glavno': True})
     os.makedirs(tdir + '/data', exist_ok=True)
     json.dump(novi, open(cpath, 'w'), separators=(',', ':'))
-    izabrana.sort(key=lambda x: -x['ocena_putovanja'])
+    izabrana.sort(key=lambda x: (not x.get('glavno'), -x['ocena_putovanja']))
     maxn = int(T.get('max_skijalista', 5))
     sm = [a for a in areas if a.get('skimap')]
     top, ostala, sid_of = [], [], {}
@@ -246,12 +263,12 @@ for pf in sorted(glob.glob('trips/*/putovanje.json')):
         if x['zicare']:
             u = min(x['zicare'], key=lambda q: haversine(q['lat'], q['lon'], x['ulaz_lat'], x['ulaz_lon']))
             x['ulaz'] = u
-    izabrana = top
+    izabrana = sorted(top, key=lambda x: -x['ocena_putovanja'])
     odbacena.sort(key=lambda x: -x['km'])
     print('izabrano:', [(x['name'], x['voznja_min'], x['ocena_putovanja'], len(x.get('zicare', [])), x['mape']) for x in izabrana])
     keep = ['id', 'name', 'prikaz', 'country', 'lat', 'lon', 'bbox', 'ulaz_lat', 'ulaz_lon', 'ulaz', 'km', 'rb', 'vmin', 'vmax', 'spust', 'suma',
             'voznja_min', 'voznja_km', 'napomena', 'ocena_staticka', 'ocena_putovanja', 'opis', 'bodovi', 'vals', 'popunjeno', 'web',
-            'mape', 'skimap_iz', 'zicare']
+            'mape', 'skimap_iz', 'zicare', 'glavno']
     json.dump({'putovanje': T.get('naziv'), 'profil': prof, 'dana': dana, 'max': maxn, 'kriterijumi': K['verzija'],
                'katalog': cat['date'], 'napravljeno': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                'izabrana': [{k: x.get(k) for k in keep} for x in izabrana],

@@ -260,7 +260,7 @@ function renderCards() {
     const a = v.a, sc = shown(v), ds = v.ds, st = ds ? ds.st : stRow(a.id, today());
     const novo = S.ist && ![...skied].some((r) => r && (r.includes(shortName(a.name).toLowerCase()) || shortName(a.name).toLowerCase().includes(r)));
     const head = h('div', {class: 'area-top'}, h('span', {class: 'rank'}, String(i + 1)),
-      h('div', {class: 'area-name'}, a.prikaz, h('div', {class: 'tags'}, h('span', {class: 'tag'}, 'za putovanje ' + a.ocena_putovanja + ', ' + a.opis.toLowerCase()), novo ? h('span', {class: 'tag new'}, 'Novo') : null)),
+      h('div', {class: 'area-name'}, a.prikaz, h('div', {class: 'tags'}, h('span', {class: 'tag'}, 'za putovanje ' + a.ocena_putovanja + ', ' + a.opis.toLowerCase()), novo ? h('span', {class: 'tag new'}, 'Novo') : null, a.glavno ? h('span', {class: 'tag plan'}, 'tvoje skijalište') : null)),
       h('span', {class: 'score ' + scoreCls(sc)}, String(sc)));
     const parts = [head, h('div', {class: 'transfer'}, access(a))];
     parts.push(h('div', {class: 'elev'}, nf(a.vmin) + '–' + nf(a.vmax) + ' m · ' + Math.round(a.km) + ' km staza · vertikala ' + nf(a.vmax - a.vmin) + ' m' + (a.spust ? ' · spust ' + a.spust + ' m' : '')));
@@ -334,6 +334,35 @@ function updateMap() {
   });
 }
 
+/* ---------- katalog skijališta (OpenSkiMap), učitava se tek kad zatreba ---------- */
+let CAT = null;
+const norm = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function loadCatalog() {
+  if (!CAT) CAT = getJSON('katalog/skijalista-evropa.json').then((j) => j.areas.map((r) => { const o = Object.fromEntries(j.fields.map((f, i) => [f, r[i]])); o.q = norm(o.name + ' ' + (o.locality || '')); return o; })).catch(() => { CAT = null; return []; });
+  return CAT;
+}
+const ZEMLJA = {IT: 'Italija', AT: 'Austrija', FR: 'Francuska', CH: 'Švajcarska', DE: 'Nemačka', SI: 'Slovenija', RS: 'Srbija', BA: 'Bosna i Hercegovina', ME: 'Crna Gora', MK: 'Severna Makedonija', BG: 'Bugarska', RO: 'Rumunija', GR: 'Grčka', AD: 'Andora', ES: 'Španija', SK: 'Slovačka', CZ: 'Češka', PL: 'Poljska', NO: 'Norveška', SE: 'Švedska', FI: 'Finska', HR: 'Hrvatska', LI: 'Lihtenštajn'};
+const zemlja = (c) => ZEMLJA[c] || c || 'Ostalo';
+const elevTxt = (a) => (a.vmin != null && a.vmax != null ? nf(a.vmin) + '–' + nf(a.vmax) + ' m' : '');
+function searchCatalog(cat, q) {
+  const n = norm(q); if (n.length < 2) return [];
+  return cat.filter((a) => a.km >= 5 && a.q.includes(n)).sort((x, y) => (y.q.startsWith(n) - x.q.startsWith(n)) || (y.km - x.km)).slice(0, 8);
+}
+function wirePicker() {
+  const inp = $('#t-mesto'), list = $('#t-mesto-list'), info = $('#t-mesto-info');
+  const close = () => { list.hidden = true; inp.setAttribute('aria-expanded', 'false'); };
+  inp.addEventListener('input', async () => {
+    $('#t-sk-id').value = '';
+    const cat = await loadCatalog(), res = searchCatalog(cat, inp.value);
+    list.replaceChildren(...res.map((a) => h('button', {type: 'button', class: 'pick-it', role: 'option', onclick: () => {
+      inp.value = a.name; $('#t-sk-id').value = a.id; close();
+      info.textContent = zemlja(a.country) + ' · ' + Math.round(a.km) + ' km staza · ' + elevTxt(a) + (a.ocena_d != null ? ' · ocena ' + a.ocena_d + ' (društvo), ' + a.ocena_p + ' (porodica)' : '');
+    }}, h('b', null, a.name), h('small', null, ' ' + (a.country || '') + ' · ' + Math.round(a.km) + ' km · ' + elevTxt(a)))));
+    list.hidden = !res.length; inp.setAttribute('aria-expanded', res.length ? 'true' : 'false');
+  });
+  inp.addEventListener('blur', () => setTimeout(close, 200));
+}
+
 /* ---------- putovanja ---------- */
 function renderTrips() {
   const t = today(), admin = isAdmin();
@@ -358,7 +387,8 @@ function openTrip(edit) {
   const P = edit ? S.P : null, b = edit ? (S.trip.base || {}) : {};
   $('#trip-title-d').textContent = edit ? 'Izmeni put' : 'Novi put';
   const set = (id, v) => { $(id).value = v == null ? '' : v; };
-  set('#t-naziv', P && P.naziv); set('#t-mesto', P && P.smestaj && P.smestaj.naziv);
+  set('#t-naziv', P && P.naziv); set('#t-mesto', P && ((P.skijaliste && P.skijaliste.naziv) || (P.smestaj && P.smestaj.naziv))); set('#t-sk-id', P && P.skijaliste && P.skijaliste.id);
+  loadCatalog();
   set('#t-sm-naziv', b.name); set('#t-sm-adresa', b.address); set('#t-sm-ll', b.lat != null ? b.lat + ', ' + b.lon : '');
   set('#t-dolazak', P && P.dolazak); set('#t-odlazak', P && P.odlazak); set('#t-od', P && P.od); set('#t-do', P && P.do);
   set('#t-skola', P && P.skola); set('#t-voznja', (P && P.voznja_max_min) || 90); set('#t-km', (P && P.min_km) || 30); set('#t-broj', (P && P.max_skijalista) || 5);
@@ -379,6 +409,7 @@ async function saveTrip() {
     dolazak: f.dolazak, odlazak: f.odlazak, od: f.od, do: f.do, profil: $('#t-p-dru').checked ? 'drustvo' : 'porodica', skola: v('#t-skola') || undefined,
     voznja_max_min: voznja, min_km: Math.max(5, num(v('#t-km')) || 30), krug_km: Math.max(100, Math.round(voznja * 1.45)), max_skijalista: Math.max(1, Math.min(8, num(v('#t-broj')) || 5)),
     ntfy: (prev && prev.ntfy) || 'ski-' + slug(f.mesto).slice(0, 20) + '-' + rnd(6)};
+  if (v('#t-sk-id')) P.skijaliste = {id: v('#t-sk-id'), naziv: f.mesto};
   const bp = {name: v('#t-sm-naziv') || 'Smeštaj', lat: ll.lat, lon: ll.lon}; if (v('#t-sm-adresa')) bp.address = v('#t-sm-adresa');
   await ghPut(base + 'data/private.enc.json', JSON.stringify(await SkiCrypto.seal({base: bp}, S.dk)) + '\n', 'Smeštaj za ' + f.naziv + ' (šifrovano)');
   const cur = await ghGet('trips/index.json'), idx = (cur.text ? JSON.parse(cur.text) : []).filter((x) => x.id !== id);
@@ -391,6 +422,7 @@ async function saveTrip() {
   return id;
 }
 function wireTrip() {
+  wirePicker();
   $('#trip-new').addEventListener('click', () => openTrip(false));
   $('#trip-cancel').addEventListener('click', () => closeDlg('#trip-dialog'));
   $('#trip-form').addEventListener('submit', async (e) => {
