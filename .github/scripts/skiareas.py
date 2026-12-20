@@ -176,7 +176,7 @@ src.column_dimensions['A'].width = 16; src.column_dimensions['B'].width = 110
 wb.save('katalog/skijalista-evropa.xlsx')
 
 keys = ['id', 'name', 'country', 'lat', 'lon', 'bbox', 'km', 'easy', 'red', 'black', 'rb', 'lifts', 'avg_rise', 'spust',
-        'vmin', 'vmax', 'suma', 'ocena_d', 'ocena_p', 'web']
+        'vmin', 'vmax', 'suma', 'ocena_d', 'ocena_p', 'web', 'skimap', 'locality']
 json.dump({'source': 'OpenSkiMap.org, © OpenStreetMap contributors, ODbL', 'date': today, 'kriterijumi': K['verzija'], 'fields': keys,
            'areas': [[r[k] for k in keys] for r in rows]}, open('katalog/skijalista-evropa.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(access, open('katalog/pristupne-tacke.json', 'w'), separators=(',', ':'))

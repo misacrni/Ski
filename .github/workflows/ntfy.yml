@@ -33,15 +33,16 @@ jobs:
           if [ "$EVENT" = "push" ] && [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' && git cat-file -e "$BEFORE" 2>/dev/null; then
             files=$(git diff --name-only "$BEFORE" HEAD -- 'trips/*/data/notify.json')
           else
-            active=$(jq -r '[.[] | select(.active)][0].id // .[0].id' trips/index.json)
+            active=$(jq -r '[.[] | select(.active)][0].id // .[-1].id' trips/index.json)
             files="trips/$active/data/notify.json"
           fi
           [ -z "$files" ] && { echo "Nema nove poruke."; exit 0; }
           for f in $files; do
             [ -f "$f" ] || continue
             trip=$(dirname "$(dirname "$f")")
-            topic=$(jq -r '.ntfy // empty' "$trip/trip.json")
-            if ! echo "$topic" | grep -qE '^[A-Za-z0-9_-]{6,64}$'; then echo "Nema ispravne ntfy teme u $trip/trip.json"; continue; fi
+            topic=$(jq -r '.ntfy // empty' "$trip/putovanje.json" 2>/dev/null || true)
+            [ -z "$topic" ] && topic=$(jq -r '.ntfy // empty' "$trip/trip.json" 2>/dev/null || true)
+            if ! echo "$topic" | grep -qE '^[A-Za-z0-9_-]{6,64}$'; then echo "Nema ispravne ntfy teme za $trip"; continue; fi
             jq --arg topic "$topic" '{
                 topic: $topic,
                 title: ((.title // "Ski plan") | tostring | .[0:120]),

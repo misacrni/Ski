@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['trips/*/putovanje.json', '.github/scripts/putovanje.py', '.github/scripts/ocena.py']
+    paths: ['trips/*/putovanje.json']
 
 permissions:
   contents: write
@@ -25,11 +25,13 @@ jobs:
         run: pip install --quiet openpyxl
       - name: Izaberi skijališta i oceni
         run: python3 .github/scripts/putovanje.py
+      - name: Prognoza za aktuelna putovanja
+        run: python3 .github/scripts/vreme.py
       - name: Sačuvaj u repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add trips/*/data/kandidati.json trips/*/kandidati.xlsx
+          for f in trips/*/data/kandidati.json trips/*/data/rute-kes.json trips/*/data/vreme.json trips/*/kandidati.xlsx; do [ -f "$f" ] && git add "$f"; done; true
           if git diff --cached --quiet; then echo "Nema promena."; exit 0; fi
           git commit -m "Putovanje: skijališta i ocena osveženi"
           git pull --rebase origin main

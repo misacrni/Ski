@@ -135,5 +135,70 @@
    "opis": "Računa aplikacija iz tvoje istorije posle otključavanja. Ne upisuje se u javne fajlove."
   }
  ],
- "izbacieno": "Veštački sneg (u OSM-u ucrtan za oko 1% skijališta), priprema staza, gužva, tip žičara i ostali kriterijumi bez pouzdanog izvora."
+ "izbacieno": "Veštački sneg (u OSM-u ucrtan za oko 1% skijališta), priprema staza, gužva, tip žičara i ostali kriterijumi bez pouzdanog izvora.",
+ "dan": [
+  {
+   "id": "nebo",
+   "naziv": "Nebo",
+   "w": 35,
+   "nivoi": {
+    "A": 100,
+    "B": 75,
+    "C": 50,
+    "D": 25,
+    "E": 0
+   },
+   "opis": "A sunčano, B malo oblaka, C oblačno, D sneg ili magla, E kiša (Open-Meteo)."
+  },
+  {
+   "id": "otvoreno",
+   "naziv": "Otvorene staze (%)",
+   "w": 25,
+   "pragovi": [
+    90,
+    75,
+    50,
+    25
+   ],
+   "vise_je_bolje": true,
+   "opis": "Otvoreni km od ukupnih, iz izveštaja skijališta (Claude, tokom dana skijanja)."
+  },
+  {
+   "id": "vetar",
+   "naziv": "Vetar (km/h)",
+   "w": 20,
+   "pragovi": [
+    20,
+    35,
+    50,
+    70
+   ],
+   "vise_je_bolje": false,
+   "opis": "Najjači vetar tog dana na srednjoj visini skijališta (Open-Meteo)."
+  },
+  {
+   "id": "temperatura",
+   "naziv": "Temperatura (°C)",
+   "w": 10,
+   "opis": "Prosek najviše i najniže na srednjoj visini: od -10 do -3 je 100, do -15 ili do 0 je 75, ispod -15 ili do +3 je 50, do +6 je 25, toplije 0."
+  },
+  {
+   "id": "sneg",
+   "naziv": "Sneg na vrhu (cm)",
+   "w": 10,
+   "pragovi": [
+    100,
+    60,
+    30,
+    15
+   ],
+   "vise_je_bolje": true,
+   "opis": "Iz izveštaja skijališta (Claude, tokom dana skijanja)."
+  }
+ ],
+ "ocena_dana": {
+  "skijaliste": 0.35,
+  "uslovi": 0.65,
+  "opis": "Ocena dana = 0,35 × ocena za putovanje + 0,65 × uslovi tog dana. Bez prognoze nema ocene dana, a zatvoreno skijalište dobija 0."
+ }
 }

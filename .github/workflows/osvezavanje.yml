@@ -1,0 +1,36 @@
+# Svaki dan ujutru i popodne: prognoza (Open-Meteo) za izabrana skijališta aktuelnih putovanja,
+# od 7 dana pre skijanja do kraja puta. Stanje staza i žičara tokom dana skijanja upisuje Claude (data/stanje.json).
+name: Osvežavanje prognoze
+
+on:
+  schedule:
+    - cron: '17 4,14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/scripts/vreme.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: osvezavanje
+  cancel-in-progress: false
+
+jobs:
+  vreme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prognoza
+        run: python3 .github/scripts/vreme.py
+      - name: Sačuvaj u repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in trips/*/data/vreme.json; do [ -f "$f" ] && git add "$f"; done; true
+          if git diff --cached --quiet; then echo "Nema promena."; exit 0; fi
+          git commit -m "Prognoza: osveženo"
+          git pull --rebase origin main
+          git push
