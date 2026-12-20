@@ -1,0 +1,23 @@
+{
+ "verzija": 2,
+ "naziv": "Kopaonik s klincima",
+ "smestaj": {
+  "naziv": "Kopaonik",
+  "lat": 43.29,
+  "lon": 20.81
+ },
+ "dolazak": "2027-02-05",
+ "odlazak": "2027-02-07",
+ "od": "2027-02-06",
+ "do": "2027-02-07",
+ "profil": "porodica",
+ "voznja_max_min": 90,
+ "min_km": 30,
+ "krug_km": 131,
+ "max_skijalista": 5,
+ "ntfy": "ski-kopaonik-hgiuwv",
+ "skijaliste": {
+  "id": "7c478a9b3d9ba0858ac132f6ba5582c32f64b2c4",
+  "naziv": "Kopaonik"
+ }
+}
