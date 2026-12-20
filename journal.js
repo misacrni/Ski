@@ -859,8 +859,8 @@ function resortInfo(a, st) {
   if (a.ocena_d != null) L.push(h('div', null, 'Ocena za jedan dan: društvo ' + a.ocena_d + ', porodica ' + a.ocena_p));
   if (st) L.push(h('div', null, 'Kod tebe: ' + pl(st.days, 'dan', 'dana', 'dana') + ', ' + (st.first.slice(0, 4) === st.last.slice(0, 4) ? st.first.slice(0, 4) : st.first.slice(0, 4) + '–' + st.last.slice(0, 4)) + (st.fam ? ', od toga sa porodicom ' + st.fam : '')));
   const links = h('div', {class: 'rs-links'});
-  if (a.skimap) links.append(h('a', {href: 'https://skimap.org/skiareas/view/' + a.skimap, target: '_blank', rel: 'noopener'}, 'Mape staza'));
-  if (/^https?:\/\//.test(a.web || '')) links.append(h('a', {href: a.web, target: '_blank', rel: 'noopener'}, 'Sajt'));
+  if (a.skimap) links.append(h('a', {href: 'https://skimap.org/skiareas/view/' + a.skimap, target: '_blank', rel: 'noopener noreferrer'}, 'Mape staza'));
+  if (/^https?:\/\//.test(a.web || '')) links.append(h('a', {href: a.web, target: '_blank', rel: 'noopener noreferrer'}, 'Sajt'));
   if (links.childNodes.length) L.push(links);
   return L;
 }

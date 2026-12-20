@@ -121,6 +121,10 @@ def mape(sid, ime=''):
         if not loc: continue
         if loc.startswith('/'): loc = 'https://skimap.org' + loc
         pr = proveri(loc); print('mapa', mid, loc, pr)
+        if 'image' in pr.get('tip', ''):  # neki serveri ne daju slike kad link dolazi sa drugog sajta (Referer)
+            try:
+                with urllib.request.urlopen(urllib.request.Request(loc, headers=dict(UA, Referer='https://misacrni.github.io/', Range='bytes=0-1023')), timeout=30) as r: print('  sa Referer:', r.status)
+            except Exception as e: print('  sa Referer:', e)
         if not pr.get('ok') or 'html' in pr.get('tip', ''): continue  # fajl se ne otvara: sledeća mapa
         if loc.lower().split('?')[0].endswith('.pdf') or 'pdf' in pr.get('tip', ''):
             out.append({'url': loc, 'tip': 'pdf', 'skimap': mid, 'mb': pr.get('mb')}); break

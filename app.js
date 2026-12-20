@@ -23,7 +23,7 @@ function h(tag, props, ...kids) {
 }
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const safeUrl = (u) => (/^https?:\/\//.test(String(u || '')) ? String(u) : null);
-const ext = (u, text, cls) => (safeUrl(u) ? h('a', {class: cls || null, href: safeUrl(u), target: '_blank', rel: 'noopener'}, text) : null);
+const ext = (u, text, cls) => (safeUrl(u) ? h('a', {class: cls || null, href: safeUrl(u), target: '_blank', rel: 'noopener noreferrer'}, text) : null);
 const num = (x) => Number(x) || 0;
 
 /* ---------- datumi ---------- */
@@ -318,8 +318,8 @@ function updateMap() {
     const a = v.a, q = nearestLift(a); if (!q) return;
     const sc = shown(v);
     const html = '<div class="pin ' + scoreCls(sc) + '"><span class="dot">' + sc + '</span><span class="lbl' + (i < 3 ? '' : ' minor') + '">' + esc(shortName(a.prikaz)) + '</span></div>';
-    const pop = '<b>' + esc(a.prikaz) + '</b>, ocena ' + sc + '<br>' + esc(access(a)) + '<br><a href="' + esc(routeUrl(q)) + '" target="_blank" rel="noopener">🧭 Ruta</a> &nbsp; ' +
-      ((a.mape || [])[0] ? '<a href="' + esc(a.mape[0].url) + '" target="_blank" rel="noopener">📄 Mapa</a> &nbsp; ' : '') + '<a href="#skijaliste-' + esc(a.id) + '">Detalji</a>';
+    const pop = '<b>' + esc(a.prikaz) + '</b>, ocena ' + sc + '<br>' + esc(access(a)) + '<br><a href="' + esc(routeUrl(q)) + '" target="_blank" rel="noopener noreferrer">🧭 Ruta</a> &nbsp; ' +
+      ((a.mape || [])[0] ? '<a href="' + esc(a.mape[0].url) + '" target="_blank" rel="noopener noreferrer">📄 Mapa</a> &nbsp; ' : '') + '<a href="#skijaliste-' + esc(a.id) + '">Detalji</a>';
     L.marker([q.lat, q.lon], {icon: L.divIcon({className: 'pin-wrap', html: html, iconSize: [0, 0], iconAnchor: [0, 0]}), zIndexOffset: i < 3 ? 500 : 0}).bindPopup(pop).addTo(S.layer);
   });
 }
