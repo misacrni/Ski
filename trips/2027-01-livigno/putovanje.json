@@ -16,5 +16,6 @@
  "min_km": 30,
  "krug_km": 130,
  "max_skijalista": 5,
- "ntfy": "ski-livigno-dm5cba"
+ "ntfy": "ski-livigno-dm5cba",
+ "osvezavanje_od": "2027-01-03"
 }

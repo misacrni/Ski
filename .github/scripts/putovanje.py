@@ -111,7 +111,12 @@ def lifts_for(ids):
     if LIFTS is None:
         path = sys.argv[1] if len(sys.argv) > 1 and os.path.exists(sys.argv[1]) else '/tmp/lifts.geojson'
         if not os.path.exists(path):
-            print('preuzimam lifts.geojson'); urllib.request.urlretrieve('https://tiles.openskimap.org/geojson/lifts.geojson', path)
+            print('preuzimam lifts.geojson')
+            with urllib.request.urlopen(urllib.request.Request('https://tiles.openskimap.org/geojson/lifts.geojson', headers=UA), timeout=300) as r, open(path, 'wb') as f:
+                while True:
+                    b = r.read(1 << 20)
+                    if not b: break
+                    f.write(b)
         LIFTS = json.load(open(path)).get('features', [])
     out = {i: [] for i in ids}
     for lf in LIFTS:
