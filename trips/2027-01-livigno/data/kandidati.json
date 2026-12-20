@@ -1,0 +1,490 @@
+{
+ "putovanje": "Livigno 2027",
+ "profil": "porodica",
+ "dana": 8,
+ "kriterijumi": "2026-12-20",
+ "katalog": "2026-12-20",
+ "napravljeno": "2026-12-20T02:28Z",
+ "izabrana": [
+  {
+   "id": "4c87ad2b81e6af13513c56907fa5850c59fa5e32",
+   "name": "Livigno",
+   "country": "IT",
+   "lat": 46.5272,
+   "lon": 10.12829,
+   "ulaz_lat": 46.5445,
+   "ulaz_lon": 10.1427,
+   "km": 81.9,
+   "rb": 55.9,
+   "vmin": 1811,
+   "vmax": 2791,
+   "spust": 313,
+   "suma": 19,
+   "voznja_min": 2,
+   "voznja_km": 1,
+   "ocena_staticka": 62,
+   "ocena_putovanja": 69,
+   "opis": "Dobro",
+   "bodovi": {
+    "vertikala": 50,
+    "dovoljno": 75,
+    "vrh": 75,
+    "spust": 25,
+    "suma": 25,
+    "voznja": 100,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 980,
+    "dovoljno": 1.02,
+    "vrh": 2791,
+    "spust": 313,
+    "suma": 19,
+    "voznja": 2
+   },
+   "popunjeno": 0.94,
+   "web": "https://www.skipasslivigno.com/"
+  },
+  {
+   "id": "d45b83e0e69c153a4880dd640f9e6c00a53401a7",
+   "name": "Bormio Ski",
+   "country": "IT",
+   "lat": 46.45006,
+   "lon": 10.38808,
+   "ulaz_lat": 46.4692,
+   "ulaz_lon": 10.3593,
+   "km": 30.8,
+   "rb": 24.2,
+   "vmin": 1197,
+   "vmax": 3010,
+   "spust": 532,
+   "suma": 44,
+   "voznja_min": 50,
+   "voznja_km": 38,
+   "ocena_staticka": 100,
+   "ocena_putovanja": 60,
+   "opis": "Dobro",
+   "bodovi": {
+    "vertikala": 100,
+    "dovoljno": 0,
+    "vrh": 100,
+    "spust": 100,
+    "suma": 100,
+    "voznja": 25,
+    "nove": null
+   },
+   "vals": {
+    "vertikala": 1813,
+    "dovoljno": 0.39,
+    "vrh": 3010,
+    "spust": 532,
+    "suma": 44,
+    "voznja": 50
+   },
+   "popunjeno": 0.94,
+   "web": "https://www.bormioski.eu/"
+  }
+ ],
+ "odbacena": [
+  {
+   "id": "0eb3f505504a5f672bc64284d65ed75802b3de95",
+   "name": "Ski Arlberg",
+   "country": "AT",
+   "km": 275.4,
+   "voznja_min": 138,
+   "razlog": "vožnja 138 min, više od 60"
+  },
+  {
+   "id": "4ae9b0cba5454d6f0921bf413c33a267f1d63cca",
+   "name": "Arosa Lenzerheide",
+   "country": "CH",
+   "km": 159.3,
+   "voznja_min": 136,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "7c2f2690d339d9df6f820e7c6e596a9b0ba3dce5",
+   "name": "Silvretta Arena Ischgl/Samnaun",
+   "country": "AT",
+   "km": 154.1,
+   "voznja_min": 213,
+   "razlog": "vožnja 213 min, više od 60"
+  },
+  {
+   "id": "e587928ea763f20b3232a5069c5d2438d09b6908",
+   "name": "Serfaus Fiss Ladis",
+   "country": "AT",
+   "km": 149.3,
+   "voznja_min": 221,
+   "razlog": "vožnja 221 min, više od 60"
+  },
+  {
+   "id": "e61adbd637839187e907618f82887995b324f482",
+   "name": "Silvretta Montafon",
+   "country": "AT",
+   "km": 125.6,
+   "voznja_min": 173,
+   "razlog": "vožnja 173 min, više od 60"
+  },
+  {
+   "id": "d5ff708ce6a4ab382afaeb81310e7317494b6fbb",
+   "name": "Laax",
+   "country": "CH",
+   "km": 122.5,
+   "voznja_min": 163,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "c5107fc2eb3f59b23211a3251a229b06d36f765c",
+   "name": "Lech/Zürs",
+   "country": "AT",
+   "km": 119.5,
+   "voznja_min": 167,
+   "razlog": "vožnja 167 min, više od 60"
+  },
+  {
+   "id": "95d07bbe7b52066bdd3653541ed114ac6d24ca93",
+   "name": "Kleinwalsertal-Oberstdorf",
+   "country": "AT",
+   "km": 107.8,
+   "voznja_min": 218,
+   "razlog": "vožnja 218 min, više od 60"
+  },
+  {
+   "id": "78e5f98d8527df7216b08962f372659abcd4f711",
+   "name": "Sölden",
+   "country": "AT",
+   "km": 105.1,
+   "voznja_min": 200,
+   "razlog": "vožnja 200 min, više od 60"
+  },
+  {
+   "id": "66e672470add74c3e6a2bd8d4c1bb07cc4721728",
+   "name": "St. Anton/St. Christoph/Stuben",
+   "country": "AT",
+   "km": 99.0,
+   "voznja_min": 139,
+   "razlog": "vožnja 139 min, više od 60"
+  },
+  {
+   "id": "60bf2e0677cb20240633a22d4f82730130629872",
+   "name": "Stubai",
+   "country": "AT",
+   "km": 94.1,
+   "voznja_min": 170,
+   "razlog": "vožnja 170 min, više od 60"
+  },
+  {
+   "id": "df4c0541e78ace196a344e169cb23e9464c26224",
+   "name": "Obersaxen",
+   "country": "CH",
+   "km": 91.5,
+   "voznja_min": 172,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "da710e6cc602f54dfb5e724d4758c5fb5384c8d6",
+   "name": "Skigebiet Damüls-Mellau-Faschina",
+   "country": "AT",
+   "km": 89.1,
+   "voznja_min": 279,
+   "razlog": "vožnja 279 min, više od 60"
+  },
+  {
+   "id": "403c8d67ddd348bfa3f7d02c6c21163479964926",
+   "name": "Parsenn",
+   "country": "CH",
+   "km": 79.2,
+   "voznja_min": 117,
+   "razlog": "vožnja 117 min, više od 60"
+  },
+  {
+   "id": "f83cb97ace9308e949a7638a1922ba589f5cc40d",
+   "name": "Skigebiet Damüls-Mellau",
+   "country": "AT",
+   "km": 75.8,
+   "voznja_min": 192,
+   "razlog": "vožnja 192 min, više od 60"
+  },
+  {
+   "id": "f94a892361e284e65c670fa761f010ba207ff189",
+   "name": "Obergurgl-Hochgurgl",
+   "country": "AT",
+   "km": 66.3,
+   "voznja_min": 176,
+   "razlog": "vožnja 176 min, više od 60"
+  },
+  {
+   "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
+   "name": "Corviglia",
+   "country": "CH",
+   "km": 65.9,
+   "voznja_min": 99,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "4f8cc7c822ff08fe15a457cfd10dacbe603a16cf",
+   "name": "Damüls",
+   "country": "AT",
+   "km": 59.5,
+   "voznja_min": 188,
+   "razlog": "vožnja 188 min, više od 60"
+  },
+  {
+   "id": "fd830ae87b04dcc7ab252d9b7f21cb21029dd61f",
+   "name": "Campiglio Dolomiti di Brenta",
+   "country": "IT",
+   "km": 57.7,
+   "voznja_min": 175,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "ac19567d24dc4579c52d9eeef24309e3665dfa89",
+   "name": "Hochoetz-Kühtai",
+   "country": "AT",
+   "km": 57.1,
+   "voznja_min": 136,
+   "razlog": "vožnja 136 min, više od 60"
+  },
+  {
+   "id": "bffad13dcc96a8c292c819dc670726b0be3a7f5d",
+   "name": "Ponte di Legno - Passo Tonale",
+   "country": "IT",
+   "km": 56.4,
+   "voznja_min": 118,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "99f28adeace732787655c845a53fcce7ab4b8129",
+   "name": "Stubaier Gletscher",
+   "country": "AT",
+   "km": 55.0,
+   "voznja_min": 197,
+   "razlog": "vožnja 197 min, više od 60"
+  },
+  {
+   "id": "f9d49079770850663f3c200a1956a203489c57ac",
+   "name": "Flumserberg",
+   "country": "CH",
+   "km": 53.4,
+   "voznja_min": 162,
+   "razlog": "vožnja 162 min, više od 60"
+  },
+  {
+   "id": "8209eb8445fb31f73b7de8b2a3c022ea8d2cdf3b",
+   "name": "Brandnertal – Brand/​Bürserberg",
+   "country": "AT",
+   "km": 49.5,
+   "voznja_min": 164,
+   "razlog": "vožnja 164 min, više od 60"
+  },
+  {
+   "id": "29248afecbb89253d31145bb08025956c1bfb71a",
+   "name": "Warth-Schröcken",
+   "country": "AT",
+   "km": 48.9,
+   "voznja_min": 205,
+   "razlog": "vožnja 205 min, više od 60"
+  },
+  {
+   "id": "2cbe407409b5340a8a35266314043918b4f7526f",
+   "name": "Savognin",
+   "country": "CH",
+   "km": 44.1,
+   "voznja_min": 110,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f",
+   "name": "Nauders Bergkastel",
+   "country": "AT",
+   "km": 43.6,
+   "voznja_min": 137,
+   "razlog": "vožnja 137 min, više od 60"
+  },
+  {
+   "id": "c9f7bd1feef91e49dbdae4831ed347243b5dfa33",
+   "name": "Scuol Motta Naluns",
+   "country": "CH",
+   "km": 43.4,
+   "voznja_min": 134,
+   "razlog": "vožnja 134 min, više od 60"
+  },
+  {
+   "id": "29b30f99e12f6399919a7bbd34ab3ad948bf6ede",
+   "name": "Folgarida-Marilleva",
+   "country": "IT",
+   "km": 42.0,
+   "voznja_min": 154,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "13756027a3c85c2f3e1b8742865baa4f2469a277",
+   "name": "Corvatsch-Furtschellas",
+   "country": "CH",
+   "km": 39.6,
+   "voznja_min": 106,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "fe93095197fc1a4226c781072a9ce1c877bc18b2",
+   "name": "Aprica",
+   "country": "IT",
+   "km": 37.8,
+   "voznja_min": 81,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "3c30eddac708122c98a1ad904d7a67fc8499b342",
+   "name": "Pizol",
+   "country": "CH",
+   "km": 36.7,
+   "voznja_min": 228,
+   "razlog": "vožnja 228 min, više od 60"
+  },
+  {
+   "id": "f3b4e79c767462bfb7b253fd94d2840cc52d7e1a",
+   "name": "Hochzeiger",
+   "country": "AT",
+   "km": 36.7,
+   "voznja_min": 141,
+   "razlog": "vožnja 141 min, više od 60"
+  },
+  {
+   "id": "fb20868f99b43dbfe8cf7195c47619680ac21f37",
+   "name": "See",
+   "country": "AT",
+   "km": 36.5,
+   "voznja_min": 173,
+   "razlog": "vožnja 173 min, više od 60"
+  },
+  {
+   "id": "9159a8a28bc8accd268e8eeb330ae53c379b1391",
+   "name": "Skigebiet Diedamskopf",
+   "country": "AT",
+   "km": 36.0,
+   "voznja_min": 219,
+   "razlog": "vožnja 219 min, više od 60"
+  },
+  {
+   "id": "a12bb085d8e841022904dbed3e471f4088c8caff",
+   "name": "Kühtai",
+   "country": "AT",
+   "km": 34.7,
+   "voznja_min": 148,
+   "razlog": "vožnja 148 min, više od 60"
+  },
+  {
+   "id": "64aee63c9ac051c8e37df33f4bc3e5549876880d",
+   "name": "Paganella, Area sciistica Andalo Fai della Paganella",
+   "country": "IT",
+   "km": 33.9,
+   "voznja_min": 184,
+   "razlog": "vožnja 184 min, više od 60"
+  },
+  {
+   "id": "696bb1ffa7c5cbea2123abdb0821791dfaaad100",
+   "name": "Chäserrugg-Alt St. Johann",
+   "country": "CH",
+   "km": 33.2,
+   "voznja_min": 146,
+   "razlog": "vožnja 146 min, više od 60"
+  },
+  {
+   "id": "a69a57ca1f64eda684455dfe6c096108b9b5dee7",
+   "name": "Schnalstal",
+   "country": "IT",
+   "km": 32.6,
+   "voznja_min": 130,
+   "razlog": "vožnja 130 min, više od 60"
+  },
+  {
+   "id": "5b89c3ba88e8c1263685a34ee3ddeea390a37874",
+   "name": "Kappl",
+   "country": "AT",
+   "km": 32.5,
+   "voznja_min": 142,
+   "razlog": "vožnja 142 min, više od 60"
+  },
+  {
+   "id": "3fe9a6b2c3b2fddc054259af7b561d7d91f7b9f0",
+   "name": "Skiarea Valchiavenna Madesimo/Campodolcino",
+   "country": "IT",
+   "km": 32.3,
+   "voznja_min": 154,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "45625a91e8f6714ebecb456492ca9e39b1bc677b",
+   "name": "Sulden",
+   "country": "IT",
+   "km": 32.1,
+   "voznja_min": 112,
+   "razlog": "vožnja 112 min, više od 60"
+  },
+  {
+   "id": "8a5063e32476ab3ab529dd524a0debe563e08f28",
+   "name": "Skigebiet Fellhorn/Kanzelwand",
+   "country": "DE",
+   "km": 31.5,
+   "voznja_min": 265,
+   "razlog": "vožnja 265 min, više od 60"
+  },
+  {
+   "id": "2826e74d5f33a0bd943b7353dcda7e1419c36ace",
+   "name": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast",
+   "country": "CH",
+   "km": 30.9,
+   "voznja_min": 190,
+   "razlog": "ruta ide preko prevoja Forcola di Livigno, zatvorenog zimi"
+  },
+  {
+   "id": "f1ae030e9b17ac258bb0eb30a0f769106518dfcd",
+   "name": "Pitztaler Gletscher",
+   "country": "AT",
+   "km": 30.8,
+   "voznja_min": 176,
+   "razlog": "vožnja 176 min, više od 60"
+  },
+  {
+   "id": "1bba0722fca7212bd8f83bb2be93a17087299287",
+   "name": "Kaunertaler Gletscher",
+   "country": "IT",
+   "km": 30.7,
+   "voznja_min": 162,
+   "razlog": "vožnja 162 min, više od 60"
+  },
+  {
+   "id": "c880b001fe8a065af66fca1a93ea7ce3d62e546a",
+   "name": "Jakobshorn",
+   "country": "CH",
+   "km": 30.7,
+   "voznja_min": 121,
+   "razlog": "vožnja 121 min, više od 60"
+  },
+  {
+   "id": "3ab1f00071a8139f49182b9e7e68ecd37c35ecfc",
+   "name": "Sonnenkopf",
+   "country": "AT",
+   "km": 30.5,
+   "voznja_min": 150,
+   "razlog": "vožnja 150 min, više od 60"
+  },
+  {
+   "id": "0f17e89de28821511c59e184dd520b7d6aea6a51",
+   "name": "Galtür",
+   "country": "AT",
+   "km": 30.3,
+   "voznja_min": 160,
+   "razlog": "vožnja 160 min, više od 60"
+  },
+  {
+   "id": "21def33c68a75c001d3342fc3e711e0f1e997637",
+   "name": "Skigebiet Heuberg Arena/Walmendingerhorn",
+   "country": "AT",
+   "km": 30.3,
+   "voznja_min": 247,
+   "razlog": "vožnja 247 min, više od 60"
+  }
+ ]
+}
