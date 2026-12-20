@@ -1,9 +1,10 @@
-# Svaki dan ujutru i popodne: prognoza (Open-Meteo) za izabrana skijališta putovanja koja nisu završena. Stanje staza i žičara tokom dana skijanja upisuje Claude (data/stanje.json).
+# Svaki dan u 5 i u 15 h (Beograd): prognoza (Open-Meteo) za izabrana skijališta putovanja koja nisu završena. Stanje staza i žičara tokom dana skijanja upisuje Claude (data/stanje.json).
+# GitHub zakazane akcije zna da zakasni satima ili da preskoči, pa se akcija pokreće svakog sata, a prognoza se preuzima samo ako termin 5 ili 15 h još nije odrađen.
 name: Osvežavanje prognoze
 
 on:
   schedule:
-    - cron: '17 4,14 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -22,9 +23,31 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Da li je termin već odrađen
+        id: termin
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "radi=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import glob, json, datetime as dt
+          from zoneinfo import ZoneInfo
+          tz = ZoneInfo('Europe/Belgrade'); now = dt.datetime.now(tz)
+          slots = [now.replace(hour=h, minute=0, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h in (5, 15)]
+          last = max(x for x in slots if x <= now)
+          danas = now.date().isoformat(); radi = 0
+          for f in glob.glob('trips/*/putovanje.json'):
+              P = json.load(open(f))
+              if not P.get('do') or P['do'] < danas: continue
+              try: izd = json.load(open(f.replace('putovanje.json', 'data/vreme.json'))).get('izdato', '')
+              except Exception: izd = ''
+              t = dt.datetime.strptime(izd, '%Y-%m-%dT%H:%MZ').replace(tzinfo=dt.timezone.utc) if izd else None
+              if not t or t < last: radi = 1
+          print('radi=%d' % radi)
+          PY
       - name: Prognoza
+        if: steps.termin.outputs.radi == '1'
         run: python3 .github/scripts/vreme.py
       - name: Sačuvaj u repo
+        if: steps.termin.outputs.radi == '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
