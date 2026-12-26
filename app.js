@@ -764,6 +764,16 @@ async function checkVersion() {
   } catch (e) { /* bez veze: ostaje trenutna verzija */ }
   return false;
 }
+/* Podeli aplikaciju: link na izabrano putovanje i tema za obaveštenja. Lozinka se ne šalje: daje se posebno. */
+async function shareApp() {
+  const url = location.origin + location.pathname + '?trip=' + encodeURIComponent(S.trip.id), P = S.P || {};
+  const topic = P.ntfy || (S.trip && S.trip.ntfy);
+  const text = (P.naziv || S.trip.naziv || 'Ski plan') + (P.od ? ' (' + dm(P.od) + '–' + dm(P.do) + ')' : '') + ': plan po danima, prognoza, sneg i mape staza.\n' +
+    'Lozinku dobijaš posebno. Na telefonu: Podeli → Dodaj na početni ekran.' + (topic ? '\nObaveštenja: aplikacija ntfy, tapni + i upiši temu ' + topic : '');
+  if (navigator.share) { try { await navigator.share({title: 'Ski plan', text: text, url: url}); } catch (e) { /* odustao */ } return; }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('Poruka sa linkom je kopirana, nalepi je u WhatsApp ili Viber.'); }
+  catch (e) { toast('Link: ' + url); }
+}
 async function refresh(manual) {
   const btn = $('#refresh');
   if (S.busy) return; S.busy = true; btn.disabled = true; btn.classList.add('spin');
@@ -824,11 +834,12 @@ async function load() {
   }
   wireJournal(); wireTrip(); wirePlan(); wireKatalog(); wireAdmin(); renderAll(); renderAdmin(); initMap(); tabs();
   if (typeof autoRepair === 'function') autoRepair().then(() => (typeof autoRenovo === 'function' ? autoRenovo() : null));
-  $('#refresh').hidden = false;
+  $('#refresh').hidden = false; $('#share-app').hidden = false;
   // Novi put: čekaj da se pojavi na sajtu, pa da akcija izračuna skijališta.
   if (S.pending) { const iv = setInterval(async () => { const l = await getJSON('trips/index.json').catch(() => null); if (l && l.some((x) => x.id === S.pending)) { clearInterval(iv); location.reload(); } }, 20000); }
   else if (!S.k && today() <= S.P.do) { const iv = setInterval(async () => { await refresh(false); if (S.k) clearInterval(iv); }, 30000); }
   $('#refresh').addEventListener('click', () => refresh(true));
+  $('#share-app').addEventListener('click', shareApp);
   setTimeout(checkVersion, 1500);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - (S.checked || 0) > 6e5) refresh(false); });
 }
