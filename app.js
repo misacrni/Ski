@@ -4,7 +4,17 @@
 
 const DOW = ['ned', 'pon', 'uto', 'sre', 'čet', 'pet', 'sub'];
 const NEBO = {A: ['☀️', 'sunčano'], B: ['🌤️', 'malo oblaka'], C: ['☁️', 'oblačno'], D: ['🌨️', 'sneg ili magla'], E: ['🌧️', 'kiša']};
-const WMO = (c) => (c == null ? '' : c === 0 ? '☀️' : c === 1 ? '🌤️' : c === 2 ? '⛅' : c === 3 ? '☁️' : c === 45 || c === 48 ? '🌫️' : c >= 51 && c <= 57 ? '🌦️' : c >= 61 && c <= 67 ? '🌧️' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? '🌨️' : c >= 80 && c <= 82 ? '🌦️' : c >= 95 ? '⛈️' : '☁️');
+const WMO = (c) => (c == null ? '' : c === 0 ? '☀️' : c === 1 ? '🌤️' : c === 2 ? '⛅' : c === 3 ? '☁️' : c === 45 || c === 48 ? '☁️' : c >= 51 && c <= 57 ? '🌦️' : c >= 61 && c <= 67 ? '🌧️' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? '🌨️' : c >= 80 && c <= 82 ? '🌦️' : c >= 95 ? '⛈️' : '☁️');
+/* Magla: Apple-ov emoji za maglu izgleda kao prazan sivi kvadrat, pa je ikonica nacrtana: oblak sa trakama magle. */
+function wxIcon(c) {
+  if (c !== 45 && c !== 48) return WMO(c);
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 64 64'); svg.setAttribute('class', 'wxi'); svg.setAttribute('aria-hidden', 'true');
+  const add = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); };
+  add('path', {d: 'M18 38a11 11 0 0 1 1.6-21.9A15 15 0 0 1 48 20a9 9 0 0 1-1 18z', fill: '#e3e8ee', stroke: '#b8c2cc', 'stroke-width': '2'});
+  [[8, 46, 52], [14, 54, 58], [6, 62, 44]].forEach(([x1, y, x2]) => add('line', {x1, y1: y - 2, x2, y2: y - 2, stroke: '#9aa7b4', 'stroke-width': '5', 'stroke-linecap': 'round'}));
+  return svg;
+}
 const LIFT = {gondola: 'kabinska', chair_lift: 'sedežnica', drag_lift: 'vučnica', 't-bar': 'sidro', platter: 'tanjir', cable_car: 'žičara', funicular: 'uspinjača', mixed_lift: 'kombinovana', rope_tow: 'uže'};
 const S = {trips: [], trip: null, base: '', P: null, k: null, w: null, st: null, kr: null, sel: null, map: null, layer: null, lock: null, dk: null, dkRaw: null, priv: null, ist: null, log: null, checked: 0, busy: false};
 
@@ -186,7 +196,7 @@ function renderStrip() {
     const name = pa.length ? pa.map((x) => shortName(x.naziv)).join(' / ') : best ? shortName(best.a.prikaz) : '—';
     return h('button', {type: 'button', class: 'pt' + (d === cur ? ' on' : '') + (d < today() ? ' past' : '') + (pa.length ? ' set' : ' sug'), 'aria-pressed': d === cur ? 'true' : 'false', onclick: () => select(d)},
       h('span', {class: 'pt-d'}, h('b', null, rel(d) || pp[0]), h('small', null, pp[1])),
-      h('span', {class: 'pt-w'}, w ? WMO(w.code) : '·', w ? h('small', null, w.tmax + '°') : null),
+      h('span', {class: 'pt-w'}, w ? wxIcon(w.code) : '·', w ? h('small', null, w.tmax + '°') : null),
       h('span', {class: 'pt-a'}, name),
       h('span', {class: 'pt-s'}, extraDay(d) ? 'dodatni dan' : pa.length ? 'plan' : 'predlog'));
   }), ...(admin && ds.length ? [add(addDays(ds[ds.length - 1], 1), 'dan posle')] : []));
@@ -226,7 +236,7 @@ const elevLine = (a) => h('div', {class: 'elev'}, nf(a.vmin) + '–' + nf(a.vmax
 function bigCard(a, d, label) {
   const v = {a: a, ds: dayScore(a, d)}, sc = shown(v), w = wRow(a.id, d);
   return h('article', {class: 'card big ' + scoreCls(sc)},
-    w ? h('div', {class: 'wx-bg', 'aria-hidden': 'true'}, WMO(w.code)) : null,
+    w ? h('div', {class: 'wx-bg', 'aria-hidden': 'true'}, wxIcon(w.code)) : null,
     h('div', {class: 'big-top'}, label ? h('span', {class: 'big-lab'}, label) : h('span'), h('span', {class: 'score ' + scoreCls(sc), title: v.ds ? 'ocena dana' : 'ocena za putovanje'}, String(sc))),
     h('div', {class: 'big-name'}, a.prikaz),
     wxLine(w, d), snowLine(a, d),
@@ -261,7 +271,7 @@ function fcStrip(a) {
   return h('div', {class: 'fc-row'}, ...rows.map((r) => {
     const p = day(r.date).split(' '), sun = Math.min(1, num(r.sunce_h) / 8), sn = num(r.sneg_cm);
     return h('button', {type: 'button', class: 'fc-d' + (r.date === cur ? ' on' : '') + (r.date >= S.P.od && r.date <= S.P.do ? ' trip' : ''), onclick: () => { if (skiDays().includes(r.date)) select(r.date); }, 'aria-label': dayLabel(r.date)},
-      h('span', {class: 'fc-day'}, rel(r.date) || p[0]), h('span', {class: 'fc-ic'}, WMO(r.code)),
+      h('span', {class: 'fc-day'}, rel(r.date) || p[0]), h('span', {class: 'fc-ic'}, wxIcon(r.code)),
       h('span', {class: 'fc-t'}, h('b', null, r.tmax + '°'), h('i', null, r.tmin + '°')),
       h('span', {class: 'fc-sun', style: '--a:' + (0.12 + 0.6 * sun).toFixed(2)}, (Math.round(num(r.sunce_h)) || 0) + 'h'),
       h('span', {class: 'fc-sn' + (sn >= 10 ? ' hi' : sn > 0 ? ' lo' : '')}, sn > 0 ? sn + ' cm' : '–'));
@@ -278,7 +288,7 @@ function renderCards() {
     const more = h('details', {class: 'k-more'}, h('summary', null, 'Prognoza i detalji'));
     more.addEventListener('toggle', () => { if (more.open && !more.dataset.done) { more.dataset.done = '1'; more.append(fcStrip(a) || h('p', {class: 'small na'}, 'Prognoza još ne postoji.'), elevLine(a), actions(a, false)); } });
     return h('article', {class: 'kocka ' + scoreCls(sc) + (planned.has(a.id) ? ' planned' : ''), id: 'skijaliste-' + a.id},
-      w ? h('div', {class: 'wx-bg', 'aria-hidden': 'true'}, WMO(w.code)) : null,
+      w ? h('div', {class: 'wx-bg', 'aria-hidden': 'true'}, wxIcon(w.code)) : null,
       h('div', {class: 'k-top'}, h('div', {class: 'k-name'}, a.prikaz, planned.has(a.id) ? h('span', {class: 'tag plan'}, 'u planu') : null), h('span', {class: 'score ' + scoreCls(sc)}, String(sc))),
       wxLine(w, d), snowLine(a, d), h('div', {class: 'transfer'}, access(a)), more);
   }));
