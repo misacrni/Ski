@@ -754,11 +754,22 @@ async function loadData() {
   [S.k, S.w, S.st, S.plan] = await Promise.all([g('kandidati'), g('vreme'), g('stanje'), g('plan')]);
   S.checked = Date.now();
 }
+/* Nova verzija aplikacije: telefon (naročito ikonica na početnom ekranu) drži stari index.html do 10 minuta.
+   Proveri na serveru koja je verzija app.js i, ako je novija, učitaj je odmah. */
+const APP_V = ((document.querySelector('script[src*="app.js"]') || {}).src || '').split('v=')[1] || '';
+async function checkVersion() {
+  try {
+    const html = await (await fetch('index.html', {cache: 'reload'})).text(), m = html.match(/app\.js\?v=([\w-]+)/);
+    if (m && APP_V && m[1] !== APP_V) { toast('Učitavam novu verziju…'); setTimeout(() => location.reload(), 600); return true; }
+  } catch (e) { /* bez veze: ostaje trenutna verzija */ }
+  return false;
+}
 async function refresh(manual) {
   const btn = $('#refresh');
   if (S.busy) return; S.busy = true; btn.disabled = true; btn.classList.add('spin');
   try {
     const sig = () => JSON.stringify([S.k && S.k.napravljeno, S.w && S.w.izdato, S.st && S.st.azurirano, S.plan && S.plan.azurirano]);
+    if (await checkVersion()) return;
     const before = sig(); await loadData();
     if (sig() !== before) { renderAll(); mapHome(); updateMap(); toast('Stigli su novi podaci.'); } else if (manual) toast('Već imaš najnovije podatke.');
   } catch (e) { if (manual) toast('Nema veze sa serverom.'); }
@@ -792,6 +803,7 @@ async function load() {
   if (S.pending) { const iv = setInterval(async () => { const l = await getJSON('trips/index.json').catch(() => null); if (l && l.some((x) => x.id === S.pending)) { clearInterval(iv); location.reload(); } }, 20000); }
   else if (!S.k && today() <= S.P.do) { const iv = setInterval(async () => { await refresh(false); if (S.k) clearInterval(iv); }, 30000); }
   $('#refresh').addEventListener('click', () => refresh(true));
+  setTimeout(checkVersion, 1500);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - (S.checked || 0) > 6e5) refresh(false); });
 }
 
