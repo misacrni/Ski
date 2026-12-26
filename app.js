@@ -712,7 +712,7 @@ const b64dec = (b) => decodeURIComponent(escape(atob(String(b).replace(/\s/g, ''
 function ghHeaders() { return {Authorization: 'Bearer ' + adminToken(), Accept: 'application/vnd.github+json'}; }
 function renderAdmin() {
   const on = isAdmin();
-  $('#admin-state').textContent = on ? 'Ovaj uređaj je organizator: upisuješ puteve, dnevnik, istoriju i lozinku.' : 'Puteve, dnevnik i lozinku menja samo organizator.';
+  $('#admin-state').textContent = on ? 'Ovaj uređaj je organizator: upisuješ puteve, dnevnik, istoriju i lozinku. „Osveži“ pokreće i preuzimanje nove prognoze (token treba dozvolu Actions: Read and write).' : 'Puteve, dnevnik i lozinku menja samo organizator.';
   $('#admin-open').hidden = on; $('#admin-out').hidden = !on;
   if (S.trip) { renderJournal(); renderTrips(); renderPlanDay(); }
 }
@@ -767,13 +767,39 @@ async function checkVersion() {
 async function refresh(manual) {
   const btn = $('#refresh');
   if (S.busy) return; S.busy = true; btn.disabled = true; btn.classList.add('spin');
+  let fetching = false, said = false;
   try {
-    const sig = () => JSON.stringify([S.k && S.k.napravljeno, S.w && S.w.izdato, S.st && S.st.azurirano, S.plan && S.plan.azurirano]);
     if (await checkVersion()) return;
+    const sig = () => JSON.stringify([S.k && S.k.napravljeno, S.w && S.w.izdato, S.st && S.st.azurirano, S.plan && S.plan.azurirano]);
     const before = sig(); await loadData();
-    if (sig() !== before) { renderAll(); mapHome(); updateMap(); toast('Stigli su novi podaci.'); } else if (manual) toast('Već imaš najnovije podatke.');
+    const changed = sig() !== before;
+    if (changed) { renderAll(); mapHome(); updateMap(); }
+    if (manual && isAdmin() && S.P && today() <= S.P.do) { const f = await fetchForecast(); fetching = f === 'ceka'; said = !!f; }
+    if (!said) { if (changed) toast('Stigli su novi podaci.'); else if (manual) toast('Već imaš najnovije podatke.'); }
   } catch (e) { if (manual) toast('Nema veze sa serverom.'); }
-  finally { S.busy = false; btn.disabled = false; btn.classList.remove('spin'); }
+  finally { if (!fetching) { S.busy = false; btn.disabled = false; btn.classList.remove('spin'); } }
+}
+/* Organizator: "Osveži" pokreće i akciju za prognozu (GitHub), pa čeka da nova prognoza stigne na sajt.
+   Ako je prognoza mlađa od 30 minuta, ne pokreće se ponovo. Token treba dozvolu Actions: Read and write. */
+async function fetchForecast() {
+  const izd = S.w && S.w.izdato ? Date.parse(S.w.izdato.replace('Z', ':00Z')) : 0;
+  if (izd && Date.now() - izd < 30 * 6e4) { toast('Prognoza je osvežena pre ' + Math.max(1, Math.round((Date.now() - izd) / 6e4)) + ' min.'); return 'javljeno'; }
+  const c = repoCfg();
+  const r = await fetch('https://api.github.com/repos/' + c.owner + '/' + c.repo + '/actions/workflows/osvezavanje.yml/dispatches',
+    {method: 'POST', headers: ghHeaders(), body: JSON.stringify({ref: c.branch})}).catch(() => null);
+  if (!r || !r.ok) {
+    toast(r && (r.status === 403 || r.status === 404) ? 'Token nema dozvolu za akcije (Actions: Read and write), pa je učitano samo ono što je na sajtu.' : 'Akcija za prognozu nije pokrenuta.');
+    return 'javljeno';
+  }
+  toast('Preuzimam novu prognozu, stiže za 2–3 minuta.');
+  const btn = $('#refresh'), old = S.w && S.w.izdato, t0 = Date.now();
+  const done = (msg) => { clearInterval(iv); S.busy = false; btn.disabled = false; btn.classList.remove('spin'); if (msg) toast(msg); };
+  const iv = setInterval(async () => {
+    const w = await getJSON(S.base + 'data/vreme.json').catch(() => null);
+    if (w && w.izdato !== old) { S.w = w; renderAll(); done('Stigla je nova prognoza.'); }
+    else if (Date.now() - t0 > 6 * 6e4) done('Prognoza još nije stigla; proveri za par minuta.');
+  }, 20000);
+  return 'ceka';
 }
 async function load() {
   try {
