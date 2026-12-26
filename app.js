@@ -208,9 +208,10 @@ function snowLine(a, d) {
       zu ? h('span', {class: 'lifts'}, 'žičare ' + zo + '/' + zu, h('span', {class: 'lbar'}, h('i', {style: 'width:' + Math.round(100 * zo / zu) + '%'}))) : null,
       h('small', null, 'izveštaj ' + (st.izvestaj ? day(st.izvestaj) : '')));
   }
-  if (w && (w.sneg_dno_cm != null || w.sneg_vrh_cm != null)) return h('div', {class: 'snow-line'}, h('span', null, '❄️ dole ' + v(w.sneg_dno_cm) + ' cm, gore ' + v(w.sneg_vrh_cm) + ' cm'), h('small', null, 'procena modela'));
+  // Dubina snega iz modela je za više od 7 dana unapred nepouzdana, pa se tada prikazuje sneg danas.
+  if (w && d <= addDays(today(), 7) && (w.sneg_dno_cm != null || w.sneg_vrh_cm != null)) return h('div', {class: 'snow-line'}, h('span', null, '❄️ dole ' + v(w.sneg_dno_cm) + ' cm, gore ' + v(w.sneg_vrh_cm) + ' cm'), h('small', null, 'procena modela'));
   // Pre puta, dok za taj dan nema prognoze: sneg danas.
-  const t = d > today() ? wRow(a.id, today()) : null;
+  const t = d > today() ? wRow(a.id, today()) : null;  // pre puta: sneg danas
   if (t && (t.sneg_dno_cm != null || t.sneg_vrh_cm != null)) return h('div', {class: 'snow-line'}, h('span', null, '❄️ danas dole ' + v(t.sneg_dno_cm) + ' cm, gore ' + v(t.sneg_vrh_cm) + ' cm'), h('small', null, 'procena modela'));
   return null;
 }
