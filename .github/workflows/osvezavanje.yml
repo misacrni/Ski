@@ -1,5 +1,5 @@
-# Svaki dan u 5 i u 15 h (Beograd): prognoza (Open-Meteo) za izabrana skijališta putovanja koja nisu završena. Stanje staza i žičara tokom dana skijanja upisuje Claude (data/stanje.json).
-# GitHub zakazane akcije zna da zakasni satima ili da preskoči, pa se akcija pokreće svakog sata, a prognoza se preuzima samo ako termin 5 ili 15 h još nije odrađen.
+# Jednom dnevno, posle 5 h (Beograd): prognoza (Open-Meteo) za izabrana skijališta putovanja koja nisu završena. Stanje staza i žičara tokom dana skijanja upisuje Claude (data/stanje.json).
+# GitHub zakazane akcije zna da zakasni satima ili da preskoči, pa se akcija pokreće svakog sata, a prognoza se preuzima samo ako današnji termin (5 h) još nije odrađen.
 name: Osvežavanje prognoze
 
 on:
@@ -31,7 +31,7 @@ jobs:
           import glob, json, datetime as dt
           from zoneinfo import ZoneInfo
           tz = ZoneInfo('Europe/Belgrade'); now = dt.datetime.now(tz)
-          slots = [now.replace(hour=h, minute=0, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h in (5, 15)]
+          slots = [now.replace(hour=h, minute=0, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h in (5,)]
           last = max(x for x in slots if x <= now)
           danas = now.date().isoformat(); radi = 0
           for f in glob.glob('trips/*/putovanje.json'):

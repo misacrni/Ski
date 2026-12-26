@@ -192,10 +192,12 @@ function renderStrip() {
   }), ...(admin && ds.length ? [add(addDays(ds[ds.length - 1], 1), 'dan posle')] : []));
 }
 
-function wxLine(w) {
-  if (!w) return h('div', {class: 'wx-line na'}, 'Prognoza za ovaj dan još ne postoji.');
+function wxLine(w, d) {
+  if (!w) return h('div', {class: 'wx-line na'}, d && d > today() ? 'Prognoza za ovaj dan stiže ' + day(addDays(d, -15)) + ' (15 dana unapred).' : 'Prognoza za ovaj dan još ne postoji.');
+  const daleko = d && d > addDays(today(), 7);
   return h('div', {class: 'wx-line'}, h('b', null, w.opis || (NEBO[w.nebo] ? NEBO[w.nebo][1] : '')),
-    h('span', null, w.tmax + '° / ' + w.tmin + '°, vetar ' + w.vetar + ' km/h' + (num(w.sneg_cm) > 0 ? ', novi sneg ' + w.sneg_cm + ' cm' : '')));
+    h('span', null, w.tmax + '° / ' + w.tmin + '°, vetar ' + w.vetar + ' km/h' + (num(w.sneg_cm) > 0 ? ', novi sneg ' + w.sneg_cm + ' cm' : '')),
+    daleko ? h('small', null, 'okvirna prognoza, više od 7 dana unapred') : null);
 }
 /* Sneg dole i gore: izveštaj skijališta (Claude) ako postoji, inače procena modela (Open-Meteo). */
 function snowLine(a, d) {
@@ -207,6 +209,9 @@ function snowLine(a, d) {
       h('small', null, 'izveštaj ' + (st.izvestaj ? day(st.izvestaj) : '')));
   }
   if (w && (w.sneg_dno_cm != null || w.sneg_vrh_cm != null)) return h('div', {class: 'snow-line'}, h('span', null, '❄️ dole ' + v(w.sneg_dno_cm) + ' cm, gore ' + v(w.sneg_vrh_cm) + ' cm'), h('small', null, 'procena modela'));
+  // Pre puta, dok za taj dan nema prognoze: sneg danas.
+  const t = d > today() ? wRow(a.id, today()) : null;
+  if (t && (t.sneg_dno_cm != null || t.sneg_vrh_cm != null)) return h('div', {class: 'snow-line'}, h('span', null, '❄️ danas dole ' + v(t.sneg_dno_cm) + ' cm, gore ' + v(t.sneg_vrh_cm) + ' cm'), h('small', null, 'procena modela'));
   return null;
 }
 function actions(a, big) {
@@ -223,7 +228,7 @@ function bigCard(a, d, label) {
     w ? h('div', {class: 'wx-bg', 'aria-hidden': 'true'}, WMO(w.code)) : null,
     h('div', {class: 'big-top'}, label ? h('span', {class: 'big-lab'}, label) : h('span'), h('span', {class: 'score ' + scoreCls(sc), title: v.ds ? 'ocena dana' : 'ocena za putovanje'}, String(sc))),
     h('div', {class: 'big-name'}, a.prikaz),
-    wxLine(w), snowLine(a, d),
+    wxLine(w, d), snowLine(a, d),
     h('div', {class: 'transfer'}, access(a)),
     actions(a, true));
 }
@@ -247,9 +252,9 @@ function renderPlanDay() {
   el.replaceChildren(...kids);
 }
 
-/* Prognoza za 7 dana u detaljima kocke. */
+/* Prognoza (do 16 dana) u detaljima kocke, kućice se skroluju vodoravno. */
 function fcStrip(a) {
-  const t = today(), rows = ((S.w && S.w.dani) || []).filter((x) => x.id === a.id && x.date >= (t > S.P.do ? S.P.od : t)).sort((x, y) => (x.date < y.date ? -1 : 1)).slice(0, 7);
+  const t = today(), rows = ((S.w && S.w.dani) || []).filter((x) => x.id === a.id && x.date >= (t > S.P.do ? S.P.od : t)).sort((x, y) => (x.date < y.date ? -1 : 1)).slice(0, 16);
   if (!rows.length) return null;
   const cur = sel();
   return h('div', {class: 'fc-row'}, ...rows.map((r) => {
@@ -274,7 +279,7 @@ function renderCards() {
     return h('article', {class: 'kocka ' + scoreCls(sc) + (planned.has(a.id) ? ' planned' : ''), id: 'skijaliste-' + a.id},
       w ? h('div', {class: 'wx-bg', 'aria-hidden': 'true'}, WMO(w.code)) : null,
       h('div', {class: 'k-top'}, h('div', {class: 'k-name'}, a.prikaz, planned.has(a.id) ? h('span', {class: 'tag plan'}, 'u planu') : null), h('span', {class: 'score ' + scoreCls(sc)}, String(sc))),
-      wxLine(w), snowLine(a, d), h('div', {class: 'transfer'}, access(a)), more);
+      wxLine(w, d), snowLine(a, d), h('div', {class: 'transfer'}, access(a)), more);
   }));
 }
 

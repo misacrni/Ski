@@ -41,7 +41,8 @@ def fetch(points, start=None, end=None):
     if start:
         q.update({'start_date': start, 'end_date': end}); base = 'https://historical-forecast-api.open-meteo.com/v1/forecast?'
     else:
-        q['forecast_days'] = 7; base = 'https://api.open-meteo.com/v1/forecast?'
+        q['forecast_days'] = 16;  # najduže što Open-Meteo daje; posle 7 dana je okvirno
+        base = 'https://api.open-meteo.com/v1/forecast?'
     # Open-Meteo ponekad vrati 429 (ograničenje po IP adresi, a GitHub runner-i dele adrese) ili 5xx: pokušaj ponovo, uz pauzu.
     for pokusaj in range(5):
         try:
