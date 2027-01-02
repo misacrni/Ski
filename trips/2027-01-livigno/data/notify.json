@@ -1,9 +1,10 @@
 {
- "id": "2027-01-02T12:15:14+01:00",
- "title": "Ski plan, sub 2.1.",
- "message": "Pred put: sva izabrana skijališta rade skoro punim kapacitetom.\nLivigno: 105/115 km, 31/32 žičare, sneg gore 67 cm, dole 30 cm.\nBormio: 48/50 km, 11/12 žičara, sneg gore 115 cm, dole 50 cm.\nParsenn 83/102 km, Corviglia 136/155 km, Nauders 69/75 km.\nPrognoza za 9.1. (Bormio) i 10.1. (Livigno): okvirno suvo i hladno, bez većeg novog snega.",
+ "id": "2027-01-02T14:23:21.624Z",
+ "title": "Plan za pon 11.1.",
+ "message": "Livigno. Oblačno ceo dan, -2° / -20°.",
  "tags": [
-  "skier"
+  "skier",
+  "calendar"
  ],
  "priority": 3,
  "click": "https://misacrni.github.io/Ski/?trip=2027-01-livigno"
