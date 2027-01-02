@@ -1,5 +1,7 @@
 # Šalje ntfy obaveštenje ekipi kad Claude-ovo osvežavanje upiše novu poruku u trips/<putovanje>/data/notify.json.
-# Tema je u trips/<putovanje>/putovanje.json (polje "ntfy"). Ručno pokretanje šalje poslednju poruku aktivnog putovanja ponovo.
+# Tema je u trips/<putovanje>/putovanje.json (polje "ntfy"). Ručno pokretanje šalje poslednju poruku aktivnog putovanja ponovo,
+# a sa poljem test_tema šalje samo probnu poruku na tu temu (provera da slanje radi, bez poruke ekipi).
+# Slanje ide sa servera (GitHub), jer ntfy.sh od 1.1.2027. ne prima poruke poslate iz pregledača sa drugih sajtova.
 name: ntfy obaveštenje
 
 on:
@@ -7,6 +9,11 @@ on:
     branches: [main]
     paths: ['trips/*/data/notify.json']
   workflow_dispatch:
+    inputs:
+      test_tema:
+        description: 'Probna tema (poruka ide samo na nju, ne ekipi)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -28,8 +35,15 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
+          TEST_TEMA: ${{ inputs.test_tema }}
         run: |
           set -euo pipefail
+          if [ -n "${TEST_TEMA:-}" ]; then
+            echo "$TEST_TEMA" | grep -qE '^[A-Za-z0-9_-]{6,64}$' || { echo "Neispravna probna tema"; exit 1; }
+            jq -n --arg topic "$TEST_TEMA" '{topic: $topic, title: "Ski plan: proba", message: "Probna poruka: slanje obaveštenja radi.", tags: ["skier"], priority: 3}' > /tmp/msg.json
+            curl -sS --fail --retry 3 --retry-delay 5 -X POST -H 'Content-Type: application/json' --data-binary @/tmp/msg.json https://ntfy.sh/ > /tmp/resp.json
+            echo "Probna poruka poslata: $(jq -r '.id' /tmp/resp.json)"; exit 0
+          fi
           if [ "$EVENT" = "push" ] && [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' && git cat-file -e "$BEFORE" 2>/dev/null; then
             files=$(git diff --name-only "$BEFORE" HEAD -- 'trips/*/data/notify.json')
           else
