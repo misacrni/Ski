@@ -764,14 +764,18 @@ async function checkVersion() {
   } catch (e) { /* bez veze: ostaje trenutna verzija */ }
   return false;
 }
-/* Podeli aplikaciju: link na izabrano putovanje i tema za obaveštenja. Lozinka se ne šalje: daje se posebno. */
+/* Podeli aplikaciju: link na izabrano putovanje, linkovi za instalaciju ntfy i tema u svom redu (lako se kopira).
+   Lozinka se ne šalje: daje se posebno. Link je u tekstu (ne u polju url), da bude odmah ispod naslova. */
+const NTFY_IOS = 'https://apps.apple.com/us/app/ntfy/id1625396347';
+const NTFY_ANDROID = 'https://play.google.com/store/apps/details?id=io.heckel.ntfy';
 async function shareApp() {
   const url = location.origin + location.pathname + '?trip=' + encodeURIComponent(S.trip.id), P = S.P || {};
   const topic = P.ntfy || (S.trip && S.trip.ntfy);
   const text = (P.naziv || S.trip.naziv || 'Ski plan') + (P.od ? ' (' + dm(P.od) + '–' + dm(P.do) + ')' : '') + ': plan po danima, prognoza, sneg i mape staza.\n' +
-    'Lozinku dobijaš posebno. Na telefonu: Podeli → Dodaj na početni ekran.' + (topic ? '\nObaveštenja: aplikacija ntfy, tapni + i upiši temu ' + topic : '');
-  if (navigator.share) { try { await navigator.share({title: 'Ski plan', text: text, url: url}); } catch (e) { /* odustao */ } return; }
-  try { await navigator.clipboard.writeText(text + '\n' + url); toast('Poruka sa linkom je kopirana, nalepi je u WhatsApp ili Viber.'); }
+    url + '\nLozinku dobijaš posebno. Na telefonu: Podeli → Dodaj na početni ekran.' +
+    (topic ? '\n\nObaveštenja: instaliraj ntfy, tapni + i upiši temu:\n' + topic + '\n\nntfy za iPhone: ' + NTFY_IOS + '\nntfy za Android: ' + NTFY_ANDROID : '');
+  if (navigator.share) { try { await navigator.share({title: 'Ski plan', text: text}); } catch (e) { /* odustao */ } return; }
+  try { await navigator.clipboard.writeText(text); toast('Poruka sa linkom je kopirana, nalepi je u WhatsApp ili Viber.'); }
   catch (e) { toast('Link: ' + url); }
 }
 async function refresh(manual) {
