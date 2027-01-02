@@ -1,0 +1,59 @@
+{
+ "azurirano": "2027-01-02T11:47:21+01:00",
+ "za": "2027-01-02",
+ "naslov": "Pred put: Livigno 105/115 km i 31/32 žičare, Bormio 48/50 km, snega gore 67 i 115 cm. Sva izabrana skijališta rade skoro punim kapacitetom. Za 9.1. (Bormio) i 10.1. (Livigno) prognoza je okvirno suvo i hladno, bez većeg novog snega.",
+ "izvor": "https://www.skiresort.com/en/ski-resort/livigno/snow-report/",
+ "skijalista": {
+  "4c87ad2b81e6af13513c56907fa5850c59fa5e32": {
+   "km_otvoreno": 105,
+   "km_ukupno": 115,
+   "zicare_otvoreno": 31,
+   "zicare_ukupno": 32,
+   "sneg_vrh_cm": 67,
+   "sneg_dole_cm": 30,
+   "izvestaj": "2027-01-01",
+   "izvor": "https://www.skiresort.com/en/ski-resort/livigno/snow-report/"
+  },
+  "d45b83e0e69c153a4880dd640f9e6c00a53401a7": {
+   "km_otvoreno": 48,
+   "km_ukupno": 50,
+   "zicare_otvoreno": 11,
+   "zicare_ukupno": 12,
+   "sneg_vrh_cm": 115,
+   "sneg_dole_cm": 50,
+   "izvestaj": "2027-01-01",
+   "izvor": "https://www.skiresort.com/en/ski-resort/bormio-cima-bianca/snow-report/"
+  },
+  "403c8d67ddd348bfa3f7d02c6c21163479964926": {
+   "km_otvoreno": 82.8,
+   "km_ukupno": 102,
+   "zicare_otvoreno": 18,
+   "zicare_ukupno": 18,
+   "sneg_vrh_cm": 105,
+   "sneg_dole_cm": 52,
+   "izvestaj": "2027-01-02",
+   "izvor": "https://snow.myswitzerland.com/snow_reports/davos-klosters-parsenn-379",
+   "napomena": "Izveštaj sa MySwitzerland (skiresort je od 27.12.)"
+  },
+  "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02": {
+   "km_otvoreno": 135.6,
+   "km_ukupno": 155,
+   "zicare_otvoreno": 23,
+   "zicare_ukupno": 23,
+   "sneg_vrh_cm": 104,
+   "sneg_dole_cm": 39,
+   "izvestaj": "2027-01-02",
+   "izvor": "https://www.skiresort.com/en/ski-resort/st-moritz-corviglia/snow-report/"
+  },
+  "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f": {
+   "km_otvoreno": 69,
+   "km_ukupno": 75,
+   "zicare_otvoreno": 11,
+   "zicare_ukupno": 11,
+   "sneg_vrh_cm": 135,
+   "sneg_dole_cm": 60,
+   "izvestaj": "2027-01-01",
+   "izvor": "https://www.skiresort.com/en/ski-resort/nauders-am-reschenpass-bergkastel/snow-report/"
+  }
+ }
+}
