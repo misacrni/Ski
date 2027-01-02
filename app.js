@@ -798,11 +798,19 @@ async function refresh(manual) {
 async function fetchForecast() {
   const izd = S.w && S.w.izdato ? Date.parse(S.w.izdato.replace('Z', ':00Z')) : 0;
   if (izd && Date.now() - izd < 30 * 6e4) { toast('Prognoza je osvežena pre ' + Math.max(1, Math.round((Date.now() - izd) / 6e4)) + ' min.'); return 'javljeno'; }
+  // Token bez dozvole za akcije: zapamti (po kraju tokena) i pokušaj ponovo tek za dan, bez nove poruke; kad se dozvola doda, radi sam.
+  const tail = (adminToken() || '').slice(-6), NOACT = 'ski-noact';
+  let na = null; try { na = JSON.parse(localStorage.getItem(NOACT) || 'null'); } catch (e) { na = null; }
+  if (na && na.t === tail && Date.now() - na.at < 864e5) return false;
   const c = repoCfg();
   const r = await fetch('https://api.github.com/repos/' + c.owner + '/' + c.repo + '/actions/workflows/osvezavanje.yml/dispatches',
     {method: 'POST', headers: ghHeaders(), body: JSON.stringify({ref: c.branch})}).catch(() => null);
   if (!r || !r.ok) {
-    toast(r && (r.status === 403 || r.status === 404) ? 'Token nema dozvolu za akcije (Actions: Read and write), pa je učitano samo ono što je na sajtu.' : 'Akcija za prognozu nije pokrenuta.');
+    if (r && (r.status === 403 || r.status === 404)) {
+      try { localStorage.setItem(NOACT, JSON.stringify({t: tail, at: Date.now()})); } catch (e) { /* nije bitno */ }
+      if (na && na.t === tail) return false; // već javljeno ranije
+    }
+    toast(r && (r.status === 403 || r.status === 404) ? 'Učitani su podaci sa sajta. Nova prognoza stiže jednom dnevno; za ručno preuzimanje tokenu treba dozvola Actions (poruka se više neće javljati).' : 'Akcija za prognozu nije pokrenuta, učitani su podaci sa sajta.');
     return 'javljeno';
   }
   toast('Preuzimam novu prognozu, stiže za 2–3 minuta.');
