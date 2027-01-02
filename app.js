@@ -686,7 +686,7 @@ function renderSources() {
     ['Vožnja', 'OSRM, putevi iz OpenStreetMap-a', 'https://project-osrm.org/'],
     ['Prognoza', 'Open-Meteo (CC BY 4.0)', 'https://open-meteo.com/'],
     ['Mape staza', 'skimap.org', 'https://skimap.org/'],
-    ['Stanje staza i žičara', 'izveštaji skijališta (Claude, tokom dana skijanja)', (S.st && S.st.izvor) || 'https://www.skiresort.info/'],
+    ['Stanje staza i žičara', 'izveštaji skijališta (Claude, jednom dnevno pre puta i tokom skijanja)', (S.st && S.st.izvor) || 'https://www.skiresort.info/'],
     ['Mapa', 'OpenTopoMap i OpenSnowMap', 'https://opentopomap.org/']];
   $('#sources').replaceChildren(...L.map(([w, l, u]) => h('li', null, h('b', null, w + ': '), ext(u, l) || l)));
 }
